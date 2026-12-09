@@ -17,8 +17,8 @@
   --lav:#eef0ff;--lav-b:#c7cdfa;--cyan-box:#e7f9fc;--cyan-b:#b9e8f0;--green:#22c55e;--green-box:#ecfdf3;--green-b:#bbf7d0;
   --blue-box:#eef4ff;--blue-b:#c7d7fa;--red:#e11d48;--gray:#94a3b8;
   --grad:linear-gradient(135deg,#4f46e5 0%,#06b6d4 100%);
-  font-family:var(--brand-font);color:var(--text);background:var(--bg);line-height:1.5;-webkit-font-smoothing:antialiased;
-  max-width:1240px;margin:0 auto;padding:16px 16px 110px;box-sizing:border-box;position:relative;
+  font-family:var(--brand-font);color:var(--text);background:transparent;line-height:1.5;-webkit-font-smoothing:antialiased;
+  max-width:1240px;margin:0 auto;padding:0 0 90px;box-sizing:border-box;position:relative;
 }
 #dimra *,#dimra *::before,#dimra *::after{box-sizing:border-box}
 #dimra h1,#dimra h2,#dimra h3,#dimra p{margin:0}
@@ -213,6 +213,8 @@
   #dimra .ra-paper{padding:26px 28px}
   #dimra .ra-stat b{font-size:22px}
 }
+#dimra .ra-short{display:none}
+@media (max-width:480px){#dimra .ra-sticky .ra-long{display:none}#dimra .ra-sticky .ra-short{display:inline}}
 @media (prefers-reduced-motion:reduce){#dimra *{transition:none!important;animation:none!important}}
 </style>
 
@@ -274,7 +276,7 @@
   <div class="ra-dialog" id="ra-dialog"></div>
 </div>
 
-<div class="ra-sticky"><a class="ra-btn" href="https://datacareerblueprint.com/?utm_source=hyros&amp;utm_medium=el&amp;utm_campaign=webinar_bonus" target="_top">Book my free Data Career Strategy Call</a></div>
+<div class="ra-sticky"><a class="ra-btn" href="https://datacareerblueprint.com/?utm_source=hyros&amp;utm_medium=el&amp;utm_campaign=webinar_bonus" target="_top"><span class="ra-long">Book my free Data Career Strategy Call</span><span class="ra-short">Book my free Strategy Call</span></a></div>
 
 <script>
 (function(){

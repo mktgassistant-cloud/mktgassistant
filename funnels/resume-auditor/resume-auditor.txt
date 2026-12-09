@@ -18,7 +18,7 @@
   --blue-box:#eef4ff;--blue-b:#c7d7fa;--red:#e11d48;--gray:#94a3b8;
   --grad:linear-gradient(135deg,#4f46e5 0%,#06b6d4 100%);
   font-family:var(--brand-font);color:var(--text);background:var(--bg);line-height:1.5;-webkit-font-smoothing:antialiased;
-  max-width:760px;margin:0 auto;padding:16px 16px 110px;box-sizing:border-box;position:relative;
+  max-width:1240px;margin:0 auto;padding:16px 16px 110px;box-sizing:border-box;position:relative;
 }
 #dimra *,#dimra *::before,#dimra *::after{box-sizing:border-box}
 #dimra h1,#dimra h2,#dimra h3,#dimra p{margin:0}
@@ -103,24 +103,61 @@
 #dimra .ra-legend i{display:inline-block;width:22px;height:10px;border-radius:3px}
 
 /* paper */
-#dimra .ra-paper{margin-top:12px;background:#fff;border:1px solid var(--line);border-radius:6px;padding:22px 18px;font-size:13.5px;line-height:1.6;box-shadow:0 10px 30px rgba(15,23,42,.08);word-wrap:break-word}
-#dimra .ra-rhead{text-align:center;padding-bottom:10px;border-bottom:2px solid var(--brand-secondary);margin-bottom:4px}
-#dimra .ra-rname{font-size:24px;font-weight:800;letter-spacing:-.01em;line-height:1.2}
-#dimra .ra-rtitle{font-weight:700;color:var(--brand-primary);font-size:15px;margin-top:2px}
-#dimra .ra-rcontact{font-size:12.5px;color:var(--muted);margin-top:2px}
-#dimra .ra-rhead .ra-missing{text-align:center}
-#dimra .ra-rsec{font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--brand-secondary);border-bottom:1px solid var(--line);margin:16px 0 6px;padding-bottom:3px}
-#dimra .ra-rjob{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 10px;font-weight:700;margin-top:8px}
-#dimra .ra-rdate{font-weight:600;color:var(--muted);white-space:nowrap;font-size:12.5px}
+#dimra .ra-top,#dimra #ra-upload,#dimra #ra-questions,#dimra #ra-results>section,#dimra .ra-dochead{max-width:760px;margin-left:auto;margin-right:auto}
+#dimra #ra-results>section{margin-top:14px}
+#dimra .ra-dochead{margin-top:22px}
+#dimra .ra-doc{position:relative;margin:12px auto 0}
+#dimra .ra-lines{position:absolute;left:0;top:0;pointer-events:none;overflow:visible;display:none}
+#dimra .ra-notes{display:none}
+#dimra .ra-paper{position:relative;z-index:1;background:#fff;border:1px solid var(--line);border-radius:4px;padding:24px 18px;font-size:13.5px;line-height:1.55;box-shadow:0 14px 40px rgba(15,23,42,.10);word-wrap:break-word;max-width:760px;margin:0 auto}
+#dimra .ra-rhead{margin-bottom:6px}
+#dimra .ra-rname{font-size:28px;font-weight:800;letter-spacing:-.01em;line-height:1.1;text-transform:uppercase}
+#dimra .ra-rlast{color:var(--brand-primary)}
+#dimra .ra-rtitle{font-weight:700;color:var(--brand-primary);font-size:15px;margin-top:4px}
+#dimra .ra-rbar{background:var(--brand-secondary);color:#fff;font-weight:700;font-size:12.5px;padding:8px 12px;margin-top:10px;border-radius:2px}
+#dimra .ra-rbar span{opacity:.6}
+#dimra .ra-rbar .ra-x{color:#fecdd6;background:rgba(225,29,72,.25)}
+#dimra .ra-rsec{font-size:17px;font-weight:500;color:var(--text);border-bottom:1.5px solid var(--brand-primary);margin:16px 0 6px;padding-bottom:2px}
+#dimra .ra-rjob{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 12px;margin-top:8px}
+#dimra .ra-rjob b{font-weight:800}
+#dimra .ra-rdate{color:var(--text);white-space:nowrap}
+#dimra .ra-rco{font-weight:600;color:var(--muted)}
 #dimra .ra-rp{margin:2px 0}
 #dimra .ra-rul{list-style:none;margin:4px 0 6px;padding:0}
-#dimra .ra-rul li{position:relative;padding-left:28px;margin:5px 0}
-#dimra .ra-rul li::before{content:"";position:absolute;left:10px;top:.65em;width:5px;height:5px;border-radius:50%;background:var(--text)}
+#dimra .ra-rul li{position:relative;padding-left:28px;margin:4px 0}
+#dimra .ra-rul li::before{content:"";position:absolute;left:10px;top:.62em;width:5px;height:5px;border-radius:50%;background:var(--text)}
 #dimra .ra-rul li.ra-bad::before,#dimra .ra-rul li.ra-good::before{display:none}
-#dimra .ra-mk{position:absolute;left:0;top:.1em;width:20px;height:20px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;color:#fff;border:0;padding:0;line-height:1}
+#dimra .ra-rskills{list-style:disc;columns:2;column-gap:28px;margin:4px 0;padding-left:22px}
+#dimra .ra-rskills li{break-inside:avoid;margin:2px 0}
+#dimra .ra-mk{position:absolute;left:0;top:.05em;width:20px;height:20px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;color:#fff;border:0;padding:0;line-height:1}
 #dimra .ra-mk-x{background:var(--red);cursor:pointer;box-shadow:0 0 0 3px #fff1f3}
 #dimra .ra-mk-x::after{content:"";position:absolute;inset:-12px}
 #dimra .ra-mk-ok{background:var(--green)}
+#dimra .ra-n{display:none;font-size:10px;font-weight:800;color:#fff;background:var(--red);border-radius:999px;min-width:16px;height:16px;padding:0 4px;line-height:16px;text-align:center;margin-left:2px;vertical-align:super}
+#dimra .ra-n-in{vertical-align:1px;margin:0 6px 0 0}
+#dimra .ra-hl{outline:2px solid var(--brand-accent);outline-offset:1px}
+#dimra path.ra-hl{outline:none;stroke:var(--brand-accent)!important;stroke-width:2!important;stroke-dasharray:none!important}
+/* wide: paper centered, notes in margins */
+#dimra .ra-doc.ra-wide .ra-paper{width:640px;max-width:640px;padding:38px 42px}
+#dimra .ra-doc.ra-wide .ra-notes{display:block}
+#dimra .ra-doc.ra-wide .ra-lines{display:block}
+#dimra .ra-doc.ra-wide .ra-n{display:inline-block}
+#dimra .ra-doc.ra-wide .ra-fix{display:none}
+#dimra .ra-note{position:absolute;z-index:2;text-align:left;background:#fff8f9;border:1px solid #fecdd6;border-radius:14px;padding:10px 12px;box-shadow:0 8px 22px rgba(15,23,42,.08);font:inherit;font-size:13px;color:var(--text);cursor:pointer;display:flex;gap:10px;align-items:flex-start;animation:raPop .35s ease both}
+@keyframes raPop{from{opacity:0;transform:scale(.92)}to{opacity:1;transform:none}}
+#dimra .ra-note-n{flex:0 0 26px;height:26px;border-radius:50%;background:var(--red);color:#fff;font-weight:800;font-size:13px;display:flex;align-items:center;justify-content:center}
+#dimra .ra-note-b{display:flex;flex-direction:column;gap:3px;min-width:0;flex:1}
+#dimra .ra-note-h{font-weight:800;font-size:14px;line-height:1.3}
+#dimra .ra-note-h .ra-tag{margin-left:6px}
+#dimra .ra-note-f{font-weight:700;color:#15803d;background:var(--green-box);border-radius:6px;padding:1px 6px;align-self:flex-start}
+#dimra .ra-note-w{color:var(--muted)}
+#dimra .ra-note-x{margin-left:6px;font-size:11px;font-weight:800;color:var(--muted);background:#fff;border:1px solid var(--line);border-radius:999px;padding:1px 6px}
+#dimra .ra-note-m{font-size:13px;font-weight:800;color:var(--brand-primary);align-self:center}
+#dimra .ra-note.ra-hl{box-shadow:0 0 0 2px var(--brand-accent),0 8px 22px rgba(15,23,42,.12)}
+#dimra .ra-pin{position:absolute;z-index:3;width:26px;height:26px;border-radius:50%;border:2px solid #fff;background:var(--red);color:#fff;font:inherit;font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center;padding:0;cursor:pointer;box-shadow:0 0 0 4px rgba(225,29,72,.18),0 0 16px rgba(225,29,72,.55);animation:raPop .35s ease both}
+#dimra .ra-pin.ra-hl{outline:none;box-shadow:0 0 0 4px var(--accent-light),0 0 16px rgba(6,182,212,.6)}
+#dimra .ra-lines path{fill:none;stroke:#fda4af;stroke-width:1.5}
+@media (max-width:520px){#dimra .ra-rskills{columns:1}}
 #dimra .ra-x{color:var(--red);text-decoration:line-through;text-decoration-thickness:2px;background:#fff1f3;border-radius:4px;padding:0 2px;cursor:pointer;border:0;font:inherit;line-height:inherit}
 #dimra .ra-fix{display:inline;white-space:nowrap;font-size:12px!important;background:var(--green-box);color:#15803d;font-weight:700;border-radius:4px;padding:0 4px;margin:0 2px;cursor:pointer;border:0;font:inherit;font-weight:700;line-height:inherit}
 #dimra .ra-add{display:inline;background:#fff7e6;color:#b45309;font-weight:700;border:1px dashed #fcd34d;border-radius:6px;padding:0 6px;margin-left:4px;cursor:pointer;font:inherit;font-size:12px;font-weight:800;line-height:inherit;white-space:nowrap}
@@ -413,42 +450,53 @@
   var LVL=["Ghosted","Maybe","Interview Ready"];
   var A;
 
-  /* text of line l from a to b, with strikes and fix chips */
+  /* ---------- resume rebuilt from text, with numbered notes ---------- */
+  var NOTES=[];
+  function note(issue,fix){for(var i=0;i<NOTES.length;i++)if(NOTES[i].issue===issue)return NOTES[i].n;var n=NOTES.length+1;NOTES.push({n:n,issue:issue,fix:fix});return n;}
+  function sup(n){return '<sup class="ra-n">'+n+'</sup>';}
   function marked(l,a,b){
     var t=l.text,h="",pos=a;
     var ms=(l.marks||[]).filter(function(m){return m.s>=a&&m.e<=b;});
     ms.forEach(function(m,k){
       h+=esc(t.slice(pos,m.s));
-      h+='<button type="button" class="ra-x" data-issue="p_'+m.rule.id+'">'+esc(t.slice(m.s,m.e))+'</button>';
-      var later=ms.slice(k+1).some(function(n){return n.rule.fix===m.rule.fix;});
+      var n=note("p_"+m.rule.id,m.rule.fix);
+      h+='<button type="button" class="ra-x" data-issue="p_'+m.rule.id+'" data-anchor="'+n+'">'+esc(t.slice(m.s,m.e))+'</button>'+sup(n);
+      var later=ms.slice(k+1).some(function(o){return o.rule.fix===m.rule.fix;});
       if(!later)h+='<button type="button" class="ra-fix" data-issue="p_'+m.rule.id+'">→ '+esc(m.rule.fix)+'</button>';
       pos=m.e;
     });
     return h+esc(t.slice(pos,b));
   }
-  var DATE=/\s*[(,|–-]?\s*\(?((?:(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Sept|Oct|Nov|Dec)[a-z]*\.?\s+)?(?:19|20)\d{2}\s*(?:-|–|to)\s*(?:(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Sept|Oct|Nov|Dec)[a-z]*\.?\s+)?(?:(?:19|20)\d{2}|Present|Current|Now)|(?:19|20)\d{2})\)?\s*$/i;
+  function trimRange(t,a,b){while(a<b&&/\s/.test(t[a]))a++;while(b>a&&/\s/.test(t[b-1]))b--;return [a,b];}
+  var DATE=/\s*[(,|–-]?\s*\(?((?:(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Sept|Oct|Nov|Dec)[a-z]*\.?\s+|\d{1,2}\/)?(?:19|20)\d{2}\s*(?:-|–|to)\s*(?:(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Sept|Oct|Nov|Dec)[a-z]*\.?\s+|\d{1,2}\/)?(?:(?:19|20)\d{2}|Present|Current|Now)|(?:19|20)\d{2})\)?\s*$/i;
   var CONTACT=/@|\||linkedin|github|https?:|www\.|\(\d{3}\)|\d{3}[\s.-]\d{3}[\s.-]\d{4}/i;
-  function missing(issue,txt){return '<button type="button" class="ra-missing" data-issue="'+issue+'">'+txt+'</button>';}
+  function missing(issue,txt){var n=note(issue,null);return '<button type="button" class="ra-missing" data-issue="'+issue+'" data-anchor="'+n+'"><span class="ra-n ra-n-in">'+n+'</span>'+txt+'</button>';}
 
   function paperHtml(r){
+    NOTES=[];
     var L=A.lines,h="",inList=false,fh=-1;
     for(var j=0;j<L.length;j++)if(L[j].head){fh=j;break;}
     var hdrEnd=fh<0?Math.min(L.length,3):fh;
     function closeList(){if(inList){h+='</ul>';inList=false;}}
+    var hdr=L.slice(0,hdrEnd),contacts=[],titles=[];
+    hdr.slice(1).forEach(function(l){(CONTACT.test(l.text)?contacts:titles).push(l);});
     h+='<div class="ra-rhead">';
-    L.slice(0,hdrEnd).forEach(function(l,i){
-      if(i===0){h+='<p class="ra-rname">'+marked(l,0,l.text.length)+'</p>';if(!r.title)h+=missing("title","+ Your target title goes here, e.g. “Data Analyst”");return;}
-      h+='<p class="'+(CONTACT.test(l.text)?"ra-rcontact":"ra-rtitle")+'">'+marked(l,0,l.text.length)+'</p>';
-    });
-    if(!r.links)h+=missing("links","+ Add your LinkedIn and portfolio links up here");
+    if(hdr[0]){var nm=hdr[0],sp=nm.text.lastIndexOf(" ");
+      h+='<p class="ra-rname">'+(sp>0?marked(nm,0,sp)+' <span class="ra-rlast">'+marked(nm,sp+1,nm.text.length)+'</span>':marked(nm,0,nm.text.length))+'</p>';}
+    titles.forEach(function(l){h+='<p class="ra-rtitle">'+marked(l,0,l.text.length)+'</p>';});
+    if(!r.title)h+=missing("title","Your target title goes here, e.g. “Data Analyst”");
+    if(contacts.length)h+='<p class="ra-rbar">'+contacts.map(function(l){return marked(l,0,l.text.length);}).join(' <span>|</span> ')+'</p>';
+    if(!r.links)h+=missing("links","Add your LinkedIn and portfolio links up here");
     h+='</div>';
     for(var i=hdrEnd;i<L.length;i++){
       var l=L[i];
       if(l.head){
-        closeList();h+='<p class="ra-rsec">'+esc(l.text)+'</p>';
+        closeList();h+='<p class="ra-rsec">'+esc(l.text.charAt(0).toUpperCase()+l.text.slice(1).toLowerCase())+'</p>';
         if(l.head==="skills"&&!r.skills)h+=missing("skills",A.meta.tools+" tools listed. Cut to the 4 or 5 the job asks for.");
         if(l.head==="skills"&&!r.skillpct)h+=missing("skillpct","Remove skill percentages and ratings");
         if(l.head==="projects"&&!r.order)h+=missing("order","Move this section below your experience");
+        if(l.head==="skills"&&!r.tools)h+=missing("tools","No data tools here yet (SQL, Excel, Tableau, Power BI...)");
+        if(l.head==="experience"&&!r.proof)h+=missing("proof","Nothing here shows you working with data yet");
         continue;
       }
       if(l.bullet){
@@ -457,18 +505,83 @@
         var bad=(l.marks&&l.marks.length)||l.nonum;
         var good=!bad&&/\d|%|\$/.test(l.text);
         var first=l.marks&&l.marks.length?"p_"+l.marks[0].rule.id:"nonum";
-        h+='<li class="'+(bad?"ra-bad":good?"ra-good":"")+'">'+(bad?'<button type="button" class="ra-mk ra-mk-x" data-issue="'+first+'" aria-label="Why this is flagged">✕</button>':good?'<span class="ra-mk ra-mk-ok" aria-hidden="true">✓</span>':'')+marked(l,st,l.text.length)+(l.nonum?'<button type="button" class="ra-add" data-issue="nonum">+ add the result</button>':'')+'</li>';
+        var body=marked(l,st,l.text.length);
+        if(l.nonum){var nn=note("nonum","Add the result: time saved, errors cut, faster");body+='<button type="button" class="ra-add" data-issue="nonum" data-anchor="'+nn+'">+ add the result</button>'+sup(nn);}
+        h+='<li class="'+(bad?"ra-bad":good?"ra-good":"")+'">'+(bad?'<button type="button" class="ra-mk ra-mk-x" data-issue="'+first+'" aria-label="Why this is flagged">✕</button>':good?'<span class="ra-mk ra-mk-ok" aria-hidden="true">✓</span>':'')+body+'</li>';
         continue;
       }
       closeList();
-      var dm=(l.sec==="experience"||l.sec==="projects"||l.sec==="education"||l.sec==="certs")?l.text.match(DATE):null;
-      if(dm&&dm.index>0){h+='<p class="ra-rjob"><span>'+marked(l,0,dm.index)+'</span><span class="ra-rdate">'+esc(dm[1])+'</span></p>';}
-      else if(l.sec==="experience"||l.sec==="projects")h+='<p class="ra-rjob"><span>'+marked(l,0,l.text.length)+'</span></p>';
+      if(l.sec==="skills"&&!/:/.test(l.text)&&l.text.split(/[,|;•]/).length>=4){
+        h+='<ul class="ra-rskills">';var t=l.text,a=0;
+        for(var k=0;k<=t.length;k++){if(k===t.length||/[,|;•]/.test(t[k])){var rg=trimRange(t,a,k);if(rg[1]>rg[0])h+='<li>'+marked(l,rg[0],rg[1])+'</li>';a=k+1;}}
+        h+='</ul>';continue;
+      }
+      var job=(l.sec==="experience"||l.sec==="projects"||l.sec==="education"||l.sec==="certs");
+      var dm=job?l.text.match(DATE):null;
+      if(job&&(dm&&dm.index>0||l.sec==="experience")){
+        var end=dm&&dm.index>0?dm.index:l.text.length,cm=l.text.slice(0,end).indexOf(", ");
+        if(cm>0&&l.sec==="experience"){h+='<div class="ra-rjob"><b>'+marked(l,0,cm)+'</b>'+(dm&&dm.index>0?'<span class="ra-rdate">'+esc(dm[1])+'</span>':'')+'</div><p class="ra-rco">'+marked(l,cm+2,end)+'</p>';}
+        else h+='<div class="ra-rjob"><b>'+marked(l,0,end)+'</b>'+(dm&&dm.index>0?'<span class="ra-rdate">'+esc(dm[1])+'</span>':'')+'</div>';
+      }
       else h+='<p class="ra-rp">'+marked(l,0,l.text.length)+'</p>';
     }
     closeList();
     return h;
   }
+
+  /* desktop: notes in the nearest side margin, with connector lines */
+  function layoutNotes(){
+    var doc=ROOT.querySelector(".ra-doc");if(!doc)return;
+    var layer=doc.querySelector(".ra-notes"),svg=doc.querySelector(".ra-lines");
+    layer.innerHTML="";svg.innerHTML="";doc.style.minHeight="";
+    var wide=doc.clientWidth>=1040;doc.classList.toggle("ra-wide",wide);
+    if(!wide||!NOTES.length)return;
+    var paper=doc.querySelector(".ra-paper"),D=doc.getBoundingClientRect(),P=paper.getBoundingClientRect();
+    var pl=P.left-D.left,pr=P.right-D.left,cx=(pl+pr)/2,gap=30;
+    var W=Math.min(300,pl-gap-4);
+    var items=NOTES.map(function(nt){
+      var as=doc.querySelectorAll('[data-anchor="'+nt.n+'"]');if(!as.length)return null;
+      var pts=[];as.forEach(function(a){var R=a.getBoundingClientRect();pts.push({y:R.top-D.top+R.height/2,mx:R.left-D.left+R.width/2});});
+      var el=document.createElement("button");el.type="button";el.className="ra-note";el.setAttribute("data-issue",nt.issue);el.setAttribute("data-note",nt.n);el.style.width=W+"px";
+      var it=ISSUES[nt.issue];
+      var red=CHECKS.some(function(c){return c.red&&(c.issue===nt.issue||c.id===it.check);});
+      el.innerHTML='<span class="ra-note-n">'+nt.n+'</span><span class="ra-note-b"><span class="ra-note-h">'+esc(it.title)+(red?'<span class="ra-tag">Red flag</span>':'')+(pts.length>1?'<span class="ra-note-x">×'+pts.length+'</span>':'')+'</span>'+(nt.fix?'<span class="ra-note-f">→ '+esc(nt.fix)+'</span>':'<span class="ra-note-w">'+esc(it.why)+'</span>')+'</span><span class="ra-note-m">Why</span>';
+      layer.appendChild(el);
+      return {el:el,n:nt.n,pts:pts,ay:pts[0].y,mx:pts[0].mx,h:el.offsetHeight};
+    }).filter(Boolean).sort(function(x,y){return x.ay-y.ay;});
+    var bottom={L:0,R:0},maxB=0;
+    items.forEach(function(it){
+      var pref=it.mx<cx?"L":"R",oth=pref==="L"?"R":"L";
+      var want=it.ay-22;
+      var tp=Math.max(want,bottom[pref]+10),to=Math.max(want,bottom[oth]+10);
+      var side=(tp-want)>(to-want)+70?oth:pref,top=side===pref?tp:to;
+      it.side=side;it.top=top;bottom[side]=top+it.h;maxB=Math.max(maxB,bottom[side]);
+      it.el.style.top=top+"px";it.el.style.left=(side==="L"?pl-gap-W:pr+gap)+"px";it.el.classList.add(side==="L"?"ra-note-l":"ra-note-r");
+    });
+    if(maxB>doc.offsetHeight)doc.style.minHeight=(maxB+20)+"px";
+    svg.setAttribute("width",doc.clientWidth);svg.setAttribute("height",Math.max(doc.offsetHeight,maxB+20));
+    var placed={L:[],R:[]};
+    items.forEach(function(it){
+      var seen=[];
+      it.pts.forEach(function(pt){
+        if(seen.some(function(y){return Math.abs(y-pt.y)<14;}))return;seen.push(pt.y);
+        var edge=it.side==="L"?pl:pr,dir=it.side==="L"?-1:1,off=0;
+        while(placed[it.side].some(function(q){return Math.abs(q.y-pt.y)<26&&q.off===off;}))off+=28;
+        placed[it.side].push({y:pt.y,off:off});
+        var px=edge+dir*off;
+        var pin=document.createElement("button");pin.type="button";pin.className="ra-pin";pin.setAttribute("data-issue",it.el.getAttribute("data-issue"));pin.setAttribute("data-note",it.n);pin.textContent=it.n;
+        pin.style.left=(px-13)+"px";pin.style.top=(pt.y-13)+"px";layer.appendChild(pin);
+        var y1=it.top+22,x1=it.side==="L"?pl-gap:pr+gap,xp=px+dir*13;
+        var path=document.createElementNS("http://www.w3.org/2000/svg","path"),xm=(x1+xp)/2;
+        path.setAttribute("d",Math.abs(y1-pt.y)>4?"M"+x1+" "+y1+" C"+xm+" "+y1+" "+xm+" "+pt.y+" "+xp+" "+pt.y:"M"+x1+" "+y1+" L"+xp+" "+y1);
+        path.setAttribute("data-line",it.n);svg.appendChild(path);
+      });
+    });
+  }
+  var rsT;window.addEventListener("resize",function(){clearTimeout(rsT);rsT=setTimeout(layoutNotes,150);});
+  function hl(n,on){if(!n)return;var q='[data-anchor="'+n+'"],[data-note="'+n+'"],[data-line="'+n+'"]';ROOT.querySelectorAll(q).forEach(function(e){e.classList.toggle("ra-hl",on);});}
+  ROOT.addEventListener("mouseover",function(e){var t=e.target.closest("[data-note],[data-anchor]");if(t)hl(t.getAttribute("data-note")||t.getAttribute("data-anchor"),true);});
+  ROOT.addEventListener("mouseout",function(e){var t=e.target.closest("[data-note],[data-anchor]");if(t)hl(t.getAttribute("data-note")||t.getAttribute("data-anchor"),false);});
 
   function render(){
     A=analyze(state.text);
@@ -488,13 +601,14 @@
     if(flags)h+='<p class="ra-lead" style="margin-top:12px;color:var(--red);font-weight:700">You have '+flags+' red flag'+(flags===1?"":"s")+' recruiters reject on sight.</p>';
     h+='</section>';
 
-    h+='<section class="ra-card"><h3 class="ra-sech">Your resume, marked up</h3><p class="ra-lead">Tap any <b style="color:var(--red)">✕</b> or crossed-out phrase to see why, in Kedeisha\'s words, with a real before and after.</p>';
-    h+='<div class="ra-legend"><span><i style="background:#fff1f3;border:1px solid #fecdd6"></i>Cut this</span><span><i style="background:var(--green-box);border:1px solid var(--green-b)"></i>Direction to fix</span><span><i style="background:#fff7e6;border:1px dashed #fcd34d"></i>Missing</span></div>';
-    h+='<div class="ra-paper">'+paperHtml(r)+'</div>';
-    h+='<p class="ra-dnote">The green notes point you in the right direction. They don\'t rewrite your lines for you. That\'s what we do together on the call.</p>';
+    h+='<div class="ra-dochead"><h3 class="ra-sech">Your resume, marked up</h3><p class="ra-lead">Tap any <b style="color:var(--red)">✕</b>, crossed-out phrase or note to see why, in Kedeisha\'s words, with a real before and after.</p>';
+    h+='<div class="ra-legend"><span><i style="background:#fff1f3;border:1px solid #fecdd6"></i>Cut this</span><span><i style="background:var(--green-box);border:1px solid var(--green-b)"></i>Direction to fix</span><span><i style="background:#fff7e6;border:1px dashed #fcd34d"></i>Missing</span></div></div>';
+    h+='<div class="ra-doc"><svg class="ra-lines" aria-hidden="true"></svg><div class="ra-paper">'+paperHtml(r)+'</div><div class="ra-notes"></div></div>';
+    h+='<p class="ra-dnote ra-dochead">The notes point you in the right direction. They don\'t rewrite your lines for you. That\'s what we do together on the call.</p>';
 
+    h+='<section class="ra-card">';
     var fails=CHECKS.filter(function(c){return !r[c.id];}).sort(function(a,b){return b.red-a.red;}),passes=CHECKS.filter(function(c){return r[c.id];});
-    h+='<h3 class="ra-sech" style="margin-top:22px">Your checklist</h3><p class="ra-lead">'+pass+' of '+total+' passed. Tap any item for the why.</p><ul class="ra-checks">';
+    h+='<h3 class="ra-sech">Your checklist</h3><p class="ra-lead">'+pass+' of '+total+' passed. Tap any item for the why.</p><ul class="ra-checks">';
     fails.concat(passes).forEach(function(c){var ok=r[c.id];
       h+='<li><button type="button" class="ra-check '+(ok?"ra-pass":"ra-fail")+'" data-issue="'+c.issue+'"'+(ok?' data-pass="1"':'')+'><span class="ra-dot">'+(ok?"✓":"✕")+'</span><span><b>'+esc(c.label)+(!ok&&c.red?'<span class="ra-tag">Red flag</span>':'')+'</b>'+(ok?'':'<small>'+esc(ISSUES[c.issue].why)+'</small>')+'</span>'+(ok?'':'<span class="ra-more">Why</span>')+'</button></li>';});
     h+='</ul></section>';
@@ -550,7 +664,7 @@
     if(a==="paste"){$("ra-paste").classList.toggle("ra-hidden");$("ra-text").focus();}
     else if(a==="paste-go"){var t=$("ra-text").value;if(t.replace(/\s/g,"").length<80){showErr("That looks too short. Paste your whole resume, top to bottom.");return;}$("ra-err").classList.add("ra-hidden");start(t);}
     else if(a==="sample"){start(SAMPLE);}
-    else if(a==="results"){if(b.disabled)return;render();show("ra-results");}
+    else if(a==="results"){if(b.disabled)return;render();show("ra-results");requestAnimationFrame(layoutNotes);setTimeout(layoutNotes,400);}
     else if(a==="close"){closeSheet();}
     else if(a==="restart"){state={lines:[],answers:{}};$("ra-text").value="";closeSheet();show("ra-upload");}
   });

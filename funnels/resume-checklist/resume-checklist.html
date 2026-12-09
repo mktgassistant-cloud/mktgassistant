@@ -241,7 +241,7 @@
       <div class="rc-zone" data-z="2"><span class="rc-zlabel">3. Most recent job</span><div class="rc-bars"><div class="rc-bar rc-b-dark" style="width:55%"></div><div class="rc-bar" style="width:95%"></div><div class="rc-bar" style="width:85%"></div><div class="rc-bar" style="width:75%"></div></div></div>
       <div class="rc-zone" style="margin-bottom:0"><div class="rc-bars"><div class="rc-bar" style="width:40%"></div><div class="rc-bar" style="width:80%"></div><div class="rc-bar" style="width:65%"></div></div></div>
     </div>
-    <p class="rc-scan-note" id="rc-scan-note">“My eyes hit at the top of the page and I'll glance at the role that you're targeting and I'll look for a couple skills and then I will jump to your most recent experience.” (Video 1)</p>
+    <p class="rc-scan-note" id="rc-scan-note">“My eyes hit at the top of the page and I'll glance at the role that you're targeting and I'll look for a couple skills and then I will jump to your most recent experience.”</p>
   </div>
 
   <button type="button" class="rc-btn rc-start" data-act="start" id="rc-startbtn">Start the checklist</button>
@@ -381,15 +381,15 @@
     h+='<ul class="rc-list">';
     s.items.forEach(function(it){
       var on=!!state.checked[it.id];
-      h+='<li><label class="rc-item'+(on?" rc-checked":"")+'"><input type="checkbox" data-id="'+it.id+'"'+(on?" checked":"")+'><span class="rc-box">'+CHECK+'</span><span><span class="rc-itext">'+esc(it.text)+'</span><span class="rc-why" style="display:block">'+esc(it.why)+'</span><span class="rc-tags">'+(it.red?'<span class="rc-tag rc-red">Red flag if missing</span>':'')+'<span class="rc-tag">Video '+esc(it.v)+'</span></span></span></label></li>';
+      h+='<li><label class="rc-item'+(on?" rc-checked":"")+'"><input type="checkbox" data-id="'+it.id+'"'+(on?" checked":"")+'><span class="rc-box">'+CHECK+'</span><span><span class="rc-itext">'+esc(it.text)+'</span><span class="rc-why" style="display:block">'+esc(it.why)+'</span><span class="rc-tags">'+(it.red?'<span class="rc-tag rc-red">Red flag if missing</span>':'')+'</span></span></label></li>';
     });
     h+='</ul>';
     if(s.cards&&s.cards.length){
       h+='<div class="rc-flips"><h3>Real before and after</h3><p class="rc-lead">From Kedeisha\'s videos. Tap a card to flip it.</p><div class="rc-fgrid">';
       s.cards.forEach(function(c){
         h+='<button type="button" class="rc-flip" aria-pressed="false" data-act="flip"><span class="rc-flip-in">'+
-          '<span class="rc-face rc-front"><span class="rc-flabel">Before</span><span class="rc-ftext">'+esc(c.before)+'</span><span class="rc-fhint"><span>Tap to see the fix</span><span>Video '+esc(c.v)+'</span></span></span>'+
-          '<span class="rc-face rc-back"><span class="rc-flabel">After</span><span class="rc-ftext">'+esc(c.after)+'</span><span class="rc-fhint"><span>Tap to flip back</span><span>Video '+esc(c.v)+'</span></span></span>'+
+          '<span class="rc-face rc-front"><span class="rc-flabel">Before</span><span class="rc-ftext">'+esc(c.before)+'</span><span class="rc-fhint"><span>Tap to see the fix</span></span></span>'+
+          '<span class="rc-face rc-back"><span class="rc-flabel">After</span><span class="rc-ftext">'+esc(c.after)+'</span><span class="rc-fhint"><span>Tap to flip back</span></span></span>'+
           '</span></button>';
       });
       h+='</div></div>';
@@ -464,7 +464,7 @@
     var it=open[0];
     state.nudged[i]=true;
     $("rc-says-sub").textContent=open.length+" thing"+(open.length===1?"":"s")+" in "+SECTIONS[i].name+" still unticked.";
-    $("rc-says-quote").innerHTML="“"+esc(it.quote)+"”<cite>Kedeisha Bryan, Video "+esc(it.v)+"</cite>";
+    $("rc-says-quote").innerHTML="“"+esc(it.quote)+"”<cite>Kedeisha Bryan</cite>";
     $("rc-modal").classList.remove("rc-hidden");
     pendingNext=i+1;
     return true;
@@ -479,7 +479,7 @@
     var zones=ROOT.querySelectorAll(".rc-zone[data-z]");
     for(var i=0;i<zones.length;i++)zones[i].classList.remove("rc-lit");
     var t=7,el=$("rc-timer");el.textContent=t+"s";
-    for(var k=1;k<=7;k++)(function(k){scanT.push(setTimeout(function(){el.textContent=(7-k)+"s";if(k===7){$("rc-scan-note").textContent="“You're trying to earn the eighth second and then the ninth and then the 10th.” (Video 1)";}},k*1000));})(k);
+    for(var k=1;k<=7;k++)(function(k){scanT.push(setTimeout(function(){el.textContent=(7-k)+"s";if(k===7){$("rc-scan-note").textContent="“You're trying to earn the eighth second and then the ninth and then the 10th.” ";}},k*1000));})(k);
     [0,2000,4200].forEach(function(ms,z){scanT.push(setTimeout(function(){zones[z].classList.add("rc-lit");},ms+300));});
   }
 

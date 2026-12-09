@@ -4,7 +4,7 @@
   The only external file is pdf.js (cdnjs, pinned 3.11.174), loaded when someone uploads a PDF, to read the text.
   The resume never leaves the visitor's browser: nothing is uploaded, sent or saved.
   Booking link (several places) uses the Hyros UTM: utm_source=hyros, utm_medium=el, utm_campaign=webinar_bonus.
-  Every quote and before/after comes from Kedeisha's videos (video number shown on each).
+  Every quote and before/after comes from Kedeisha's videos (source video tracked in the data, not shown).
 -->
 <div id="dimra">
 <style>
@@ -605,7 +605,7 @@
 
     var h='<section class="ra-encourage"><div class="ra-enc-top"><div class="ra-photo"><img src="'+PHOTO+'" alt="Kedeisha Bryan"></div><div><p class="ra-enc-k">Before you scroll</p><h3>This is about your resume, not you.</h3></div></div>'+
       '<p>Every mark below is a fix to how your resume reads, not a judgment of what you can do. Truck drivers, teachers, nurses, retail and admin folks can all become data analysts. Your past work is usually where your best story is hiding. We just have to make it visible.</p>'+
-      '<blockquote>“Being new to the data analytics space and having no professional experience are not the same thing... You already have more experience than you think. You just need to learn how to translate it.”<cite>Kedeisha Bryan, Video 1</cite></blockquote></section>';
+      '<blockquote>“Being new to the data analytics space and having no professional experience are not the same thing... You already have more experience than you think. You just need to learn how to translate it.”<cite>Kedeisha Bryan</cite></blockquote></section>';
     h+='<section class="ra-card"><p class="ra-step">Your audit</p><h2 class="ra-h2">Would a recruiter call you back?</h2>';
     h+='<div class="ra-grade-wrap"><div class="ra-grade">'+g.g+'</div><div><p class="ra-gcopy">'+esc(g.t)+'</p><p class="ra-pct">'+pass+' of '+total+' checks passed</p></div></div>';
     h+='<div class="ra-track"><div class="ra-fill" style="width:'+fill+'%"></div></div><div class="ra-scale">'+LVL.map(function(n,k){return '<span'+(k===lvl?' class="ra-on"':'')+'>'+n+'</span>';}).join("")+'</div>';
@@ -643,8 +643,8 @@
     var h='<div class="ra-dh"><h3 id="ra-mt">'+(pass?"You passed: ":"")+esc(it.title)+'</h3><button type="button" class="ra-close" data-act="close" aria-label="Close">×</button></div>';
     h+='<p class="ra-dwhy">'+esc(it.why)+'</p>';
     h+='<div class="ra-says"><div class="ra-photo"><img src="'+PHOTO+'" alt=""></div>Kedeisha says</div>';
-    h+='<div class="ra-quote">“'+esc(it.quote)+'”<cite>Video '+esc(it.v)+'</cite></div>';
-    if(it.ex&&EX[it.ex]){var e=EX[it.ex];h+='<div class="ra-ba"><div class="ra-b"><small>Before</small><br>'+esc(e.before)+'</div><div class="ra-a"><small>After</small>'+esc(e.after)+'</div></div><p class="ra-dnote">A real example from Kedeisha\'s video '+esc(e.v)+'. Want yours rewritten like this? That\'s the call.</p>';}
+    h+='<div class="ra-quote">“'+esc(it.quote)+'”<cite>Kedeisha Bryan</cite></div>';
+    if(it.ex&&EX[it.ex]){var e=EX[it.ex];h+='<div class="ra-ba"><div class="ra-b"><small>Before</small><br>'+esc(e.before)+'</div><div class="ra-a"><small>After</small>'+esc(e.after)+'</div></div><p class="ra-dnote">A real example from Kedeisha\'s videos. Want yours rewritten like this? That\'s the call.</p>';}
     h+='<a class="ra-btn" href="'+esc(BOOK)+'" target="_top">Get my resume reviewed</a>';
     $("ra-dialog").innerHTML=h;$("ra-modal").classList.remove("ra-hidden");
   }

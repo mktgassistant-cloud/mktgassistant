@@ -654,7 +654,7 @@
     h+='<p class="ra-dwhy">'+esc(it.why)+'</p>';
     h+='<div class="ra-says"><div class="ra-photo"><img src="'+PHOTO+'" alt=""></div>Kedeisha says</div>';
     h+='<div class="ra-quote">“'+esc(it.quote)+'”<cite>Kedeisha Bryan</cite></div>';
-    if(it.ex&&EX[it.ex]){var e=EX[it.ex];h+='<div class="ra-ba"><div class="ra-b"><small>Before</small><br>'+esc(e.before)+'</div><div class="ra-a"><small>After</small>'+esc(e.after)+'</div></div><p class="ra-dnote">Want yours rewritten like this? That\'s what the call is for.</p>';}
+    if(it.ex&&EX[it.ex]){var e=EX[it.ex];h+='<div class="ra-ba"><div class="ra-b"><small>Before</small><br>'+esc(e.before)+'</div><div class="ra-a"><small>After</small>'+esc(e.after)+'</div></div>';}
     h+='<p class="ra-hook">Can\'t back up your resume yet? Let\'s build the proof together.</p><a class="ra-btn" href="'+esc(BOOK)+'" target="_top">Book my free Strategy Call</a>';
     $("ra-dialog").innerHTML=h;$("ra-modal").classList.remove("ra-hidden");
   }

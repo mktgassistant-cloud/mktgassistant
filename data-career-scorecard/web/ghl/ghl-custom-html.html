@@ -1,0 +1,660 @@
+<!--
+  Data Career Readiness Scorecard (Data in Motion)
+  Paste this whole file into a GoHighLevel "Custom HTML/Javascript" element.
+  Flow: landing -> role + 7 sections (one at a time) -> optional GoHighLevel form -> full results.
+  Settings are in the CONFIG block at the top of the script.
+  GENERATED FILE: edit data-career-scorecard/web/ghl/template.html and run `npm run build:ghl`.
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  /* Data Career Blueprint / Data in Motion brand. Everything is scoped to #dcs-card. */
+  html, body, .hl_page-preview--content { background: #07080d !important; }
+  .c-section, .c-row, .c-column { background: transparent !important; }
+  #dcs-card {
+    --bg: #07080d; --panel: #0d1336; --line: rgba(102, 126, 234, .28); --ink: #ffffff; --muted: #a3abc4;
+    --blue: #0038ff; --violet: #667eea; --coral: #ff6240; --green: #37ca37; --amber: #f5b301; --radius: 14px;
+    background: radial-gradient(1200px 600px at 50% -200px, rgba(0, 56, 255, .18), transparent 70%), var(--bg);
+    color: var(--ink); font: 17px/1.6 Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    -webkit-font-smoothing: antialiased; text-align: left; min-height: 100vh;
+  }
+  #dcs-card *, #dcs-card *::before, #dcs-card *::after { box-sizing: border-box; }
+  #dcs-card .dcs-wrap { max-width: 640px; margin: 0 auto; padding: 22px 16px 40px; }
+  #dcs-card .dcs-logo { display: block; width: 64px; height: 64px; margin: 0 auto 22px; border-radius: 50%; box-shadow: 0 0 28px rgba(24, 139, 246, .35); }
+  #dcs-card .dcs-screen { display: none; }
+  #dcs-card .dcs-screen.dcs-active { display: block; animation: dcs-fade .25s ease; }
+  @keyframes dcs-fade { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+  #dcs-card h1, #dcs-card h2, #dcs-card h3, #dcs-card p { color: var(--ink); font-family: inherit; padding: 0; }
+  #dcs-card .dcs-eyebrow { display: block; text-align: center; font-size: 12px; font-weight: 800; letter-spacing: .14em; color: var(--coral); margin-bottom: 12px; text-transform: uppercase; }
+  #dcs-card h1 { font-size: 34px; line-height: 1.1; font-weight: 900; letter-spacing: -.025em; margin: 0 0 14px; text-align: center; }
+  #dcs-card h2 { font-size: 22px; line-height: 1.3; font-weight: 800; letter-spacing: -.01em; margin: 0 0 18px; }
+  #dcs-card h3 { font-size: 19px; line-height: 1.3; font-weight: 800; margin: 0 0 12px; }
+  #dcs-card p { font-size: 17px; line-height: 1.6; margin: 0 0 12px; }
+  #dcs-card b { font-weight: 700; }
+  #dcs-card .dcs-sub { color: var(--muted); font-size: 18px; text-align: center; margin: 0 auto 20px; max-width: 540px; }
+  #dcs-card .dcs-checks { list-style: none; padding: 0; margin: 0 auto 24px; max-width: 420px; }
+  #dcs-card .dcs-checks li { padding-left: 30px; position: relative; margin-bottom: 8px; font-weight: 600; }
+  #dcs-card .dcs-checks li::before { content: "✓"; position: absolute; left: 0; top: 0; color: var(--coral); font-weight: 900; font-size: 18px; }
+
+  #dcs-card .dcs-form-card { background: #fff; border-radius: var(--radius); padding: 6px; box-shadow: 0 10px 40px rgba(0, 56, 255, .25); min-height: 380px; }
+  #dcs-card .dcs-form-card iframe { display: block; width: 100%; min-height: 380px; border: none; border-radius: 8px; }
+  #dcs-card .dcs-trust { text-align: center; color: var(--muted); font-size: 14px; margin-top: 12px; }
+
+  #dcs-card .dcs-panel { position: relative; background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 28px 22px; overflow: hidden; }
+  #dcs-card .dcs-panel::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 3px; background: linear-gradient(90deg, var(--blue), var(--violet), var(--coral)); }
+
+  #dcs-card .dcs-btn {
+    display: block; width: 100%; text-align: center; text-decoration: none; cursor: pointer; white-space: normal;
+    font: inherit; font-weight: 800; font-size: 18px; line-height: 1.3; color: #fff;
+    background: linear-gradient(135deg, var(--blue), #2952e3); border: 1px solid rgba(255, 255, 255, .15);
+    border-radius: 10px; padding: 17px 18px; box-shadow: 0 6px 24px rgba(0, 56, 255, .45); transition: transform .08s, box-shadow .15s;
+  }
+  #dcs-card .dcs-btn:hover { color: #fff; text-decoration: none; box-shadow: 0 8px 32px rgba(0, 56, 255, .6); }
+  #dcs-card .dcs-btn:active { transform: translateY(1px); }
+  #dcs-card .dcs-arrow { color: var(--coral); }
+
+  /* Quiz */
+  #dcs-card .dcs-progress { display: flex; justify-content: space-between; align-items: center; font-size: 14px; color: var(--muted); margin-bottom: 8px; gap: 12px; }
+  #dcs-card .dcs-bar { height: 6px; background: rgba(255, 255, 255, .08); border-radius: 999px; overflow: hidden; margin-bottom: 22px; }
+  #dcs-card .dcs-bar > span { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--blue), var(--violet)); transition: width .3s ease; }
+  #dcs-card .dcs-section { color: var(--coral); font-size: 13px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; margin-bottom: 6px; }
+  #dcs-card .dcs-intro { color: var(--muted); font-size: 15px; margin-bottom: 14px; }
+  #dcs-card h2.dcs-opening { white-space: pre-line; font-size: 18px; font-weight: 600; line-height: 1.55; letter-spacing: 0; margin-bottom: 18px; }
+  #dcs-card .dcs-opts { display: grid; gap: 10px; }
+  #dcs-card .dcs-opt {
+    display: block; width: 100%; text-align: left; font: inherit; font-size: 16px; line-height: 1.45; color: var(--ink);
+    background: rgba(255, 255, 255, .03); border: 1.5px solid var(--line); border-radius: 10px;
+    padding: 14px 16px; margin: 0; cursor: pointer; white-space: normal; transition: border-color .15s, background .15s;
+  }
+  @media (hover: hover) { #dcs-card .dcs-opt:hover { border-color: var(--violet); background: rgba(102, 126, 234, .08); } }
+  #dcs-card .dcs-opt.dcs-picked { border-color: var(--violet); background: rgba(102, 126, 234, .18); font-weight: 700; }
+  #dcs-card .dcs-opt.dcs-unsure { background: none; border-style: dashed; color: var(--muted); text-align: center; font-size: 15px; padding: 10px 16px; }
+  #dcs-card .dcs-back { background: none; border: 0; color: var(--muted); font: inherit; font-size: 14px; cursor: pointer; padding: 0; }
+  #dcs-card .dcs-back[hidden] { visibility: hidden; display: inline; }
+
+  /* Loading */
+  #dcs-card .dcs-loading { text-align: center; padding: 40px 0; }
+  #dcs-card .dcs-spinner { width: 46px; height: 46px; border: 4px solid rgba(255, 255, 255, .1); border-top-color: var(--violet); border-radius: 50%; margin: 0 auto 18px; animation: dcs-spin .8s linear infinite; }
+  @keyframes dcs-spin { to { transform: rotate(360deg); } }
+
+  /* Results */
+  #dcs-card .dcs-result > section { margin-top: 18px; }
+  #dcs-card .dcs-step { color: var(--coral); font-size: 12px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; margin-bottom: 6px; display: block; }
+  #dcs-card .dcs-score { text-align: center; }
+  #dcs-card .dcs-dial { width: 150px; height: 150px; border-radius: 50%; margin: 0 auto 12px; display: grid; place-items: center;
+    background: conic-gradient(var(--dial-color) calc(var(--p) * 1%), rgba(255, 255, 255, .08) 0); }
+  #dcs-card .dcs-dial > div { width: 122px; height: 122px; border-radius: 50%; background: var(--panel); display: grid; place-items: center; font-size: 36px; font-weight: 900; line-height: 1; }
+  #dcs-card .dcs-dial small { display: block; font-size: 14px; color: var(--muted); font-weight: 700; margin-top: 4px; }
+  #dcs-card .dcs-level { display: inline-block; font-weight: 900; font-size: 24px; margin: 4px 0 6px; }
+  #dcs-card .dcs-range { color: var(--muted); font-size: 14px; }
+  #dcs-card .dcs-notice { border: 1px solid var(--amber); background: rgba(245, 179, 1, .08); border-radius: 10px; padding: 12px 14px; font-size: 15px; margin-top: 16px; }
+  #dcs-card .dcs-cat { padding: 12px 0; border-bottom: 1px solid var(--line); }
+  #dcs-card .dcs-cat:last-child { border-bottom: 0; }
+  #dcs-card .dcs-cat-head { display: flex; justify-content: space-between; gap: 12px; font-weight: 700; }
+  #dcs-card .dcs-cat-head span:last-child { white-space: nowrap; }
+  #dcs-card .dcs-meter { height: 8px; background: rgba(255, 255, 255, .08); border-radius: 999px; overflow: hidden; margin: 8px 0 6px; }
+  #dcs-card .dcs-meter > span { display: block; height: 100%; border-radius: 999px; }
+  #dcs-card .dcs-cat p { color: var(--muted); font-size: 14px; margin: 0; line-height: 1.5; }
+  #dcs-card .dcs-gap { border: 1px solid var(--line); border-radius: 12px; padding: 16px; margin-bottom: 10px; background: rgba(255, 255, 255, .02); }
+  #dcs-card .dcs-gap h4 { margin: 0 0 4px; font-size: 18px; font-weight: 800; color: var(--ink); }
+  #dcs-card .dcs-tag { display: inline-block; font-size: 12px; font-weight: 700; color: var(--muted); border: 1px solid var(--line); border-radius: 999px; padding: 2px 10px; margin: 0 6px 10px 0; text-transform: capitalize; }
+  #dcs-card .dcs-gap p { font-size: 15px; margin-bottom: 8px; }
+  #dcs-card .dcs-day { border-left: 3px solid var(--violet); padding: 4px 0 4px 14px; margin-bottom: 16px; }
+  #dcs-card .dcs-day.dcs-review { border-left-color: var(--coral); }
+  #dcs-card .dcs-day b { display: block; }
+  #dcs-card .dcs-day small { color: var(--muted); font-size: 12px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
+  #dcs-card .dcs-day p { font-size: 15px; margin: 4px 0 0; }
+  #dcs-card .dcs-list { padding-left: 20px; margin: 6px 0 0; }
+  #dcs-card .dcs-list li { font-size: 15px; margin-bottom: 4px; }
+  #dcs-card .dcs-cta { margin-top: 22px; padding-top: 22px; border-top: 1px solid var(--line); }
+  #dcs-card .dcs-note { text-align: center; color: var(--muted); font-size: 14px; margin-top: 12px; }
+  #dcs-card .dcs-disclaimer { color: #6b7391; font-size: 12px; text-align: center; margin-top: 26px; line-height: 1.5; }
+
+  @media (min-width: 640px) {
+    #dcs-card .dcs-wrap { padding-top: 40px; }
+    #dcs-card .dcs-panel { padding: 34px 34px; }
+    #dcs-card h1 { font-size: 42px; }
+  }
+</style>
+
+<div id="dcs-card">
+  <div class="dcs-wrap">
+    <img class="dcs-logo" src="data:image/webp;base64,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" alt="Data in Motion" width="64" height="64">
+
+    <!-- 1. LANDING -->
+    <section class="dcs-screen dcs-active" id="dcs-landing">
+      <span class="dcs-eyebrow">Free Data Career Readiness Scorecard</span>
+      <h1>How ready are you to land a data role?</h1>
+      <p class="dcs-sub">Get scored out of 100 across the 7 areas employers care about, see the gaps holding you back, and get a focused 7-day plan.</p>
+      <ul class="dcs-checks">
+        <li>Your readiness score and level</li>
+        <li>Your top 3 gaps, in priority order</li>
+        <li>A 7-day action plan built for your target role</li>
+      </ul>
+      <button class="dcs-btn" id="dcs-start" type="button">Start My Scorecard <span class="dcs-arrow">→</span></button>
+      <p class="dcs-trust">Free. About 5 minutes. One section at a time.</p>
+    </section>
+
+    <!-- 2. QUIZ -->
+    <section class="dcs-screen dcs-panel" id="dcs-quiz">
+      <div class="dcs-progress">
+        <button class="dcs-back" id="dcs-back" type="button">← Back</button>
+        <span id="dcs-count"></span>
+      </div>
+      <div class="dcs-bar"><span id="dcs-bar"></span></div>
+      <p class="dcs-section" id="dcs-section"></p>
+      <p class="dcs-intro" id="dcs-intro"></p>
+      <h2 id="dcs-qtext"></h2>
+      <div class="dcs-opts" id="dcs-opts"></div>
+    </section>
+
+    <!-- 3. FORM (GoHighLevel) -->
+    <section class="dcs-screen" id="dcs-gate">
+      <span class="dcs-eyebrow">✓ Scorecard complete</span>
+      <h1>Where should we send your results?</h1>
+      <p class="dcs-sub">Enter your first name and email to see your full scorecard now.</p>
+      <div class="dcs-form-card" id="dcs-form-card"></div>
+      <p class="dcs-trust">No spam. Unsubscribe anytime.</p>
+    </section>
+
+    <!-- 4. LOADING -->
+    <section class="dcs-screen dcs-panel" id="dcs-loading">
+      <div class="dcs-loading">
+        <div class="dcs-spinner"></div>
+        <p><b>Scoring your answers…</b></p>
+        <p style="color:var(--muted);font-size:15px">Checking all 7 areas and ranking your gaps.</p>
+      </div>
+    </section>
+
+    <!-- 5. RESULTS -->
+    <section class="dcs-screen dcs-panel dcs-result" id="dcs-result"></section>
+
+    <p class="dcs-disclaimer" id="dcs-disclaimer"></p>
+  </div>
+</div>
+
+<script>
+(function () {
+/* ==========================================================
+   SETTINGS
+   ========================================================== */
+var CONFIG = {
+  // GoHighLevel form shown before the results. Leave "" to skip the form
+  // and show results right away (useful for testing).
+  // Create a form with hidden fields named: scorecard_score, scorecard_level,
+  // scorecard_role, scorecard_top_gap, scorecard_answers.
+  // On Submit: either "Display thank you message" (results then open on this
+  // page automatically) or redirect to THIS page with ?step=results
+  ghlFormId: "",
+  ghlFormName: "Data Career Scorecard Opt In",
+  ghlDomain: "https://go.datacareerblueprint.com",
+};
+
+/* Scoring data generated from data-career-scorecard/config (do not edit here). */
+var DATA = {"product":{"name":"Data Career Readiness Scorecard","creator":"Kedeisha Bryan","brand":"Data in Motion","version":"1.0.0"},"bookingUrl":"https://datacareerblueprint.com/","openingMessage":"Let’s find out how ready you are to land a data role.\n\nI’m going to score you across 7 areas:\ncareer clarity, technical skills, projects, storytelling, resume/LinkedIn, interviews, and job search strategy.\n\nFirst question:\n\nWhat role are you trying to land right now?\nExamples: Data Analyst, Business Analyst, BI Analyst, Analytics Engineer, Data Scientist, or ‘I’m not sure yet.’","disclaimer":"Readiness levels are career coaching indicators, not scientifically validated employment predictions. Your score is not the percentage chance of receiving an offer.","cta":{"foundation":"Your biggest priority right now is building a focused foundation instead of trying to learn every data tool at once.\n\nIf you want help creating a roadmap that fits your background and career goals, book a FREE Data Career Clarity Call here:\n\nhttps://datacareerblueprint.com/","proof":"You have useful skills, but employers still need clearer evidence that you can solve business problems.\n\nIf you want help strengthening your projects, positioning, and job search strategy, book a FREE Data Career Clarity Call here:\n\nhttps://datacareerblueprint.com/","strong":"Your assessment suggests that you have a competitive foundation. Your next priority is making sure employers recognize your value and that your job search strategy creates the right opportunities.\n\nIf you want a personalized strategy for your next career move, book a FREE Data Career Clarity Call here:\n\nhttps://datacareerblueprint.com/"},"categories":[{"id":"career_clarity","name":"Career Clarity","max":10,"order":1},{"id":"technical_foundation","name":"Technical Foundation","max":20,"order":2},{"id":"project_proof","name":"Project Proof","max":20,"order":3},{"id":"data_storytelling","name":"Data Storytelling","max":15,"order":4},{"id":"resume_linkedin","name":"Resume and LinkedIn Positioning","max":15,"order":5},{"id":"interview_readiness","name":"Interview Readiness","max":10,"order":6},{"id":"job_search_strategy","name":"Job Search Strategy","max":10,"order":7}],"levels":[{"id":"not_ready_yet","label":"Not Ready Yet","min":0,"max":25,"ctaVariant":"foundation","meaning":"You are early in the transition. That is a starting point, not a verdict. The fastest progress will come from choosing one target role and building a small, focused set of core skills."},{"id":"foundation_stage","label":"Foundation Stage","min":26,"max":45,"ctaVariant":"foundation","meaning":"You have some of the building blocks in place. The priority now is turning that foundation into independent, practical ability before worrying about applications."},{"id":"building_proof","label":"Building Proof","min":46,"max":65,"ctaVariant":"proof","meaning":"You have useful skills. Employers now need clearer evidence that you can use them to solve business problems, so proof and positioning matter more than learning new tools."},{"id":"interview_ready_with_gaps","label":"Interview-Ready With Gaps","min":66,"max":80,"ctaVariant":"proof","meaning":"You are close to competitive. A few specific gaps are likely costing you callbacks or offers, and closing them is a matter of focus rather than starting over."},{"id":"strong_candidate","label":"Strong Candidate","min":81,"max":100,"ctaVariant":"strong","meaning":"You have a competitive foundation. Your results now depend most on how clearly employers see your value and how strategically you run your search."}],"rubric":{"categories":{"career_clarity":[{"id":"cc_target_role","name":"Target role clarity","max":3,"roleDependent":true},{"id":"cc_role_responsibilities","name":"Understanding role responsibilities","max":3,"roleDependent":true},{"id":"cc_industry_targeting","name":"Industry or company targeting","max":2},{"id":"cc_background_alignment","name":"Background-to-role alignment","max":2,"roleDependent":true}],"technical_foundation":[{"id":"tf_spreadsheets","name":"Spreadsheet skills","max":3},{"id":"tf_sql","name":"SQL","max":5},{"id":"tf_bi_visualization","name":"BI and visualization tools","max":4},{"id":"tf_python_or_role_tools","name":"Python or relevant role-specific analytical tools","max":2,"roleDependent":true,"roleTools":true},{"id":"tf_statistics","name":"Practical statistics","max":3},{"id":"tf_data_cleaning","name":"Data cleaning","max":3}],"project_proof":[{"id":"pp_completed_independent","name":"Completed work and independent execution","max":5},{"id":"pp_business_context","name":"Business problem and context","max":4},{"id":"pp_analytical_process","name":"Analytical process","max":4},{"id":"pp_visual_communication","name":"Visual communication","max":3},{"id":"pp_recommendations","name":"Recommendations and explanation","max":4}],"data_storytelling":[{"id":"ds_clear_communication","name":"Clear communication","max":4},{"id":"ds_business_interpretation","name":"Business interpretation","max":4},{"id":"ds_actionable_recommendations","name":"Actionable recommendations","max":4},{"id":"ds_decision_presentation","name":"Decision-oriented presentation","max":3}],"resume_linkedin":[{"id":"rl_target_alignment","name":"Target role alignment","max":3,"roleDependent":true},{"id":"rl_transferable_experience","name":"Transferable experience","max":4},{"id":"rl_evidence_accomplishments","name":"Evidence and accomplishments","max":4},{"id":"rl_linkedin","name":"LinkedIn positioning","max":2},{"id":"rl_project_visibility","name":"Project or portfolio visibility","max":2}],"interview_readiness":[{"id":"ir_behavioral","name":"Behavioral storytelling","max":3},{"id":"ir_technical_explanation","name":"Technical explanation","max":3},{"id":"ir_assessment_readiness","name":"Assessment readiness","max":2},{"id":"ir_portfolio_walkthrough","name":"Portfolio walkthrough","max":2}],"job_search_strategy":[{"id":"js_targeted_applications","name":"Targeted applications","max":3},{"id":"js_networking","name":"Networking and outreach","max":3},{"id":"js_tracking","name":"Application and conversion tracking","max":2},{"id":"js_iteration","name":"Follow-up and continuous improvement","max":2}]},"roles":{"data_analyst":{"label":"Data Analyst","aliases":["data analyst","da","analyst","data analytics"],"acceptedTools":["python","r"],"toolNames":{"sql":"SQL","bi":"Power BI or Tableau","analysis":"Python"},"categoryRelevance":{}},"business_analyst":{"label":"Business Analyst","aliases":["business analyst","ba"],"acceptedTools":["python","r","excel_advanced_modeling"],"toolNames":{"sql":"SQL","bi":"Power BI or Tableau","analysis":"Excel modeling"},"categoryRelevance":{"data_storytelling":1.1,"technical_foundation":0.9}},"bi_analyst":{"label":"BI Analyst","aliases":["bi analyst","business intelligence analyst","bi developer","power bi analyst"],"acceptedTools":["dax","power_query","python"],"toolNames":{"sql":"SQL","bi":"Power BI","analysis":"DAX"},"categoryRelevance":{}},"analytics_engineer":{"label":"Analytics Engineer","aliases":["analytics engineer","ae","analytics engineering"],"acceptedTools":["dbt","python"],"toolNames":{"sql":"SQL","bi":"a BI tool","analysis":"dbt"},"categoryRelevance":{"technical_foundation":1.1}},"data_scientist":{"label":"Data Scientist","aliases":["data scientist","ds","data science","machine learning"],"acceptedTools":["python","r"],"toolNames":{"sql":"SQL","bi":"a visualization library or BI tool","analysis":"Python"},"categoryRelevance":{"technical_foundation":1.1}},"unsure":{"label":"Not sure yet","aliases":["not sure","unsure","i'm not sure yet","i’m not sure yet","don't know","undecided"],"acceptedTools":["python","r"],"toolNames":{"sql":"SQL","bi":"Power BI or Tableau","analysis":"Python"},"categoryRelevance":{"career_clarity":1.4}},"other":{"label":"Other analytics role","aliases":[],"acceptedTools":["python","r"],"toolNames":{"sql":"SQL","bi":"Power BI or Tableau","analysis":"Python"},"categoryRelevance":{}}},"tools":{"python":"Python","r":"R","excel_advanced_modeling":"Advanced Excel modeling","dax":"DAX","power_query":"Power Query","dbt":"dbt"},"prioritization":{"status":"proposed","formula":"priority = ((pointsMissing / 20) x roleRelevance x (1 + severity) + missingEvidenceBoost + dependencyBonus) x upstreamPenalty; the top three are then ordered so a critical upstream gap comes before the gaps it blocks","severity":[{"belowRatio":0.4,"value":1,"label":"critical"},{"belowRatio":0.6,"value":0.5,"label":"significant"},{"belowRatio":0.8,"value":0.2,"label":"moderate"},{"belowRatio":1.01,"value":0,"label":"refinement"}],"missingEvidenceBoostPerPoint":0.03,"dependencyBonusPerBlockedCategory":0.15,"blockedBelowRatio":0.6,"criticalBelowRatio":0.4,"upstreamCriticalPenalty":0.5,"dependencies":{"career_clarity":["technical_foundation","resume_linkedin","job_search_strategy"],"technical_foundation":["project_proof"],"project_proof":["resume_linkedin","interview_readiness","data_storytelling"]},"gapTypes":{"career_clarity":"positioning","technical_foundation":"skill","project_proof":"skill","data_storytelling":"skill","resume_linkedin":"positioning","interview_readiness":"execution","job_search_strategy":"execution"}}},"copy":{"CATEGORY_COPY":{"career_clarity":{"whyItMatters":"Without a clear target role, it is hard to choose what to learn, which projects to build, or how to position yourself. Most other parts of the search depend on this decision.","closingImpact":"A clear target makes your learning, projects, resume, and applications point in the same direction.","nextBestAction":"Commit to one target role this week and map your background to its day-to-day responsibilities before adding new skills.","plan":[{"objective":"Pick one target role","action":"Read 10 current {role} job postings in {industry} and highlight the tasks, tools, and outcomes that repeat.","deliverable":"A one-page list of the 5 most common responsibilities and the 5 most common tools."},{"objective":"Map your background to the role","action":"List three problems you solved in past jobs that involved numbers, reports, processes, or decisions, and match each one to a responsibility from your list.","deliverable":"A background-to-role map with three truthful matches."},{"objective":"Narrow your target market","action":"Choose one industry or company type where your background gives you context, and list 15 companies in it that hire for {role} work.","deliverable":"A target list of 15 companies with one reason for each."},{"objective":"Write your positioning statement","action":"Write a two-sentence statement covering the role you want, the problems you can solve, and the experience you bring.","deliverable":"A positioning statement you can reuse on LinkedIn and in outreach."},{"objective":"Validate your direction","action":"Send short messages to two people working in {role} roles asking what a typical week looks like.","deliverable":"Two sent messages and notes on any replies."},{"objective":"Confirm your skill priorities","action":"Compare your current skills against your responsibilities list and mark each one as have, partial, or missing.","deliverable":"A ranked list of the three skills to build first."}]},"technical_foundation":{"whyItMatters":"Employers need to see that you can handle core tasks such as querying, cleaning, and visualizing data on your own. Projects and technical interviews depend on these basics.","closingImpact":"Independent ability in a small set of core tools lets you build credible projects and handle technical screens.","nextBestAction":"Spend the next week on independent {sql} and data cleaning practice using business questions, rather than starting another course.","plan":[{"objective":"Write SQL independently","action":"Write five {sql} queries that answer business questions using a sales dataset, then explain the findings in three concise business recommendations.","deliverable":"A file with five queries, their results, and three recommendations."},{"objective":"Practice data cleaning","action":"Take a messy public dataset, document how you handle missing values, duplicates, and inconsistent formats, and save the cleaned version.","deliverable":"A cleaned dataset and a short cleaning log."},{"objective":"Build a focused dashboard","action":"Build one {bi} dashboard page with three visuals that answer one business question from your cleaned data.","deliverable":"A one-page dashboard and a screenshot of it."},{"objective":"Apply practical statistics","action":"Calculate averages, medians, and percent change for two segments in your data and write what the difference means for the business.","deliverable":"A short written comparison with the numbers that support it."},{"objective":"Strengthen joins and aggregations","action":"Write three {sql} queries that combine at least two tables and group results by a business dimension such as region or month.","deliverable":"Three working queries with a one-line explanation each."},{"objective":"Apply {analysis} to a real task","action":"Repeat one of your earlier analyses using {analysis} and note what was faster or clearer.","deliverable":"A short script or workbook plus your notes."}]},"project_proof":{"whyItMatters":"Projects show employers that you can solve business problems, not just use tools. Without them, your skills are hard to verify.","closingImpact":"One or two strong, business-focused projects give you proof to use on your resume, on LinkedIn, and in interviews.","nextBestAction":"Build one complete, business-focused project that ends in clear recommendations, then make it easy for employers to review.","plan":[{"objective":"Choose a business question","action":"Pick one realistic business question in {industry}, such as what drives repeat customers, delays, or rising costs, and find a public dataset that can answer it.","deliverable":"A one-paragraph project brief with the question, the dataset, and who would use the answer."},{"objective":"Prepare and analyze the data","action":"Clean the dataset and run the analysis needed to answer your question using {sql} or a spreadsheet.","deliverable":"A cleaned dataset and your analysis queries or formulas."},{"objective":"Visualize the findings","action":"Create three clear visuals in {bi} that each support one finding.","deliverable":"Three labeled visuals, each with a one-sentence takeaway."},{"objective":"Turn findings into recommendations","action":"Write three business recommendations based on your findings, each tied to a specific number.","deliverable":"A one-page summary of findings and recommendations."},{"objective":"Publish a reviewable case study","action":"Write the project up as a short case study covering the problem, approach, findings, and recommendations. Leave out any confidential employer data.","deliverable":"A shareable case study link or document."},{"objective":"Get feedback","action":"Ask one working analyst or peer to review your case study and point out anything unclear.","deliverable":"A list of feedback points and the changes you made."}]},"data_storytelling":{"whyItMatters":"Analysis creates value only when someone can act on it. Hiring managers look for candidates who can explain why findings matter and what to do next.","closingImpact":"Clear, decision-oriented communication turns your technical work into evidence of business impact.","nextBestAction":"Rework your strongest project so it leads with the decision it supports and ends with specific recommendations.","plan":[{"objective":"Lead with the decision","action":"Rewrite the summary of your strongest project so it opens with the decision it supports, followed by the evidence.","deliverable":"A five-sentence executive summary."},{"objective":"Explain without jargon","action":"Record a two-minute explanation of your project for a manager with no technical background.","deliverable":"A recording plus a list of the jargon you removed."},{"objective":"Move from finding to recommendation","action":"For three findings, write a statement on why each one matters and what the business should do next.","deliverable":"Three finding, impact, and action statements."},{"objective":"Make the dashboard decision-oriented","action":"Give your dashboard or slides a title that states the main insight, and add a short recommendations panel.","deliverable":"An updated dashboard or slide with an insight-led title."},{"objective":"Prepare for stakeholder questions","action":"Write down five questions a manager might ask about your analysis and answer each one in two sentences.","deliverable":"A five-question stakeholder Q&A."},{"objective":"Present it","action":"Present your project to a friend or peer in five minutes and ask what decision they would make.","deliverable":"Notes on whether your recommendation came through clearly."}]},"resume_linkedin":{"whyItMatters":"If your resume and LinkedIn do not clearly show the role you want and the value you bring, strong skills can still go unnoticed.","closingImpact":"Clear positioning helps recruiters and hiring managers see your fit quickly, which supports more callbacks from the same effort.","nextBestAction":"Reposition your resume and LinkedIn around the {role} work you can already do, using truthful accomplishments from your past roles and projects.","plan":[{"objective":"Align your headline","action":"Replace any \"aspiring\" language with a headline that names the {role} work you do and the problems you solve.","deliverable":"A new resume summary and LinkedIn headline."},{"objective":"Translate past experience","action":"Rewrite three bullets from past roles to show analysis, reporting, process improvement, or decisions you supported. Use only real results you can explain.","deliverable":"Three rewritten bullets based on real work."},{"objective":"Show evidence","action":"Add a projects section with one or two projects, each with the business question, the tools used, and the main finding.","deliverable":"An updated projects section."},{"objective":"Make projects visible","action":"Link your strongest project from your resume and feature it on your LinkedIn profile.","deliverable":"A live project link in both places."},{"objective":"Rewrite your LinkedIn About section","action":"Write an About section that connects your background to {role} work and invites relevant conversations.","deliverable":"A published About section."},{"objective":"Test your positioning","action":"Ask one person in the field to read your headline and summary and tell you which role they think you are targeting.","deliverable":"Feedback notes and any final edits."}]},"interview_readiness":{"whyItMatters":"Interviews test whether you can explain your work, your reasoning, and your experience under pressure. Preparation here shapes how your other strengths come across.","closingImpact":"Structured stories and a confident project walkthrough help you turn more interviews into next rounds.","nextBestAction":"Prepare three STAR stories and a three-minute project walkthrough, then test them in a mock interview.","plan":[{"objective":"Prepare behavioral stories","action":"Write three STAR stories from your real experience covering a problem you solved, a disagreement you handled, and a mistake you learned from.","deliverable":"Three written STAR stories."},{"objective":"Practice a project walkthrough","action":"Write and rehearse a three-minute walkthrough of your strongest project: problem, approach, findings, and recommendation.","deliverable":"A walkthrough script and one recorded practice run."},{"objective":"Explain technical decisions","action":"List three decisions you made in a project, such as how you handled missing data, and explain the tradeoff behind each.","deliverable":"Three decision and tradeoff explanations."},{"objective":"Simulate a take-home","action":"Complete a timed, role-relevant take-home exercise on a public dataset in two hours or less.","deliverable":"A finished take-home with a short summary of results."},{"objective":"Run a mock interview","action":"Ask a peer to run a 30-minute mock interview using common {role} interview questions.","deliverable":"Notes on two strengths and two answers to improve."},{"objective":"Tighten weak answers","action":"Rewrite the two weakest answers from your mock interview and practice them out loud.","deliverable":"Two improved answers."}]},"job_search_strategy":{"whyItMatters":"Sending more applications is not the same as running an effective search. Targeting, outreach, and tracking show you what is actually working.","closingImpact":"A focused, tracked search helps you spend your time on the channels that create real conversations.","nextBestAction":"Switch from volume to a tracked, targeted search that includes direct outreach beyond job boards.","plan":[{"objective":"Set up tracking","action":"Create a tracker with columns for company, role, date applied, channel, callback, interview, and outcome, then log your recent applications.","deliverable":"A working application tracker."},{"objective":"Target the right roles","action":"Pick 15 {role} openings that match your skills and background instead of applying to everything.","deliverable":"A shortlist of 15 targeted roles."},{"objective":"Reach out beyond job boards","action":"Send five short, specific messages to people at your target companies about their team and its work.","deliverable":"Five sent outreach messages."},{"objective":"Tailor applications","action":"Tailor your resume summary and top bullets for three of your shortlisted roles, then apply.","deliverable":"Three tailored applications submitted."},{"objective":"Follow up","action":"Follow up on applications or messages that are more than a week old with a short, polite note.","deliverable":"Follow-ups sent and logged in your tracker."},{"objective":"Review conversion","action":"Calculate your callback rate from your tracker and pick one change to test next week.","deliverable":"Your callback rate and one written adjustment."}]}},"NEXT_STEP_COPY":{"not_ready_yet":{"label":"Not ready yet","summary":"Applying widely right now is likely to cost you time. Build your foundation first, starting with {gap1}."},"close_but_missing_critical_gaps":{"label":"Close but missing critical gaps","summary":"You are making real progress, but {gap1} is likely holding you back. Close that gap before you scale up applications."},"competitive_but_poorly_positioned":{"label":"Already competitive but poorly positioned","summary":"Your skills and proof are stronger than your positioning shows. The priority is helping employers see that value, starting with {gap1}."},"competitive_and_ready":{"label":"Competitive and ready to pursue opportunities strategically","summary":"Your evidence supports pursuing opportunities now. Keep your search targeted and treat {gap1} as your main refinement."}},"REVIEW_DAY":{"objective":"Review progress and set next week's focus","action":"Review what you produced this week for {focus}, update your portfolio, resume, or tracker with anything new, and choose the next two priorities.","deliverable":"A short progress note listing completed deliverables and next week's focus."},"PROVISIONAL_NOTICE":"This result is provisional because some evidence is still missing. Missing information is not treated as a lack of ability, and answering the open questions could change your score.","LEVEL_PERSONALIZATION":"For your {role} goal, your strongest area right now is {best}, and the area most likely holding you back is {gap1}.","CTA_INTRO":"Based on your results, {gap1} is the area to focus on first for your {role} search."},"quiz":{"notSureLabel":"Not sure","roles":[{"id":"data_analyst","label":"Data Analyst","code":"da"},{"id":"business_analyst","label":"Business Analyst","code":"ba"},{"id":"bi_analyst","label":"BI Analyst","code":"bi"},{"id":"analytics_engineer","label":"Analytics Engineer","code":"ae"},{"id":"data_scientist","label":"Data Scientist","code":"ds"},{"id":"unsure","label":"I’m not sure yet","code":"un"}],"unsureAutoLevels":{"cc_target_role":1},"sectionIntros":{"career_clarity":"Let’s start with where you’re headed.","technical_foundation":"Next, your tools. Be honest: what can you do on your own today?","project_proof":"Now let’s look at what you’ve built with those skills.","data_storytelling":"Next, how you explain what the data means.","resume_linkedin":"Now, how employers see you on paper.","interview_readiness":"Almost there. Let’s talk interviews.","job_search_strategy":"Last section: how you’re running your search."},"questions":[{"id":"cc_target_role","text":"How sure are you about targeting {role} roles?","options":["I’m not really sure about it","I’m just exploring it","I’m leaning toward it but still comparing","I’ve decided on it","I’ve decided, and I can explain why it fits my background"]},{"id":"cc_role_responsibilities","text":"How well do you know what a {role} actually does day to day?","textUnsure":"How well do you understand the differences between Data Analyst, Business Analyst, BI Analyst, Analytics Engineer, and Data Scientist roles?","options":["Not at all","I have a general idea","I’ve read job descriptions","I could describe the main tasks in a typical week","I’ve talked to people in the role or done similar work"]},{"id":"cc_industry_targeting","text":"Do you know what industry or type of company you want to work in?","options":["No idea yet","I’m open to anything for now","I have a few ideas","One industry or company type","A specific industry plus a list of target companies"]},{"id":"cc_background_alignment","text":"Can you connect your current background to data work?","options":["I don’t see a connection","Maybe, but I’m not sure how","I see some overlap","Yes, I can name specific tasks that overlap","Yes, I already use data in my work and can explain how"]},{"id":"tf_spreadsheets","text":"How strong are your Excel or Google Sheets skills?","options":["I’ve barely used them","Data entry and very simple formulas","Sorting, filtering, and formulas with some help","Pivot tables, lookups, and formulas on my own","I build reports or models with them regularly"]},{"id":"tf_sql","text":"How comfortable are you writing SQL queries without a tutorial?","options":["I’ve never written SQL","I know what it is","Basic queries while following a tutorial","Joins and aggregations on my own","I write SQL regularly to answer real business questions"]},{"id":"tf_bi_visualization","text":"Have you built dashboards in Power BI, Tableau, or another BI tool?","options":["Never","I’ve seen them but not built one","I built one by following a tutorial","I’ve built my own dashboard from scratch","I build dashboards that people actually use"]},{"id":"tf_python_or_role_tools","text":"How comfortable are you with {tools}?","options":["I’ve never used any of them","I know what they are","I’ve followed tutorials or a course","I can use one of them on my own","I use one of them regularly on real tasks"]},{"id":"tf_statistics","text":"Can you explain basic analysis concepts (average vs. median, percent change, correlation) with a real example?","options":["Not really","I’ve heard of them","I understand them but get unsure applying them","Yes, and I use them in my own analysis","Yes, I use them regularly to support decisions"]},{"id":"tf_data_cleaning","text":"How do you handle messy data: missing values, duplicates, inconsistent formats?","options":["I haven’t worked with messy data","I know it’s a problem but not how to fix it","I can fix it by following steps","I clean data on my own and note what I changed","I clean real-world data regularly"]},{"id":"pp_completed_independent","text":"How many data projects have you completed? (Workplace projects count.)","options":["None yet","Only course exercises or guided projects","One project, with a lot of guidance","One or two projects I did mostly on my own","Several projects I did on my own"]},{"id":"pp_business_context","text":"Does your strongest project answer a real business question?","options":["I don’t have a project yet","It mostly practiced a tool","It explored a general topic","It answered a clear business question","It answered a business question with clear stakes, like cost, revenue, or time"]},{"id":"pp_analytical_process","text":"How much of the analysis (cleaning, exploring, analyzing) did you do yourself?","options":["I don’t have a project yet","I followed someone else’s steps","Some of it, with guidance","Most of it on my own","All of it, and I can explain every step"]},{"id":"pp_visual_communication","text":"How clear are the visuals in your project?","options":["I don’t have visuals or a project yet","Default charts","Some charts, but I’m not sure they tell a story","Clean charts that each make one point","A manager could read my visuals or dashboard in a minute"]},{"id":"pp_recommendations","text":"Does your project end with recommendations?","options":["I don’t have a project yet","It describes what the data shows","It has a conclusion but no clear action","It ends with specific recommendations","Specific recommendations tied to numbers, and I can explain them clearly"]},{"id":"ds_clear_communication","text":"How well could you explain a project to a manager with no technical background?","options":["I’d struggle","I’d end up talking about the tools","Okay, with some jargon","Clearly, in plain language","Clearly, and I do this regularly at work"]},{"id":"ds_business_interpretation","text":"Can you explain why a finding matters to the business?","options":["Not yet","I usually just report the number","Sometimes","Yes, I connect findings to business goals","Yes, and I’ve done it for real stakeholders"]},{"id":"ds_actionable_recommendations","text":"Have you gone from a finding to a recommendation someone could act on?","options":["No","I’ve thought about it but never made one","I’ve made recommendations in practice projects","Yes, with clear actions, at work or in projects","Yes, and someone adopted my recommendation"]},{"id":"ds_decision_presentation","text":"When you present data, what do you lead with?","options":["I haven’t presented data","The raw numbers or tables","Charts that describe what happened","The main insight, then the evidence","The decision to make, then the evidence and options"]},{"id":"rl_target_alignment","text":"Does your resume clearly target {role} roles?","options":["I don’t have a current resume","It’s still my resume for a different field","Partly updated, or it says ‘aspiring’ analyst","It’s tailored to data roles","It’s tailored to {role} roles with a clear summary"]},{"id":"rl_transferable_experience","text":"Does your resume connect your past work to analytical responsibilities?","options":["No","I’m not sure what counts","I mention it but don’t explain it","Yes, my bullets show reporting, analysis, or process work","Yes, clearly, with real results from my work"]},{"id":"rl_evidence_accomplishments","text":"Do your resume bullets show outcomes, not just duties?","options":["They only list duties","One or two show outcomes","Some outcomes, with few specifics","Most bullets show real outcomes","Most show real, specific outcomes I can explain in an interview"]},{"id":"rl_linkedin","text":"How does your LinkedIn profile position you?","options":["I don’t have one or never use it","It still reflects my old career","It says ‘aspiring data analyst’ or similar","My headline and About section target data work","It clearly targets {role} work and I’m active on it"]},{"id":"rl_project_visibility","text":"Can employers see your projects?","options":["I don’t have projects to show","They’re only on my computer","They’re online but not linked anywhere","They’re linked from my resume or LinkedIn","Linked from both, with a short write-up for each"]},{"id":"ir_behavioral","text":"Have you practiced behavioral interview questions, for example with the STAR method?","options":["Never","I know what they are","I’ve practiced a little","I have stories ready","I have several polished STAR stories"]},{"id":"ir_technical_explanation","text":"Can you explain your technical decisions and the reasoning behind them?","options":["Not yet","I’d struggle to explain why","Yes, with notes in front of me","Yes, including the tradeoffs","Yes, clearly and concisely, and I’ve done it in interviews"]},{"id":"ir_assessment_readiness","text":"How comfortable are you with a take-home or technical assessment for a {role} role?","options":["I’ve never seen one","I know what they look like","I could get through one with effort","I’ve practiced timed ones","I’ve done real ones and done well"]},{"id":"ir_portfolio_walkthrough","text":"Could you walk an interviewer through one of your projects?","options":["I don’t have a project yet","Only roughly","Yes, with notes","Yes, in a few clear minutes","Yes, and I can handle follow-up questions"]},{"id":"js_targeted_applications","text":"How are you applying to jobs right now?","options":["I haven’t started applying","I apply to almost anything","I apply to data roles broadly","I target specific roles that fit me","I target specific roles and companies with tailored applications"]},{"id":"js_networking","text":"Are you networking or reaching out to people who work in data?","options":["No","I’ve thought about it","Occasionally","Regularly, including people at target companies","Regularly, and it has led to referrals or conversations"]},{"id":"js_tracking","text":"Do you track your applications, callbacks, interviews, and outcomes?","options":["No","Loosely, in my head","I track applications only","I track applications and responses","I track everything and know my callback rate"]},{"id":"js_iteration","text":"How do you adjust your search based on results?","options":["I don’t adjust it","I change things when I get frustrated","I follow up sometimes","I follow up and tweak my resume or targeting","I review my results regularly and test specific changes"]}]}};
+
+/* Data Career Readiness Scorecard: browser scoring core.
+   A port of src/scoring, src/reporting/analysis and the report logic.
+   Data (weights, thresholds, rubric, copy) is injected at build time from
+   config/ and src/reporting/templates.mjs. tests/web/ghl.test.mjs checks that
+   this file produces the same results as the engine. */
+function createScorecard(D) {
+  "use strict";
+  var order = D.categories.slice().sort(function (a, b) { return a.order - b.order; }).map(function (c) { return c.id; });
+  var catById = {};
+  D.categories.forEach(function (c) { catById[c.id] = c; });
+  var P = D.rubric.prioritization;
+
+  function roundHalfUp(x) { return Math.floor(x + 0.5 + 1e-9); }
+  function fill(t, v) {
+    return t.replace(/\{(\w+)\}/g, function (m, k) { return v[k] !== undefined && v[k] !== null ? String(v[k]) : m; });
+  }
+  function profile(role) { return D.rubric.roles[role || "unsure"] || D.rubric.roles.other; }
+  function roleNoun(role) {
+    if (!role || role === "unsure") return "entry-level analytics";
+    return profile(role).label;
+  }
+  function vars(role, industry) {
+    var p = profile(role);
+    return { role: roleNoun(role), sql: p.toolNames.sql, bi: p.toolNames.bi, analysis: p.toolNames.analysis, industry: industry || "an industry you know" };
+  }
+  function toolList(role) {
+    var names = profile(role).acceptedTools.map(function (t) { return D.rubric.tools[t]; });
+    if (names.length < 2) return names[0] || "";
+    return names.slice(0, -1).join(", ") + " or " + names[names.length - 1];
+  }
+
+  /* levels: { subcriterionId: 0..4 | null }. Missing ids count as unknown. */
+  function scoreAll(levels) {
+    var cats = {}, total = 0, provisional = false;
+    order.forEach(function (id) {
+      var raw = 0, unknown = [], subscores = [];
+      D.rubric.categories[id].forEach(function (s) {
+        var l = levels[s.id];
+        if (l === undefined) l = null;
+        if (l !== null && !(typeof l === "number" && l % 1 === 0 && l >= 0 && l <= 4)) throw new Error("Invalid level for " + s.id);
+        if (l === null) unknown.push(s.id); else raw += (s.max * l) / 4;
+        subscores.push({ id: s.id, name: s.name, max: s.max, level: l });
+      });
+      var max = catById[id].max;
+      var score = Math.min(max, Math.max(0, roundHalfUp(raw)));
+      cats[id] = { categoryId: id, name: catById[id].name, max: max, raw: raw, score: score, ratio: score / max, unknownSubcriteria: unknown, provisional: unknown.length > 0, subscores: subscores };
+      total += score;
+      if (unknown.length) provisional = true;
+    });
+    var level = D.levels.filter(function (l) { return total >= l.min && total <= l.max; })[0];
+    return { categories: cats, total: total, classification: level, provisional: provisional };
+  }
+
+  function severityFor(ratio) {
+    for (var i = 0; i < P.severity.length; i++) if (ratio < P.severity[i].belowRatio) return P.severity[i];
+    return P.severity[P.severity.length - 1];
+  }
+  function upstreamOf(id, seen) {
+    seen = seen || {};
+    Object.keys(P.dependencies).forEach(function (up) {
+      if (P.dependencies[up].indexOf(id) !== -1 && !seen[up]) { seen[up] = true; upstreamOf(up, seen); }
+    });
+    return seen;
+  }
+
+  function rankGaps(scored, role, industry) {
+    var cats = scored.categories, prof = profile(role);
+    var ranked = order.map(function (id) {
+      var c = cats[id];
+      var relevance = (prof.categoryRelevance && prof.categoryRelevance[id]) || 1;
+      var sev = severityFor(c.ratio);
+      var pointsMissing = c.max - c.score;
+      var unknownSubs = c.subscores.filter(function (s) { return s.level === null; });
+      var unknownPoints = unknownSubs.reduce(function (a, s) { return a + s.max; }, 0);
+      var blocked = (P.dependencies[id] || []).filter(function (d) { return cats[d].ratio < P.blockedBelowRatio; });
+      var base = (pointsMissing / 20) * relevance * (1 + sev.value);
+      var dependencyBonus = c.ratio < P.blockedBelowRatio ? blocked.length * P.dependencyBonusPerBlockedCategory : 0;
+      var missingBoost = unknownPoints * P.missingEvidenceBoostPerPoint;
+      var ups = upstreamOf(id);
+      var criticalUpstream = Object.keys(ups).filter(function (u) { return cats[u].ratio < P.criticalBelowRatio; });
+      var penalty = criticalUpstream.length ? P.upstreamCriticalPenalty : 1;
+      var priority = Math.round((base + dependencyBonus + missingBoost) * penalty * 1000) / 1000;
+      var weakest = c.subscores.filter(function (s) { return s.level !== null && s.level <= 2; })
+        .sort(function (a, b) { return a.level - b.level || b.max - a.max; }).slice(0, 2).map(function (s) { return s.name; });
+      return {
+        categoryId: id, name: c.name, type: P.gapTypes[id], severity: sev.label, score: c.score, max: c.max, priority: priority,
+        missingEvidence: unknownPoints > 0, unknownNames: unknownSubs.map(function (s) { return s.name; }),
+        supports: dependencyBonus > 0 ? blocked.map(function (d) { return cats[d].name; }) : [],
+        dependsOn: criticalUpstream.map(function (u) { return cats[u].name; }), weakest: weakest,
+      };
+    });
+    ranked.sort(function (a, b) { return b.priority - a.priority || order.indexOf(a.categoryId) - order.indexOf(b.categoryId); });
+    var top = ranked.slice(0, 3);
+    for (var pass = 0; pass < 3; pass++) {
+      for (var i = 0; i < top.length; i++) {
+        for (var j = i + 1; j < top.length; j++) {
+          var up = top[j].categoryId;
+          if (cats[up].ratio < P.criticalBelowRatio && upstreamOf(top[i].categoryId)[up]) {
+            var g = top.splice(j, 1)[0];
+            top.splice(i, 0, g);
+          }
+        }
+      }
+    }
+    var v = vars(role, industry);
+    return top.map(function (g, i) {
+      g.rank = i + 1;
+      g.whyItMatters = fill(D.copy.CATEGORY_COPY[g.categoryId].whyItMatters, v);
+      g.closingImpact = fill(D.copy.CATEGORY_COPY[g.categoryId].closingImpact, v);
+      return g;
+    });
+  }
+
+  function ratioOf(scored, ids) {
+    var s = 0, m = 0;
+    ids.forEach(function (id) { s += scored.categories[id].score; m += scored.categories[id].max; });
+    return s / m;
+  }
+
+  function nextStep(scored, gaps, role, industry) {
+    var types = P.gapTypes;
+    var idsOf = function (t) { return order.filter(function (id) { return types[id] === t; }); };
+    var skill = ratioOf(scored, idsOf("skill")), positioning = ratioOf(scored, idsOf("positioning")), execution = ratioOf(scored, idsOf("execution"));
+    var total = scored.total;
+    var allOk = order.every(function (id) { return scored.categories[id].ratio >= 0.6; });
+    var status;
+    if (total <= 45) status = "not_ready_yet";
+    else if (skill >= 0.75 && (positioning < 0.55 || execution < 0.5)) status = "competitive_but_poorly_positioned";
+    else if (total >= 81) status = "competitive_and_ready";
+    else if (total >= 66 && allOk) status = "competitive_and_ready";
+    else status = "close_but_missing_critical_gaps";
+    var v = vars(role, industry);
+    v.gap1 = gaps[0] ? gaps[0].name : "your top gap";
+    var breakdown = { skill: [], positioning: [], execution: [] };
+    order.forEach(function (id) {
+      var c = scored.categories[id];
+      if (c.ratio < 0.6 || c.provisional) breakdown[types[id]].push(c.name);
+    });
+    return {
+      status: status,
+      label: D.copy.NEXT_STEP_COPY[status].label,
+      summary: fill(D.copy.NEXT_STEP_COPY[status].summary, v),
+      nextBestAction: gaps[0] ? fill(D.copy.CATEGORY_COPY[gaps[0].categoryId].nextBestAction, v) : "",
+      gapBreakdown: breakdown,
+    };
+  }
+
+  function actionPlan(gaps, role, industry) {
+    var v = vars(role, industry), days = [];
+    var g1 = gaps[0], g2 = gaps[1];
+    function push(g, s) {
+      days.push({ day: days.length + 1, focus: g.categoryId, focusName: g.name, objective: fill(s.objective, v), action: fill(s.action, v), deliverable: fill(s.deliverable, v) });
+    }
+    var p1 = D.copy.CATEGORY_COPY[g1.categoryId].plan;
+    if (g2) {
+      p1.slice(0, 4).forEach(function (s) { push(g1, s); });
+      D.copy.CATEGORY_COPY[g2.categoryId].plan.slice(0, 2).forEach(function (s) { push(g2, s); });
+    } else {
+      p1.slice(0, 6).forEach(function (s) { push(g1, s); });
+    }
+    var rv = Object.assign({}, v, { focus: g2 ? g1.name + " and " + g2.name : g1.name });
+    days.push({ day: 7, focus: "review", focusName: "Review", objective: fill(D.copy.REVIEW_DAY.objective, rv), action: fill(D.copy.REVIEW_DAY.action, rv), deliverable: fill(D.copy.REVIEW_DAY.deliverable, rv) });
+    return days;
+  }
+
+  /* Full result. role: role id. levels: { subId: level|null }. */
+  function evaluate(levels, role, industry) {
+    var scored = scoreAll(levels);
+    var gaps = rankGaps(scored, role, industry);
+    var best = order.map(function (id) { return scored.categories[id]; })
+      .filter(function (c) { return c.unknownSubcriteria.length < c.subscores.length; })
+      .sort(function (a, b) { return b.ratio - a.ratio; })[0];
+    var v = vars(role, industry);
+    var level = scored.classification;
+    return {
+      total: scored.total,
+      provisional: scored.provisional,
+      categories: order.map(function (id) { return scored.categories[id]; }),
+      level: level,
+      levelExplanation: fill(D.copy.LEVEL_PERSONALIZATION, { role: v.role, best: best ? best.name : "not yet clear", gap1: gaps[0].name }),
+      gaps: gaps,
+      plan: actionPlan(gaps, role, industry),
+      next: nextStep(scored, gaps, role, industry),
+      cta: { variant: level.ctaVariant, intro: fill(D.copy.CTA_INTRO, { role: v.role, gap1: gaps[0].name }), text: D.cta[level.ctaVariant], url: D.bookingUrl },
+    };
+  }
+
+  return { evaluate: evaluate, scoreAll: scoreAll, roleNoun: roleNoun, toolList: toolList, fill: fill, order: order };
+}
+
+var SC = createScorecard(DATA);
+var Q = DATA.quiz;
+var BOOKING = DATA.bookingUrl;
+var STORE_KEY = "dcs_scorecard_answers";
+var params = new URLSearchParams(location.search);
+var el = function (id) { return document.getElementById("dcs-" + id); };
+var esc = function (s) { return String(s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); };
+
+el("disclaimer").textContent = DATA.disclaimer;
+
+/* ---------- answers ---------- */
+var role = null;          // role id
+var levels = {};          // subcriterionId -> 0..4 | null
+var history = [];         // step indexes visited, for Back
+var step = 0;
+
+function roleById(id) { return Q.roles.filter(function (r) { return r.id === id; })[0]; }
+
+// Steps: role question, then one question per subcriterion (category order).
+function buildSteps() {
+  var steps = [{ type: "role" }];
+  SC.order.forEach(function (catId) {
+    DATA.rubric.categories[catId].forEach(function (sub) {
+      if (role === "unsure" && Q.unsureAutoLevels[sub.id] !== undefined) return;
+      var q = Q.questions.filter(function (x) { return x.id === sub.id; })[0];
+      steps.push({ type: "q", q: q, catId: catId });
+    });
+  });
+  return steps;
+}
+var steps = buildSteps();
+
+function encode() {
+  var code = roleById(role).code + "-";
+  Q.questions.forEach(function (q) {
+    var l = levels[q.id];
+    code += l === null || l === undefined ? "x" : String(l);
+  });
+  return code;
+}
+function decode(code) {
+  var m = /^([a-z]{2})-([0-4x]+)$/.exec(code || "");
+  if (!m || m[2].length !== Q.questions.length) return null;
+  var r = Q.roles.filter(function (x) { return x.code === m[1]; })[0];
+  if (!r) return null;
+  var lv = {};
+  Q.questions.forEach(function (q, i) { var c = m[2][i]; lv[q.id] = c === "x" ? null : Number(c); });
+  return { role: r.id, levels: lv };
+}
+
+/* ---------- screens ---------- */
+function show(id) {
+  var screens = document.querySelectorAll("#dcs-card .dcs-screen");
+  for (var i = 0; i < screens.length; i++) screens[i].classList.toggle("dcs-active", screens[i].id === "dcs-" + id);
+  document.getElementById("dcs-card").scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+function fillQ(text) {
+  return SC.fill(text, { role: SC.roleNoun(role), tools: SC.toolList(role) });
+}
+
+function renderStep() {
+  var s = steps[step];
+  var total = steps.length;
+  el("count").textContent = "Question " + (step + 1) + " of " + total;
+  el("bar").style.width = (step / total * 100) + "%";
+  el("back").hidden = step === 0;
+  var opts = el("opts");
+  opts.innerHTML = "";
+
+  if (s.type === "role") {
+    el("section").textContent = "Section 1 of 7: Career Clarity";
+    el("intro").textContent = "";
+    el("qtext").className = "dcs-opening";
+    el("qtext").textContent = DATA.openingMessage;
+    Q.roles.forEach(function (r) {
+      addOpt(r.label, role === r.id, function () {
+        if (role !== r.id) {
+          role = r.id;
+          // Role-dependent questions are re-asked after a role change.
+          ["cc_target_role", "cc_role_responsibilities", "cc_background_alignment", "rl_target_alignment", "tf_python_or_role_tools"].forEach(function (id) { delete levels[id]; });
+          if (role === "unsure") Object.keys(Q.unsureAutoLevels).forEach(function (id) { levels[id] = Q.unsureAutoLevels[id]; });
+          steps = buildSteps();
+        }
+      });
+    });
+    return;
+  }
+
+  var cat = DATA.categories.filter(function (c) { return c.id === s.catId; })[0];
+  var firstOfSection = steps[step - 1].type === "role" || steps[step - 1].catId !== s.catId;
+  el("section").textContent = "Section " + cat.order + " of 7: " + cat.name;
+  el("intro").textContent = firstOfSection && s.catId !== "career_clarity" ? Q.sectionIntros[s.catId] : "";
+  el("qtext").className = "";
+  var text = role === "unsure" && s.q.textUnsure ? s.q.textUnsure : s.q.text;
+  el("qtext").textContent = fillQ(text);
+  s.q.options.forEach(function (label, level) {
+    addOpt(fillQ(label), levels[s.q.id] === level, function () { levels[s.q.id] = level; });
+  });
+  addOpt(Q.notSureLabel, levels[s.q.id] === null, function () { levels[s.q.id] = null; }, "dcs-unsure");
+}
+
+var locked = false;
+function addOpt(label, picked, onPick, extra) {
+  var b = document.createElement("button");
+  b.type = "button";
+  b.className = "dcs-opt" + (picked ? " dcs-picked" : "") + (extra ? " " + extra : "");
+  b.textContent = label;
+  b.addEventListener("click", function () {
+    if (locked) return;
+    locked = true;
+    onPick();
+    b.classList.add("dcs-picked");
+    setTimeout(function () {
+      locked = false;
+      if (step < steps.length - 1) { step++; renderStep(); } else finish();
+    }, 220);
+  });
+  el("opts").appendChild(b);
+}
+
+el("back").addEventListener("click", function () { if (step > 0) { step--; renderStep(); } });
+el("start").addEventListener("click", function () { step = 0; renderStep(); show("quiz"); });
+
+/* ---------- finish ---------- */
+function finish() {
+  el("bar").style.width = "100%";
+  var code = encode();
+  try { localStorage.setItem(STORE_KEY, code); } catch (e) {}
+  if (!CONFIG.ghlFormId) { showResult({ role: role, levels: levels }); return; }
+  var r = SC.evaluate(levels, role);
+  mountForm({
+    scorecard_score: r.total,
+    scorecard_level: r.level.label,
+    scorecard_role: roleById(role).label,
+    scorecard_top_gap: r.gaps[0].name,
+    scorecard_answers: code,
+  });
+  show("gate");
+}
+
+function mountForm(hiddenFields) {
+  var id = CONFIG.ghlFormId;
+  var hidden = new URLSearchParams(hiddenFields);
+  el("form-card").innerHTML =
+    '<iframe src="' + CONFIG.ghlDomain + "/widget/form/" + id + "?" + hidden + '" id="inline-' + id + '"' +
+    " data-layout=\"{'id':'INLINE'}\" data-trigger-type=\"alwaysShow\" data-trigger-value=\"\"" +
+    ' data-activation-type="alwaysActivated" data-activation-value=""' +
+    ' data-deactivation-type="neverDeactivate" data-deactivation-value=""' +
+    ' data-form-name="' + esc(CONFIG.ghlFormName) + '" data-height="400"' +
+    ' data-layout-iframe-id="inline-' + id + '" data-form-id="' + id + '"' +
+    ' title="' + esc(CONFIG.ghlFormName) + '"></iframe>';
+  var s = document.createElement("script");
+  s.src = CONFIG.ghlDomain + "/js/form_embed.js";
+  document.body.appendChild(s);
+  // If the form shows a thank-you message instead of redirecting, it posts
+  // "set-sticky-contacts" on submit: open the results on this page.
+  window.addEventListener("message", function (e) {
+    if (e.origin !== CONFIG.ghlDomain || !Array.isArray(e.data)) return;
+    if (e.data[0] === "set-sticky-contacts") setTimeout(function () { showResult({ role: role, levels: levels }); }, 1500);
+  });
+}
+
+function firstName() {
+  var clean = function (v) { return typeof v === "string" && v && !/[{}]/.test(v) ? v.trim().split(" ")[0] : ""; };
+  var name = clean(params.get("first_name"));
+  if (!name) {
+    try {
+      var ud = JSON.parse(localStorage.getItem("_ud") || "null") || {};
+      name = clean(ud.first_name || ud.firstName || ud.full_name || ud.name);
+    } catch (e) {}
+  }
+  return name;
+}
+
+/* ---------- results ---------- */
+function names(list) {
+  if (list.length < 2) return list[0] || "";
+  return list.slice(0, -1).join(", ") + " and " + list[list.length - 1];
+}
+function color(ratio) { return ratio >= 0.8 ? "var(--green)" : ratio >= 0.6 ? "var(--violet)" : ratio >= 0.4 ? "var(--amber)" : "var(--coral)"; }
+
+function categoryNote(c) {
+  var strong = c.subscores.filter(function (s) { return s.level !== null && s.level >= 3; }).map(function (s) { return s.name; });
+  var weak = c.subscores.filter(function (s) { return s.level !== null && s.level <= 1; }).map(function (s) { return s.name; });
+  var unsure = c.subscores.filter(function (s) { return s.level === null; }).map(function (s) { return s.name; });
+  var parts = [];
+  if (strong.length) parts.push("Strong: " + names(strong.slice(0, 3)) + ".");
+  if (weak.length) parts.push("Needs work: " + names(weak.slice(0, 3)) + ".");
+  if (unsure.length) parts.push("Not sure yet: " + names(unsure.slice(0, 3)) + ".");
+  if (!parts.length) parts.push("Basic, guided ability across this area.");
+  return parts.join(" ");
+}
+
+function resultHTML(a, name) {
+  var r = SC.evaluate(a.levels, a.role);
+  var H = [];
+  var dialColor = color(r.total / 100);
+  H.push('<div class="dcs-score">');
+  H.push('<span class="dcs-eyebrow">' + (name ? esc(name) + ", here’s your scorecard" : "Your Data Career Readiness Scorecard") + "</span>");
+  H.push('<span class="dcs-step">1. Overall readiness score</span>');
+  H.push('<div class="dcs-dial" style="--p:' + r.total + ";--dial-color:" + dialColor + '"><div>' + r.total + "<small>out of 100</small></div></div>");
+  H.push('<span class="dcs-step">2. Readiness level</span>');
+  H.push('<div class="dcs-level">' + esc(r.level.label) + '</div><div class="dcs-range">Score range ' + r.level.min + " to " + r.level.max + "</div>");
+  H.push("</div>");
+  H.push('<section><p>' + esc(r.level.meaning) + "</p><p>" + esc(r.levelExplanation) + "</p>");
+  if (r.provisional) H.push('<div class="dcs-notice"><b>Provisional result.</b> ' + esc(DATA.copy.PROVISIONAL_NOTICE) + "</div>");
+  H.push("</section>");
+
+  H.push('<section><span class="dcs-step">3. Category breakdown</span>');
+  r.categories.forEach(function (c) {
+    H.push('<div class="dcs-cat"><div class="dcs-cat-head"><span>' + esc(c.name) + "</span><span>" + c.score + " / " + c.max + "</span></div>");
+    H.push('<div class="dcs-meter"><span style="width:' + Math.round(c.ratio * 100) + "%;background:" + color(c.ratio) + '"></span></div>');
+    H.push("<p>" + esc(categoryNote(c)) + "</p></div>");
+  });
+  H.push("</section>");
+
+  H.push('<section><span class="dcs-step">4. Your top 3 gaps</span>');
+  r.gaps.forEach(function (g) {
+    H.push('<div class="dcs-gap"><h4>' + g.rank + ". " + esc(g.name) + " <span style=\"color:var(--muted);font-weight:600;font-size:15px\">(" + g.score + "/" + g.max + ")</span></h4>");
+    H.push('<span class="dcs-tag">' + esc(g.type) + ' gap</span><span class="dcs-tag">' + esc(g.severity) + "</span>");
+    if (g.dependsOn.length) H.push("<p><b>Builds on:</b> " + esc(names(g.dependsOn)) + ". Strengthen that first.</p>");
+    if (g.unknownNames.length) H.push("<p><b>Not sure yet:</b> " + esc(names(g.unknownNames)) + ".</p>");
+    H.push("<p><b>Why it matters:</b> " + esc(g.whyItMatters) + "</p>");
+    H.push("<p><b>What closing it does:</b> " + esc(g.closingImpact) + "</p></div>");
+  });
+  H.push("</section>");
+
+  H.push('<section><span class="dcs-step">5. Your next 7 days</span>');
+  r.plan.forEach(function (d) {
+    H.push('<div class="dcs-day' + (d.focus === "review" ? " dcs-review" : "") + '"><small>Day ' + d.day + " · " + esc(d.focusName) + "</small><b>" + esc(d.objective) + "</b>");
+    H.push("<p>" + esc(d.action) + "</p><p><b>Deliverable:</b> " + esc(d.deliverable) + "</p></div>");
+  });
+  H.push("</section>");
+
+  var gb = r.next.gapBreakdown;
+  var none = function (l) { return l.length ? esc(names(l)) : "none identified"; };
+  H.push('<section><span class="dcs-step">6. Your next step</span>');
+  H.push("<h3>" + esc(r.next.label) + "</h3><p>" + esc(r.next.summary) + "</p>");
+  H.push("<p><b>Next best action:</b> " + esc(r.next.nextBestAction) + "</p>");
+  H.push('<ul class="dcs-list"><li><b>Skill gaps:</b> ' + none(gb.skill) + "</li><li><b>Positioning gaps:</b> " + none(gb.positioning) + "</li><li><b>Job search execution gaps:</b> " + none(gb.execution) + "</li></ul>");
+  H.push("</section>");
+
+  H.push('<section class="dcs-cta"><span class="dcs-step">7. Book your FREE Data Career Clarity Call</span>');
+  H.push("<p>" + esc(r.cta.intro) + "</p>");
+  r.cta.text.split("\n\n").forEach(function (p) { if (p.trim() !== BOOKING) H.push("<p>" + esc(p) + "</p>"); });
+  H.push('<a class="dcs-btn" href="' + BOOKING + '">Book My FREE Clarity Call <span class="dcs-arrow">→</span></a>');
+  H.push('<p class="dcs-note">A free strategy session to map your next steps. No pressure.</p>');
+  H.push("</section>");
+  return H.join("");
+}
+
+var shown = false;
+function showResult(a) {
+  if (shown) return;
+  shown = true;
+  show("loading");
+  setTimeout(function () {
+    el("result").innerHTML = resultHTML(a, firstName());
+    show("result");
+  }, 1400);
+}
+
+// Returning from the form redirect (?step=results): rebuild from the saved
+// answers, or from scorecard_answers in the URL.
+if (params.get("step") === "results") {
+  var saved = null;
+  try { saved = decode(localStorage.getItem(STORE_KEY)); } catch (e) {}
+  saved = saved || decode(params.get("scorecard_answers"));
+  if (saved) showResult(saved);
+}
+})();
+</script>

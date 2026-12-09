@@ -1,0 +1,63 @@
+{
+  "status": "proposed",
+  "note": "Self-serve adaptation of the conversational assessment for a web page. One multiple-choice question per rubric subcriterion. Option order maps to evidence levels 0 to 4. 'Not sure' records unknown evidence (null), which makes the result provisional. Placeholders: {role}, {tools}.",
+  "notSureLabel": "Not sure",
+  "roles": [
+    { "id": "data_analyst", "label": "Data Analyst", "code": "da" },
+    { "id": "business_analyst", "label": "Business Analyst", "code": "ba" },
+    { "id": "bi_analyst", "label": "BI Analyst", "code": "bi" },
+    { "id": "analytics_engineer", "label": "Analytics Engineer", "code": "ae" },
+    { "id": "data_scientist", "label": "Data Scientist", "code": "ds" },
+    { "id": "unsure", "label": "I’m not sure yet", "code": "un" }
+  ],
+  "unsureAutoLevels": { "cc_target_role": 1 },
+  "sectionIntros": {
+    "career_clarity": "Let’s start with where you’re headed.",
+    "technical_foundation": "Next, your tools. Be honest: what can you do on your own today?",
+    "project_proof": "Now let’s look at what you’ve built with those skills.",
+    "data_storytelling": "Next, how you explain what the data means.",
+    "resume_linkedin": "Now, how employers see you on paper.",
+    "interview_readiness": "Almost there. Let’s talk interviews.",
+    "job_search_strategy": "Last section: how you’re running your search."
+  },
+  "questions": [
+    { "id": "cc_target_role", "text": "How sure are you about targeting {role} roles?", "options": ["I’m not really sure about it", "I’m just exploring it", "I’m leaning toward it but still comparing", "I’ve decided on it", "I’ve decided, and I can explain why it fits my background"] },
+    { "id": "cc_role_responsibilities", "text": "How well do you know what a {role} actually does day to day?", "textUnsure": "How well do you understand the differences between Data Analyst, Business Analyst, BI Analyst, Analytics Engineer, and Data Scientist roles?", "options": ["Not at all", "I have a general idea", "I’ve read job descriptions", "I could describe the main tasks in a typical week", "I’ve talked to people in the role or done similar work"] },
+    { "id": "cc_industry_targeting", "text": "Do you know what industry or type of company you want to work in?", "options": ["No idea yet", "I’m open to anything for now", "I have a few ideas", "One industry or company type", "A specific industry plus a list of target companies"] },
+    { "id": "cc_background_alignment", "text": "Can you connect your current background to data work?", "options": ["I don’t see a connection", "Maybe, but I’m not sure how", "I see some overlap", "Yes, I can name specific tasks that overlap", "Yes, I already use data in my work and can explain how"] },
+
+    { "id": "tf_spreadsheets", "text": "How strong are your Excel or Google Sheets skills?", "options": ["I’ve barely used them", "Data entry and very simple formulas", "Sorting, filtering, and formulas with some help", "Pivot tables, lookups, and formulas on my own", "I build reports or models with them regularly"] },
+    { "id": "tf_sql", "text": "How comfortable are you writing SQL queries without a tutorial?", "options": ["I’ve never written SQL", "I know what it is", "Basic queries while following a tutorial", "Joins and aggregations on my own", "I write SQL regularly to answer real business questions"] },
+    { "id": "tf_bi_visualization", "text": "Have you built dashboards in Power BI, Tableau, or another BI tool?", "options": ["Never", "I’ve seen them but not built one", "I built one by following a tutorial", "I’ve built my own dashboard from scratch", "I build dashboards that people actually use"] },
+    { "id": "tf_python_or_role_tools", "text": "How comfortable are you with {tools}?", "options": ["I’ve never used any of them", "I know what they are", "I’ve followed tutorials or a course", "I can use one of them on my own", "I use one of them regularly on real tasks"] },
+    { "id": "tf_statistics", "text": "Can you explain basic analysis concepts (average vs. median, percent change, correlation) with a real example?", "options": ["Not really", "I’ve heard of them", "I understand them but get unsure applying them", "Yes, and I use them in my own analysis", "Yes, I use them regularly to support decisions"] },
+    { "id": "tf_data_cleaning", "text": "How do you handle messy data: missing values, duplicates, inconsistent formats?", "options": ["I haven’t worked with messy data", "I know it’s a problem but not how to fix it", "I can fix it by following steps", "I clean data on my own and note what I changed", "I clean real-world data regularly"] },
+
+    { "id": "pp_completed_independent", "text": "How many data projects have you completed? (Workplace projects count.)", "options": ["None yet", "Only course exercises or guided projects", "One project, with a lot of guidance", "One or two projects I did mostly on my own", "Several projects I did on my own"] },
+    { "id": "pp_business_context", "text": "Does your strongest project answer a real business question?", "options": ["I don’t have a project yet", "It mostly practiced a tool", "It explored a general topic", "It answered a clear business question", "It answered a business question with clear stakes, like cost, revenue, or time"] },
+    { "id": "pp_analytical_process", "text": "How much of the analysis (cleaning, exploring, analyzing) did you do yourself?", "options": ["I don’t have a project yet", "I followed someone else’s steps", "Some of it, with guidance", "Most of it on my own", "All of it, and I can explain every step"] },
+    { "id": "pp_visual_communication", "text": "How clear are the visuals in your project?", "options": ["I don’t have visuals or a project yet", "Default charts", "Some charts, but I’m not sure they tell a story", "Clean charts that each make one point", "A manager could read my visuals or dashboard in a minute"] },
+    { "id": "pp_recommendations", "text": "Does your project end with recommendations?", "options": ["I don’t have a project yet", "It describes what the data shows", "It has a conclusion but no clear action", "It ends with specific recommendations", "Specific recommendations tied to numbers, and I can explain them clearly"] },
+
+    { "id": "ds_clear_communication", "text": "How well could you explain a project to a manager with no technical background?", "options": ["I’d struggle", "I’d end up talking about the tools", "Okay, with some jargon", "Clearly, in plain language", "Clearly, and I do this regularly at work"] },
+    { "id": "ds_business_interpretation", "text": "Can you explain why a finding matters to the business?", "options": ["Not yet", "I usually just report the number", "Sometimes", "Yes, I connect findings to business goals", "Yes, and I’ve done it for real stakeholders"] },
+    { "id": "ds_actionable_recommendations", "text": "Have you gone from a finding to a recommendation someone could act on?", "options": ["No", "I’ve thought about it but never made one", "I’ve made recommendations in practice projects", "Yes, with clear actions, at work or in projects", "Yes, and someone adopted my recommendation"] },
+    { "id": "ds_decision_presentation", "text": "When you present data, what do you lead with?", "options": ["I haven’t presented data", "The raw numbers or tables", "Charts that describe what happened", "The main insight, then the evidence", "The decision to make, then the evidence and options"] },
+
+    { "id": "rl_target_alignment", "text": "Does your resume clearly target {role} roles?", "options": ["I don’t have a current resume", "It’s still my resume for a different field", "Partly updated, or it says ‘aspiring’ analyst", "It’s tailored to data roles", "It’s tailored to {role} roles with a clear summary"] },
+    { "id": "rl_transferable_experience", "text": "Does your resume connect your past work to analytical responsibilities?", "options": ["No", "I’m not sure what counts", "I mention it but don’t explain it", "Yes, my bullets show reporting, analysis, or process work", "Yes, clearly, with real results from my work"] },
+    { "id": "rl_evidence_accomplishments", "text": "Do your resume bullets show outcomes, not just duties?", "options": ["They only list duties", "One or two show outcomes", "Some outcomes, with few specifics", "Most bullets show real outcomes", "Most show real, specific outcomes I can explain in an interview"] },
+    { "id": "rl_linkedin", "text": "How does your LinkedIn profile position you?", "options": ["I don’t have one or never use it", "It still reflects my old career", "It says ‘aspiring data analyst’ or similar", "My headline and About section target data work", "It clearly targets {role} work and I’m active on it"] },
+    { "id": "rl_project_visibility", "text": "Can employers see your projects?", "options": ["I don’t have projects to show", "They’re only on my computer", "They’re online but not linked anywhere", "They’re linked from my resume or LinkedIn", "Linked from both, with a short write-up for each"] },
+
+    { "id": "ir_behavioral", "text": "Have you practiced behavioral interview questions, for example with the STAR method?", "options": ["Never", "I know what they are", "I’ve practiced a little", "I have stories ready", "I have several polished STAR stories"] },
+    { "id": "ir_technical_explanation", "text": "Can you explain your technical decisions and the reasoning behind them?", "options": ["Not yet", "I’d struggle to explain why", "Yes, with notes in front of me", "Yes, including the tradeoffs", "Yes, clearly and concisely, and I’ve done it in interviews"] },
+    { "id": "ir_assessment_readiness", "text": "How comfortable are you with a take-home or technical assessment for a {role} role?", "options": ["I’ve never seen one", "I know what they look like", "I could get through one with effort", "I’ve practiced timed ones", "I’ve done real ones and done well"] },
+    { "id": "ir_portfolio_walkthrough", "text": "Could you walk an interviewer through one of your projects?", "options": ["I don’t have a project yet", "Only roughly", "Yes, with notes", "Yes, in a few clear minutes", "Yes, and I can handle follow-up questions"] },
+
+    { "id": "js_targeted_applications", "text": "How are you applying to jobs right now?", "options": ["I haven’t started applying", "I apply to almost anything", "I apply to data roles broadly", "I target specific roles that fit me", "I target specific roles and companies with tailored applications"] },
+    { "id": "js_networking", "text": "Are you networking or reaching out to people who work in data?", "options": ["No", "I’ve thought about it", "Occasionally", "Regularly, including people at target companies", "Regularly, and it has led to referrals or conversations"] },
+    { "id": "js_tracking", "text": "Do you track your applications, callbacks, interviews, and outcomes?", "options": ["No", "Loosely, in my head", "I track applications only", "I track applications and responses", "I track everything and know my callback rate"] },
+    { "id": "js_iteration", "text": "How do you adjust your search based on results?", "options": ["I don’t adjust it", "I change things when I get frustrated", "I follow up sometimes", "I follow up and tweak my resume or targeting", "I review my results regularly and test specific changes"] }
+  ]
+}

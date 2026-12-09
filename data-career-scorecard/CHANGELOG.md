@@ -6,6 +6,8 @@ All notable changes to the Data Career Readiness Scorecard are documented here.
 
 ### Added
 
+- GoHighLevel paste-in page (`web/ghl/`) generated from config, with a self-serve quiz version of the assessment and tests that it matches the engine.
+
 - Stage A Claude Code implementation of the Data Career Readiness Scorecard.
 - Preserved methodology: seven categories with fixed maximums (10, 20, 20, 15, 15, 10, 10), five readiness levels with inclusive ranges, opening message, question bank, report sections, CTA wording, and guardrails.
 - Proposed operational rubric (`config/scoring-rubric.json`) with 32 subcriteria, 0 to 4 evidence levels, role-specific tool substitutions, and gap prioritization settings.

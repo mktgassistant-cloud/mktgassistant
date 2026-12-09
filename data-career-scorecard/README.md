@@ -22,6 +22,10 @@ claude
 
 Then, in Claude Code, say "start the data career scorecard" or type `/data-career-scorecard`.
 
+## GoHighLevel page
+
+`web/ghl/ghl-custom-html.html` is a single paste-in block for a GoHighLevel "Custom HTML/Javascript" element: landing, role question plus 32 quick questions (one per rubric subcriterion, one section at a time, with a "Not sure" option), an optional GoHighLevel form, and the full seven-section results with the FREE Data Career Clarity Call button. It is generated from `config/` by `npm run build:ghl`, and `tests/web/ghl.test.mjs` checks that it scores exactly like the engine. Set `ghlFormId` in its CONFIG block to show the form before results.
+
 ## Engine CLI
 
 ```bash

@@ -1,0 +1,419 @@
+{
+  "status": "proposed",
+  "version": "1.0.0",
+  "note": "Proposed operational rubric. Subcriterion points must add up to the preserved category maximums in config/scorecard.json. Adjust points here without touching the category weights.",
+  "evidenceLevels": [
+    {
+      "level": 0,
+      "label": "Confirmed absence",
+      "description": "Confirmed absence of the relevant skill or practice."
+    },
+    {
+      "level": 1,
+      "label": "Awareness",
+      "description": "Awareness or introductory understanding."
+    },
+    {
+      "level": 2,
+      "label": "Basic application",
+      "description": "Basic application, often requiring guidance."
+    },
+    {
+      "level": 3,
+      "label": "Independent application",
+      "description": "Independent practical application."
+    },
+    {
+      "level": 4,
+      "label": "Strong demonstrated application",
+      "description": "Strong, relevant, repeatable demonstrated application."
+    }
+  ],
+  "unknownEvidence": "Use level null for unknown or missing evidence. It scores 0 points but is reported as missing information and marks the result provisional. It is never treated as Level 0.",
+  "formula": "subcriterion points = max x level / 4; category total = round_half_up(sum of subcriterion points); overall = sum of the seven rounded category totals",
+  "categories": {
+    "career_clarity": [
+      {
+        "id": "cc_target_role",
+        "name": "Target role clarity",
+        "max": 3,
+        "roleDependent": true
+      },
+      {
+        "id": "cc_role_responsibilities",
+        "name": "Understanding role responsibilities",
+        "max": 3,
+        "roleDependent": true
+      },
+      {
+        "id": "cc_industry_targeting",
+        "name": "Industry or company targeting",
+        "max": 2
+      },
+      {
+        "id": "cc_background_alignment",
+        "name": "Background-to-role alignment",
+        "max": 2,
+        "roleDependent": true
+      }
+    ],
+    "technical_foundation": [
+      {
+        "id": "tf_spreadsheets",
+        "name": "Spreadsheet skills",
+        "max": 3
+      },
+      {
+        "id": "tf_sql",
+        "name": "SQL",
+        "max": 5
+      },
+      {
+        "id": "tf_bi_visualization",
+        "name": "BI and visualization tools",
+        "max": 4
+      },
+      {
+        "id": "tf_python_or_role_tools",
+        "name": "Python or relevant role-specific analytical tools",
+        "max": 2,
+        "roleDependent": true,
+        "roleTools": true
+      },
+      {
+        "id": "tf_statistics",
+        "name": "Practical statistics",
+        "max": 3
+      },
+      {
+        "id": "tf_data_cleaning",
+        "name": "Data cleaning",
+        "max": 3
+      }
+    ],
+    "project_proof": [
+      {
+        "id": "pp_completed_independent",
+        "name": "Completed work and independent execution",
+        "max": 5
+      },
+      {
+        "id": "pp_business_context",
+        "name": "Business problem and context",
+        "max": 4
+      },
+      {
+        "id": "pp_analytical_process",
+        "name": "Analytical process",
+        "max": 4
+      },
+      {
+        "id": "pp_visual_communication",
+        "name": "Visual communication",
+        "max": 3
+      },
+      {
+        "id": "pp_recommendations",
+        "name": "Recommendations and explanation",
+        "max": 4
+      }
+    ],
+    "data_storytelling": [
+      {
+        "id": "ds_clear_communication",
+        "name": "Clear communication",
+        "max": 4
+      },
+      {
+        "id": "ds_business_interpretation",
+        "name": "Business interpretation",
+        "max": 4
+      },
+      {
+        "id": "ds_actionable_recommendations",
+        "name": "Actionable recommendations",
+        "max": 4
+      },
+      {
+        "id": "ds_decision_presentation",
+        "name": "Decision-oriented presentation",
+        "max": 3
+      }
+    ],
+    "resume_linkedin": [
+      {
+        "id": "rl_target_alignment",
+        "name": "Target role alignment",
+        "max": 3,
+        "roleDependent": true
+      },
+      {
+        "id": "rl_transferable_experience",
+        "name": "Transferable experience",
+        "max": 4
+      },
+      {
+        "id": "rl_evidence_accomplishments",
+        "name": "Evidence and accomplishments",
+        "max": 4
+      },
+      {
+        "id": "rl_linkedin",
+        "name": "LinkedIn positioning",
+        "max": 2
+      },
+      {
+        "id": "rl_project_visibility",
+        "name": "Project or portfolio visibility",
+        "max": 2
+      }
+    ],
+    "interview_readiness": [
+      {
+        "id": "ir_behavioral",
+        "name": "Behavioral storytelling",
+        "max": 3
+      },
+      {
+        "id": "ir_technical_explanation",
+        "name": "Technical explanation",
+        "max": 3
+      },
+      {
+        "id": "ir_assessment_readiness",
+        "name": "Assessment readiness",
+        "max": 2
+      },
+      {
+        "id": "ir_portfolio_walkthrough",
+        "name": "Portfolio walkthrough",
+        "max": 2
+      }
+    ],
+    "job_search_strategy": [
+      {
+        "id": "js_targeted_applications",
+        "name": "Targeted applications",
+        "max": 3
+      },
+      {
+        "id": "js_networking",
+        "name": "Networking and outreach",
+        "max": 3
+      },
+      {
+        "id": "js_tracking",
+        "name": "Application and conversion tracking",
+        "max": 2
+      },
+      {
+        "id": "js_iteration",
+        "name": "Follow-up and continuous improvement",
+        "max": 2
+      }
+    ]
+  },
+  "roles": {
+    "data_analyst": {
+      "label": "Data Analyst",
+      "aliases": [
+        "data analyst",
+        "da",
+        "analyst",
+        "data analytics"
+      ],
+      "acceptedTools": [
+        "python",
+        "r"
+      ],
+      "toolNames": {
+        "sql": "SQL",
+        "bi": "Power BI or Tableau",
+        "analysis": "Python"
+      },
+      "categoryRelevance": {}
+    },
+    "business_analyst": {
+      "label": "Business Analyst",
+      "aliases": [
+        "business analyst",
+        "ba"
+      ],
+      "acceptedTools": [
+        "python",
+        "r",
+        "excel_advanced_modeling"
+      ],
+      "toolNames": {
+        "sql": "SQL",
+        "bi": "Power BI or Tableau",
+        "analysis": "Excel modeling"
+      },
+      "categoryRelevance": {
+        "data_storytelling": 1.1,
+        "technical_foundation": 0.9
+      }
+    },
+    "bi_analyst": {
+      "label": "BI Analyst",
+      "aliases": [
+        "bi analyst",
+        "business intelligence analyst",
+        "bi developer",
+        "power bi analyst"
+      ],
+      "acceptedTools": [
+        "dax",
+        "power_query",
+        "python"
+      ],
+      "toolNames": {
+        "sql": "SQL",
+        "bi": "Power BI",
+        "analysis": "DAX"
+      },
+      "categoryRelevance": {}
+    },
+    "analytics_engineer": {
+      "label": "Analytics Engineer",
+      "aliases": [
+        "analytics engineer",
+        "ae",
+        "analytics engineering"
+      ],
+      "acceptedTools": [
+        "dbt",
+        "python"
+      ],
+      "toolNames": {
+        "sql": "SQL",
+        "bi": "a BI tool",
+        "analysis": "dbt"
+      },
+      "categoryRelevance": {
+        "technical_foundation": 1.1
+      }
+    },
+    "data_scientist": {
+      "label": "Data Scientist",
+      "aliases": [
+        "data scientist",
+        "ds",
+        "data science",
+        "machine learning"
+      ],
+      "acceptedTools": [
+        "python",
+        "r"
+      ],
+      "toolNames": {
+        "sql": "SQL",
+        "bi": "a visualization library or BI tool",
+        "analysis": "Python"
+      },
+      "categoryRelevance": {
+        "technical_foundation": 1.1
+      }
+    },
+    "unsure": {
+      "label": "Not sure yet",
+      "aliases": [
+        "not sure",
+        "unsure",
+        "i'm not sure yet",
+        "i’m not sure yet",
+        "don't know",
+        "undecided"
+      ],
+      "acceptedTools": [
+        "python",
+        "r"
+      ],
+      "toolNames": {
+        "sql": "SQL",
+        "bi": "Power BI or Tableau",
+        "analysis": "Python"
+      },
+      "categoryRelevance": {
+        "career_clarity": 1.4
+      }
+    },
+    "other": {
+      "label": "Other analytics role",
+      "aliases": [],
+      "acceptedTools": [
+        "python",
+        "r"
+      ],
+      "toolNames": {
+        "sql": "SQL",
+        "bi": "Power BI or Tableau",
+        "analysis": "Python"
+      },
+      "categoryRelevance": {}
+    }
+  },
+  "tools": {
+    "python": "Python",
+    "r": "R",
+    "excel_advanced_modeling": "Advanced Excel modeling",
+    "dax": "DAX",
+    "power_query": "Power Query",
+    "dbt": "dbt"
+  },
+  "prioritization": {
+    "status": "proposed",
+    "formula": "priority = ((pointsMissing / 20) x roleRelevance x (1 + severity) + missingEvidenceBoost + dependencyBonus) x upstreamPenalty; the top three are then ordered so a critical upstream gap comes before the gaps it blocks",
+    "severity": [
+      {
+        "belowRatio": 0.4,
+        "value": 1.0,
+        "label": "critical"
+      },
+      {
+        "belowRatio": 0.6,
+        "value": 0.5,
+        "label": "significant"
+      },
+      {
+        "belowRatio": 0.8,
+        "value": 0.2,
+        "label": "moderate"
+      },
+      {
+        "belowRatio": 1.01,
+        "value": 0.0,
+        "label": "refinement"
+      }
+    ],
+    "missingEvidenceBoostPerPoint": 0.03,
+    "dependencyBonusPerBlockedCategory": 0.15,
+    "blockedBelowRatio": 0.6,
+    "criticalBelowRatio": 0.4,
+    "upstreamCriticalPenalty": 0.5,
+    "dependencies": {
+      "career_clarity": [
+        "technical_foundation",
+        "resume_linkedin",
+        "job_search_strategy"
+      ],
+      "technical_foundation": [
+        "project_proof"
+      ],
+      "project_proof": [
+        "resume_linkedin",
+        "interview_readiness",
+        "data_storytelling"
+      ]
+    },
+    "gapTypes": {
+      "career_clarity": "positioning",
+      "technical_foundation": "skill",
+      "project_proof": "skill",
+      "data_storytelling": "skill",
+      "resume_linkedin": "positioning",
+      "interview_readiness": "execution",
+      "job_search_strategy": "execution"
+    }
+  }
+}

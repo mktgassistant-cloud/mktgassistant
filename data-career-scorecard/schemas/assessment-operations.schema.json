@@ -1,0 +1,71 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "assessment-operations.schema.json",
+  "title": "Assessment input operations",
+  "description": "Structured inputs applied to assessment state with `node src/cli.mjs apply <state.json> <ops.json>`. Each operation is validated, applied in order, and logged in state.history.",
+  "type": "array",
+  "items": {
+    "anyOf": [
+      {
+        "type": "object",
+        "required": ["op", "role"],
+        "additionalProperties": false,
+        "properties": { "op": { "const": "set_role" }, "role": { "type": "string", "minLength": 1 } }
+      },
+      {
+        "type": "object",
+        "required": ["op"],
+        "additionalProperties": false,
+        "properties": {
+          "op": { "const": "set_profile" },
+          "background": { "type": ["string", "null"] },
+          "industryExperience": { "type": ["string", "null"] },
+          "targetIndustry": { "type": ["string", "null"] }
+        }
+      },
+      {
+        "type": "object",
+        "required": ["op", "categoryId", "text"],
+        "additionalProperties": false,
+        "properties": {
+          "op": { "const": "answer" },
+          "id": { "type": "string", "minLength": 1 },
+          "questionId": { "type": ["string", "null"] },
+          "categoryId": { "type": "string" },
+          "text": { "type": "string", "minLength": 1 }
+        }
+      },
+      {
+        "type": "object",
+        "required": ["op", "subcriterionId", "level", "note"],
+        "additionalProperties": false,
+        "properties": {
+          "op": { "const": "evidence" },
+          "subcriterionId": { "type": "string" },
+          "level": { "anyOf": [{ "type": "null" }, { "type": "integer", "minimum": 0, "maximum": 4 }] },
+          "note": { "type": "string", "minLength": 1 },
+          "sourceAnswerIds": { "type": "array", "items": { "type": "string" } },
+          "tool": { "type": "string" }
+        }
+      },
+      {
+        "type": "object",
+        "required": ["op", "responseId", "text"],
+        "additionalProperties": false,
+        "properties": {
+          "op": { "const": "change_answer" },
+          "responseId": { "type": "string" },
+          "id": { "type": "string" },
+          "text": { "type": "string", "minLength": 1 },
+          "evidence": { "type": "array" }
+        }
+      },
+      {
+        "type": "object",
+        "required": ["op", "categoryId", "text"],
+        "additionalProperties": false,
+        "properties": { "op": { "const": "rationale" }, "categoryId": { "type": "string" }, "text": { "type": "string", "minLength": 1 } }
+      }
+    ]
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "status": "proposed",
+  "note": "Conversational guidance from the original question bank. Ask only what is still needed. 'subcriteria' lists which rubric items an answer usually informs. 'stateField' means the answer also fills a profile field, so the question is skipped once that field is known.",
+  "questions": [
+    { "id": "cc_1", "categoryId": "career_clarity", "text": "What data role are you trying to land?", "subcriteria": ["cc_target_role"], "stateField": "targetRole" },
+    { "id": "cc_2", "categoryId": "career_clarity", "text": "What is your current professional background?", "subcriteria": ["cc_background_alignment"], "stateField": "background" },
+    { "id": "cc_3", "categoryId": "career_clarity", "text": "What do you understand about the day-to-day responsibilities of your target role?", "subcriteria": ["cc_role_responsibilities"] },
+    { "id": "cc_4", "categoryId": "career_clarity", "text": "Is there a particular industry or company type you want to work in?", "subcriteria": ["cc_industry_targeting"], "stateField": "targetIndustry" },
+
+    { "id": "tf_1", "categoryId": "technical_foundation", "text": "Which analytical tools can you use independently?", "subcriteria": ["tf_spreadsheets", "tf_sql", "tf_bi_visualization", "tf_python_or_role_tools"] },
+    { "id": "tf_2", "categoryId": "technical_foundation", "text": "What kinds of spreadsheet tasks have you completed?", "subcriteria": ["tf_spreadsheets"] },
+    { "id": "tf_3", "categoryId": "technical_foundation", "text": "How comfortable are you writing SQL queries without following a tutorial?", "subcriteria": ["tf_sql"] },
+    { "id": "tf_4", "categoryId": "technical_foundation", "text": "Have you built dashboards using Power BI, Tableau, or another BI tool?", "subcriteria": ["tf_bi_visualization"] },
+    { "id": "tf_5", "categoryId": "technical_foundation", "text": "How do you handle missing values, duplicates, or inconsistent data?", "subcriteria": ["tf_data_cleaning"] },
+    { "id": "tf_6", "categoryId": "technical_foundation", "text": "Can you explain basic analytical or statistical concepts using a real example?", "subcriteria": ["tf_statistics"] },
+    { "id": "tf_7", "categoryId": "technical_foundation", "text": "Have you used Python or another relevant analytical tool in a practical task?", "subcriteria": ["tf_python_or_role_tools"], "roleAdaptive": true },
+
+    { "id": "pp_1", "categoryId": "project_proof", "text": "How many projects have you completed?", "subcriteria": ["pp_completed_independent"] },
+    { "id": "pp_2", "categoryId": "project_proof", "text": "Describe your strongest project.", "subcriteria": ["pp_analytical_process", "pp_visual_communication"] },
+    { "id": "pp_3", "categoryId": "project_proof", "text": "What business problem did it address?", "subcriteria": ["pp_business_context"] },
+    { "id": "pp_4", "categoryId": "project_proof", "text": "What parts did you complete independently?", "subcriteria": ["pp_completed_independent"] },
+    { "id": "pp_5", "categoryId": "project_proof", "text": "What recommendation did your analysis produce?", "subcriteria": ["pp_recommendations"] },
+    { "id": "pp_6", "categoryId": "project_proof", "text": "Can someone review your work through a portfolio, case study, or walkthrough?", "subcriteria": ["pp_visual_communication", "rl_project_visibility"] },
+
+    { "id": "ds_1", "categoryId": "data_storytelling", "text": "How would you explain a project to a manager who has no technical background?", "subcriteria": ["ds_clear_communication", "ds_decision_presentation"] },
+    { "id": "ds_2", "categoryId": "data_storytelling", "text": "What decision could your analysis help someone make?", "subcriteria": ["ds_business_interpretation"] },
+    { "id": "ds_3", "categoryId": "data_storytelling", "text": "Can you describe a time when you moved from a finding to a recommendation?", "subcriteria": ["ds_actionable_recommendations"] },
+
+    { "id": "rl_1", "categoryId": "resume_linkedin", "text": "How are you currently positioning yourself on your resume and LinkedIn profile?", "subcriteria": ["rl_target_alignment", "rl_linkedin"] },
+    { "id": "rl_2", "categoryId": "resume_linkedin", "text": "Have you connected your past professional experience to analytical responsibilities?", "subcriteria": ["rl_transferable_experience"] },
+    { "id": "rl_3", "categoryId": "resume_linkedin", "text": "Do your resume bullets demonstrate outcomes and accomplishments?", "subcriteria": ["rl_evidence_accomplishments"] },
+    { "id": "rl_4", "categoryId": "resume_linkedin", "text": "Are your projects visible to potential employers?", "subcriteria": ["rl_project_visibility"] },
+
+    { "id": "ir_1", "categoryId": "interview_readiness", "text": "Can you walk an interviewer through one of your projects?", "subcriteria": ["ir_portfolio_walkthrough"] },
+    { "id": "ir_2", "categoryId": "interview_readiness", "text": "Have you practiced behavioral interview questions?", "subcriteria": ["ir_behavioral"] },
+    { "id": "ir_3", "categoryId": "interview_readiness", "text": "Can you explain your technical decisions and reasoning?", "subcriteria": ["ir_technical_explanation"] },
+    { "id": "ir_4", "categoryId": "interview_readiness", "text": "How comfortable are you completing a role-relevant take-home assessment?", "subcriteria": ["ir_assessment_readiness"] },
+
+    { "id": "js_1", "categoryId": "job_search_strategy", "text": "How are you currently finding and applying to jobs?", "subcriteria": ["js_targeted_applications"] },
+    { "id": "js_2", "categoryId": "job_search_strategy", "text": "Are you targeting specific roles and companies?", "subcriteria": ["js_targeted_applications"] },
+    { "id": "js_3", "categoryId": "job_search_strategy", "text": "Are you networking or contacting relevant professionals?", "subcriteria": ["js_networking"] },
+    { "id": "js_4", "categoryId": "job_search_strategy", "text": "Do you track applications, callbacks, interviews, and outcomes?", "subcriteria": ["js_tracking"] },
+    { "id": "js_5", "categoryId": "job_search_strategy", "text": "How do you adjust your strategy based on results?", "subcriteria": ["js_iteration"] }
+  ]
+}

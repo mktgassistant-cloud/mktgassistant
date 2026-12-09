@@ -1,0 +1,28 @@
+{
+  "product": {
+    "name": "Data Career Readiness Scorecard",
+    "creator": "Kedeisha Bryan",
+    "brand": "Data in Motion",
+    "version": "1.0.0"
+  },
+  "methodologyStatus": "preserved",
+  "bookingUrl": "https://datacareerblueprint.com/",
+  "callName": "FREE Data Career Clarity Call",
+  "openingMessage": "Let’s find out how ready you are to land a data role.\n\nI’m going to score you across 7 areas:\ncareer clarity, technical skills, projects, storytelling, resume/LinkedIn, interviews, and job search strategy.\n\nFirst question:\n\nWhat role are you trying to land right now?\nExamples: Data Analyst, Business Analyst, BI Analyst, Analytics Engineer, Data Scientist, or ‘I’m not sure yet.’",
+  "totalMax": 100,
+  "categories": [
+    { "id": "career_clarity", "name": "Career Clarity", "max": 10, "order": 1 },
+    { "id": "technical_foundation", "name": "Technical Foundation", "max": 20, "order": 2 },
+    { "id": "project_proof", "name": "Project Proof", "max": 20, "order": 3 },
+    { "id": "data_storytelling", "name": "Data Storytelling", "max": 15, "order": 4 },
+    { "id": "resume_linkedin", "name": "Resume and LinkedIn Positioning", "max": 15, "order": 5 },
+    { "id": "interview_readiness", "name": "Interview Readiness", "max": 10, "order": 6 },
+    { "id": "job_search_strategy", "name": "Job Search Strategy", "max": 10, "order": 7 }
+  ],
+  "disclaimer": "Readiness levels are career coaching indicators, not scientifically validated employment predictions. Your score is not the percentage chance of receiving an offer.",
+  "cta": {
+    "foundation": "Your biggest priority right now is building a focused foundation instead of trying to learn every data tool at once.\n\nIf you want help creating a roadmap that fits your background and career goals, book a FREE Data Career Clarity Call here:\n\nhttps://datacareerblueprint.com/",
+    "proof": "You have useful skills, but employers still need clearer evidence that you can solve business problems.\n\nIf you want help strengthening your projects, positioning, and job search strategy, book a FREE Data Career Clarity Call here:\n\nhttps://datacareerblueprint.com/",
+    "strong": "Your assessment suggests that you have a competitive foundation. Your next priority is making sure employers recognize your value and that your job search strategy creates the right opportunities.\n\nIf you want a personalized strategy for your next career move, book a FREE Data Career Clarity Call here:\n\nhttps://datacareerblueprint.com/"
+  }
+}

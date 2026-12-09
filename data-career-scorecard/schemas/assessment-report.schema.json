@@ -1,0 +1,95 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "assessment-report.schema.json",
+  "title": "Data Career Readiness Scorecard final report",
+  "type": "object",
+  "required": ["reportVersion", "product", "sessionId", "targetRole", "provisional", "missingInformation", "overall", "readinessLevel", "categories", "topGaps", "actionPlan", "nextStep", "cta", "disclaimer"],
+  "properties": {
+    "reportVersion": { "const": 1 },
+    "product": {
+      "type": "object",
+      "required": ["name", "brand", "version"],
+      "properties": { "name": { "const": "Data Career Readiness Scorecard" }, "brand": { "const": "Data in Motion" } }
+    },
+    "sessionId": { "type": "string" },
+    "provisional": { "type": "boolean" },
+    "provisionalNotice": { "type": ["string", "null"] },
+    "missingInformation": { "type": "array" },
+    "overall": {
+      "type": "object",
+      "required": ["score", "max"],
+      "properties": { "score": { "type": "integer", "minimum": 0, "maximum": 100 }, "max": { "const": 100 } }
+    },
+    "readinessLevel": {
+      "type": "object",
+      "required": ["id", "label", "range", "meaning", "explanation"],
+      "properties": {
+        "label": { "enum": ["Not Ready Yet", "Foundation Stage", "Building Proof", "Interview-Ready With Gaps", "Strong Candidate"] },
+        "meaning": { "type": "string", "minLength": 1 },
+        "explanation": { "type": "string", "minLength": 1 }
+      }
+    },
+    "categories": {
+      "type": "array",
+      "minItems": 7,
+      "maxItems": 7,
+      "items": {
+        "type": "object",
+        "required": ["id", "name", "score", "max", "rationale", "provisional", "evidence"],
+        "properties": {
+          "score": { "type": "integer", "minimum": 0, "maximum": 20 },
+          "max": { "enum": [10, 15, 20] },
+          "rationale": { "type": "string", "minLength": 1 },
+          "evidence": { "type": "array", "items": { "type": "object", "required": ["subcriterionId", "level", "points", "sourceAnswerIds"] } }
+        }
+      }
+    },
+    "topGaps": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 3,
+      "items": {
+        "type": "object",
+        "required": ["rank", "categoryId", "name", "type", "severity", "whyItMatters", "closingImpact", "reasons"],
+        "properties": {
+          "type": { "enum": ["skill", "positioning", "execution"] },
+          "whyItMatters": { "type": "string", "minLength": 1 },
+          "closingImpact": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "actionPlan": {
+      "type": "array",
+      "minItems": 7,
+      "maxItems": 7,
+      "items": {
+        "type": "object",
+        "required": ["day", "focus", "objective", "action", "deliverable"],
+        "properties": {
+          "day": { "type": "integer", "minimum": 1, "maximum": 7 },
+          "objective": { "type": "string", "minLength": 1 },
+          "action": { "type": "string", "minLength": 1 },
+          "deliverable": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "nextStep": {
+      "type": "object",
+      "required": ["status", "label", "summary", "nextBestAction", "gapBreakdown"],
+      "properties": {
+        "status": { "enum": ["not_ready_yet", "close_but_missing_critical_gaps", "competitive_but_poorly_positioned", "competitive_and_ready"] },
+        "gapBreakdown": { "type": "object", "required": ["skill", "positioning", "execution"] }
+      }
+    },
+    "cta": {
+      "type": "object",
+      "required": ["variant", "heading", "intro", "text", "url"],
+      "properties": {
+        "variant": { "enum": ["foundation", "proof", "strong"] },
+        "url": { "const": "https://datacareerblueprint.com/" },
+        "text": { "type": "string", "minLength": 1 }
+      }
+    },
+    "disclaimer": { "type": "string", "minLength": 1 }
+  }
+}

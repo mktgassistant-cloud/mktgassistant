@@ -1,0 +1,46 @@
+{
+  "methodologyStatus": "preserved",
+  "note": "Labels and inclusive ranges are preserved from the original methodology. The 'meaning' copy and 'ctaVariant' mapping are proposed implementation details.",
+  "levels": [
+    {
+      "id": "not_ready_yet",
+      "label": "Not Ready Yet",
+      "min": 0,
+      "max": 25,
+      "ctaVariant": "foundation",
+      "meaning": "You are early in the transition. That is a starting point, not a verdict. The fastest progress will come from choosing one target role and building a small, focused set of core skills."
+    },
+    {
+      "id": "foundation_stage",
+      "label": "Foundation Stage",
+      "min": 26,
+      "max": 45,
+      "ctaVariant": "foundation",
+      "meaning": "You have some of the building blocks in place. The priority now is turning that foundation into independent, practical ability before worrying about applications."
+    },
+    {
+      "id": "building_proof",
+      "label": "Building Proof",
+      "min": 46,
+      "max": 65,
+      "ctaVariant": "proof",
+      "meaning": "You have useful skills. Employers now need clearer evidence that you can use them to solve business problems, so proof and positioning matter more than learning new tools."
+    },
+    {
+      "id": "interview_ready_with_gaps",
+      "label": "Interview-Ready With Gaps",
+      "min": 66,
+      "max": 80,
+      "ctaVariant": "proof",
+      "meaning": "You are close to competitive. A few specific gaps are likely costing you callbacks or offers, and closing them is a matter of focus rather than starting over."
+    },
+    {
+      "id": "strong_candidate",
+      "label": "Strong Candidate",
+      "min": 81,
+      "max": 100,
+      "ctaVariant": "strong",
+      "meaning": "You have a competitive foundation. Your results now depend most on how clearly employers see your value and how strategically you run your search."
+    }
+  ]
+}

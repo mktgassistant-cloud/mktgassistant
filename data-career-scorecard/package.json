@@ -1,0 +1,14 @@
+{
+  "name": "data-career-scorecard",
+  "version": "1.0.0",
+  "description": "Data Career Readiness Scorecard by Data in Motion: conversational assessment workflow for Claude Code with a deterministic scoring engine.",
+  "type": "module",
+  "private": true,
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "test": "node --test",
+    "validate-config": "node src/cli.mjs validate-config",
+    "examples": "node scripts/generate-examples.mjs"
+  },
+  "license": "UNLICENSED"
+}

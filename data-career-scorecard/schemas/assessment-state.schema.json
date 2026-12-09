@@ -1,0 +1,106 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "assessment-state.schema.json",
+  "title": "Data Career Readiness Scorecard assessment state",
+  "description": "Structured state maintained throughout an assessment session. Contains no name, email, or contact details by design.",
+  "type": "object",
+  "required": ["schemaVersion", "sessionId", "version", "createdAt", "updatedAt", "consent", "targetRole", "roleHistory", "background", "industryExperience", "targetIndustry", "currentCategory", "responses", "evidence", "missingInformation", "categoryScores", "rationales", "completion", "provisional", "overallScore", "classification", "topGaps", "actionPlan", "nextStep", "history"],
+  "additionalProperties": false,
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "sessionId": { "type": "string", "minLength": 1 },
+    "version": { "type": "string" },
+    "rubricVersion": { "type": "string" },
+    "createdAt": { "type": "string" },
+    "updatedAt": { "type": "string" },
+    "consent": {
+      "type": "object",
+      "required": ["storeState"],
+      "properties": { "storeState": { "type": "boolean" } }
+    },
+    "targetRole": {
+      "anyOf": [
+        { "type": "null" },
+        {
+          "type": "object",
+          "required": ["id", "label"],
+          "properties": {
+            "id": { "enum": ["data_analyst", "business_analyst", "bi_analyst", "analytics_engineer", "data_scientist", "unsure", "other"] },
+            "label": { "type": "string", "minLength": 1 },
+            "raw": { "type": "string" }
+          }
+        }
+      ]
+    },
+    "roleHistory": { "type": "array", "items": { "type": "object", "required": ["at", "from", "to"] } },
+    "background": { "type": ["string", "null"] },
+    "industryExperience": { "type": ["string", "null"] },
+    "targetIndustry": { "type": ["string", "null"] },
+    "currentCategory": { "anyOf": [{ "type": "null" }, { "enum": ["career_clarity", "technical_foundation", "project_proof", "data_storytelling", "resume_linkedin", "interview_readiness", "job_search_strategy"] }] },
+    "responses": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "categoryId", "text", "at", "status"],
+        "properties": {
+          "id": { "type": "string", "minLength": 1 },
+          "questionId": { "type": ["string", "null"] },
+          "categoryId": { "type": "string" },
+          "text": { "type": "string", "minLength": 1 },
+          "at": { "type": "string" },
+          "status": { "enum": ["active", "superseded"] },
+          "supersedes": { "type": "string" },
+          "supersededBy": { "type": "string" }
+        }
+      }
+    },
+    "evidence": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": ["level", "note", "sourceAnswerIds", "status"],
+        "properties": {
+          "level": { "anyOf": [{ "type": "null" }, { "type": "integer", "minimum": 0, "maximum": 4 }] },
+          "note": { "type": "string", "minLength": 1 },
+          "sourceAnswerIds": { "type": "array", "items": { "type": "string" } },
+          "status": { "enum": ["assessed", "unknown", "needs_review"] },
+          "tool": { "type": "string" },
+          "substitution": {
+            "type": "object",
+            "required": ["standard", "substitute", "reason"],
+            "properties": { "standard": { "type": "string" }, "substitute": { "type": "string" }, "reason": { "type": "string" } }
+          },
+          "previousLevel": { "anyOf": [{ "type": "null" }, { "type": "integer", "minimum": 0, "maximum": 4 }] },
+          "reviewReason": { "type": "string" }
+        }
+      }
+    },
+    "missingInformation": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["subcriterionId", "categoryId", "reason"],
+        "properties": { "reason": { "enum": ["not_yet_asked", "unknown", "needs_review"] } }
+      }
+    },
+    "categoryScores": { "type": "object", "additionalProperties": { "type": "integer", "minimum": 0, "maximum": 20 } },
+    "rationales": { "type": "object", "additionalProperties": { "type": "string" } },
+    "completion": {
+      "type": "object",
+      "required": ["status", "assessedCategories"],
+      "properties": { "status": { "enum": ["in_progress", "complete"] }, "assessedCategories": { "type": "array", "items": { "type": "string" } } }
+    },
+    "provisional": { "type": "boolean" },
+    "overallScore": { "anyOf": [{ "type": "null" }, { "type": "integer", "minimum": 0, "maximum": 100 }] },
+    "classification": {
+      "anyOf": [
+        { "type": "null" },
+        { "type": "object", "required": ["id", "label"], "properties": { "label": { "enum": ["Not Ready Yet", "Foundation Stage", "Building Proof", "Interview-Ready With Gaps", "Strong Candidate"] } } }
+      ]
+    },
+    "topGaps": { "type": "array", "maxItems": 3, "items": { "type": "object", "required": ["rank", "categoryId", "type"] } },
+    "actionPlan": { "type": "array", "items": { "type": "object", "required": ["day", "objective", "action", "deliverable"] } },
+    "nextStep": { "anyOf": [{ "type": "null" }, { "type": "object", "required": ["status", "label"] }] },
+    "history": { "type": "array", "items": { "type": "object", "required": ["at", "type"] } }
+  }
+}

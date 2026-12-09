@@ -103,10 +103,24 @@
 #dimra .ra-legend i{display:inline-block;width:22px;height:10px;border-radius:3px}
 
 /* paper */
-#dimra .ra-paper{margin-top:12px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px 16px;font-size:14px;line-height:1.75;box-shadow:inset 0 0 0 4px var(--bg);max-height:none;word-wrap:break-word}
-#dimra .ra-ln{margin:0 0 2px}
-#dimra .ra-ln.ra-head{font-weight:800;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--brand-secondary);margin-top:12px;border-bottom:1px solid var(--line);padding-bottom:2px}
-#dimra .ra-ln.ra-name{font-weight:800;font-size:18px}
+#dimra .ra-paper{margin-top:12px;background:#fff;border:1px solid var(--line);border-radius:6px;padding:22px 18px;font-size:13.5px;line-height:1.6;box-shadow:0 10px 30px rgba(15,23,42,.08);word-wrap:break-word}
+#dimra .ra-rhead{text-align:center;padding-bottom:10px;border-bottom:2px solid var(--brand-secondary);margin-bottom:4px}
+#dimra .ra-rname{font-size:24px;font-weight:800;letter-spacing:-.01em;line-height:1.2}
+#dimra .ra-rtitle{font-weight:700;color:var(--brand-primary);font-size:15px;margin-top:2px}
+#dimra .ra-rcontact{font-size:12.5px;color:var(--muted);margin-top:2px}
+#dimra .ra-rhead .ra-missing{text-align:center}
+#dimra .ra-rsec{font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--brand-secondary);border-bottom:1px solid var(--line);margin:16px 0 6px;padding-bottom:3px}
+#dimra .ra-rjob{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 10px;font-weight:700;margin-top:8px}
+#dimra .ra-rdate{font-weight:600;color:var(--muted);white-space:nowrap;font-size:12.5px}
+#dimra .ra-rp{margin:2px 0}
+#dimra .ra-rul{list-style:none;margin:4px 0 6px;padding:0}
+#dimra .ra-rul li{position:relative;padding-left:28px;margin:5px 0}
+#dimra .ra-rul li::before{content:"";position:absolute;left:10px;top:.65em;width:5px;height:5px;border-radius:50%;background:var(--text)}
+#dimra .ra-rul li.ra-bad::before,#dimra .ra-rul li.ra-good::before{display:none}
+#dimra .ra-mk{position:absolute;left:0;top:.1em;width:20px;height:20px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;color:#fff;border:0;padding:0;line-height:1}
+#dimra .ra-mk-x{background:var(--red);cursor:pointer;box-shadow:0 0 0 3px #fff1f3}
+#dimra .ra-mk-x::after{content:"";position:absolute;inset:-12px}
+#dimra .ra-mk-ok{background:var(--green)}
 #dimra .ra-x{color:var(--red);text-decoration:line-through;text-decoration-thickness:2px;background:#fff1f3;border-radius:4px;padding:0 2px;cursor:pointer;border:0;font:inherit;line-height:inherit}
 #dimra .ra-fix{display:inline;white-space:nowrap;font-size:12px!important;background:var(--green-box);color:#15803d;font-weight:700;border-radius:4px;padding:0 4px;margin:0 2px;cursor:pointer;border:0;font:inherit;font-weight:700;line-height:inherit}
 #dimra .ra-add{display:inline;background:#fff7e6;color:#b45309;font-weight:700;border:1px dashed #fcd34d;border-radius:6px;padding:0 6px;margin-left:4px;cursor:pointer;font:inherit;font-size:12px;font-weight:800;line-height:inherit;white-space:nowrap}
@@ -175,9 +189,9 @@
   </div>
 
   <label class="ra-drop" id="ra-drop">
-    <input type="file" id="ra-file" accept="application/pdf,.pdf">
+    <input type="file" id="ra-file" accept="application/pdf,.pdf,text/plain,.txt">
     <div class="ra-drop-icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4M6 10l6-6 6 6"/><path d="M4 20h16"/></svg></div>
-    <b>Upload your resume (PDF)</b>
+    <b>Upload your resume (PDF or TXT)</b>
     <small>Tap to choose a file, or drop it here</small>
   </label>
   <div class="ra-alt">
@@ -399,19 +413,61 @@
   var LVL=["Ghosted","Maybe","Interview Ready"];
   var A;
 
-  function lineHtml(l,i){
-    if(l.head)return '<p class="ra-ln ra-head" id="ra-l'+i+'">'+esc(l.text)+'</p>';
-    var t=l.text,h="",pos=0;
-    l.marks.forEach(function(m,k){
+  /* text of line l from a to b, with strikes and fix chips */
+  function marked(l,a,b){
+    var t=l.text,h="",pos=a;
+    var ms=(l.marks||[]).filter(function(m){return m.s>=a&&m.e<=b;});
+    ms.forEach(function(m,k){
       h+=esc(t.slice(pos,m.s));
       h+='<button type="button" class="ra-x" data-issue="p_'+m.rule.id+'">'+esc(t.slice(m.s,m.e))+'</button>';
-      var later=l.marks.slice(k+1).some(function(n){return n.rule.fix===m.rule.fix;});
+      var later=ms.slice(k+1).some(function(n){return n.rule.fix===m.rule.fix;});
       if(!later)h+='<button type="button" class="ra-fix" data-issue="p_'+m.rule.id+'">→ '+esc(m.rule.fix)+'</button>';
       pos=m.e;
     });
-    h+=esc(t.slice(pos));
-    if(l.nonum)h+='<button type="button" class="ra-add" data-issue="nonum">+ add the result</button>';
-    return '<p class="ra-ln'+(l.name?' ra-name':'')+'" id="ra-l'+i+'">'+h+'</p>';
+    return h+esc(t.slice(pos,b));
+  }
+  var DATE=/\s*[(,|–-]?\s*\(?((?:(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Sept|Oct|Nov|Dec)[a-z]*\.?\s+)?(?:19|20)\d{2}\s*(?:-|–|to)\s*(?:(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Sept|Oct|Nov|Dec)[a-z]*\.?\s+)?(?:(?:19|20)\d{2}|Present|Current|Now)|(?:19|20)\d{2})\)?\s*$/i;
+  var CONTACT=/@|\||linkedin|github|https?:|www\.|\(\d{3}\)|\d{3}[\s.-]\d{3}[\s.-]\d{4}/i;
+  function missing(issue,txt){return '<button type="button" class="ra-missing" data-issue="'+issue+'">'+txt+'</button>';}
+
+  function paperHtml(r){
+    var L=A.lines,h="",inList=false,fh=-1;
+    for(var j=0;j<L.length;j++)if(L[j].head){fh=j;break;}
+    var hdrEnd=fh<0?Math.min(L.length,3):fh;
+    function closeList(){if(inList){h+='</ul>';inList=false;}}
+    h+='<div class="ra-rhead">';
+    L.slice(0,hdrEnd).forEach(function(l,i){
+      if(i===0){h+='<p class="ra-rname">'+marked(l,0,l.text.length)+'</p>';if(!r.title)h+=missing("title","+ Your target title goes here, e.g. “Data Analyst”");return;}
+      h+='<p class="'+(CONTACT.test(l.text)?"ra-rcontact":"ra-rtitle")+'">'+marked(l,0,l.text.length)+'</p>';
+    });
+    if(!r.links)h+=missing("links","+ Add your LinkedIn and portfolio links up here");
+    h+='</div>';
+    for(var i=hdrEnd;i<L.length;i++){
+      var l=L[i];
+      if(l.head){
+        closeList();h+='<p class="ra-rsec">'+esc(l.text)+'</p>';
+        if(l.head==="skills"&&!r.skills)h+=missing("skills",A.meta.tools+" tools listed. Cut to the 4 or 5 the job asks for.");
+        if(l.head==="skills"&&!r.skillpct)h+=missing("skillpct","Remove skill percentages and ratings");
+        if(l.head==="projects"&&!r.order)h+=missing("order","Move this section below your experience");
+        continue;
+      }
+      if(l.bullet){
+        if(!inList){h+='<ul class="ra-rul">';inList=true;}
+        var bm=l.text.match(BULLET),st=bm?bm[0].length:0;
+        var bad=(l.marks&&l.marks.length)||l.nonum;
+        var good=!bad&&/\d|%|\$/.test(l.text);
+        var first=l.marks&&l.marks.length?"p_"+l.marks[0].rule.id:"nonum";
+        h+='<li class="'+(bad?"ra-bad":good?"ra-good":"")+'">'+(bad?'<button type="button" class="ra-mk ra-mk-x" data-issue="'+first+'" aria-label="Why this is flagged">✕</button>':good?'<span class="ra-mk ra-mk-ok" aria-hidden="true">✓</span>':'')+marked(l,st,l.text.length)+(l.nonum?'<button type="button" class="ra-add" data-issue="nonum">+ add the result</button>':'')+'</li>';
+        continue;
+      }
+      closeList();
+      var dm=(l.sec==="experience"||l.sec==="projects"||l.sec==="education"||l.sec==="certs")?l.text.match(DATE):null;
+      if(dm&&dm.index>0){h+='<p class="ra-rjob"><span>'+marked(l,0,dm.index)+'</span><span class="ra-rdate">'+esc(dm[1])+'</span></p>';}
+      else if(l.sec==="experience"||l.sec==="projects")h+='<p class="ra-rjob"><span>'+marked(l,0,l.text.length)+'</span></p>';
+      else h+='<p class="ra-rp">'+marked(l,0,l.text.length)+'</p>';
+    }
+    closeList();
+    return h;
   }
 
   function render(){
@@ -428,26 +484,20 @@
     var h='<section class="ra-card"><p class="ra-step">Your audit</p><h2 class="ra-h2">Would a recruiter call you back?</h2>';
     h+='<div class="ra-grade-wrap"><div class="ra-grade">'+g.g+'</div><div><p class="ra-gcopy">'+esc(g.t)+'</p><p class="ra-pct">'+pass+' of '+total+' checks passed</p></div></div>';
     h+='<div class="ra-track"><div class="ra-fill" style="width:'+fill+'%"></div></div><div class="ra-scale">'+LVL.map(function(n,k){return '<span'+(k===lvl?' class="ra-on"':'')+'>'+n+'</span>';}).join("")+'</div>';
-    h+='<div class="ra-stats"><div class="ra-stat"><b>'+LVL[lvl]+'</b><span>Callback meter</span></div><div class="ra-stat '+(flags?"ra-red":"ra-ok")+'"><b>'+flags+'</b><span>Red flag'+(flags===1?"":"s")+'</span></div><div class="ra-stat"><b>'+marks+'</b><span>Lines marked up</span></div></div>';
+    h+='<div class="ra-stats"><div class="ra-stat"><b>'+LVL[lvl]+'</b><span>Callback meter</span></div><div class="ra-stat '+(flags?"ra-red":"ra-ok")+'"><b>'+flags+'</b><span>Red flag'+(flags===1?"":"s")+'</span></div><div class="ra-stat"><b>'+marks+'</b><span>Spots marked up</span></div></div>';
     if(flags)h+='<p class="ra-lead" style="margin-top:12px;color:var(--red);font-weight:700">You have '+flags+' red flag'+(flags===1?"":"s")+' recruiters reject on sight.</p>';
-    var fails=CHECKS.filter(function(c){return !r[c.id];}).sort(function(a,b){return b.red-a.red;}),passes=CHECKS.filter(function(c){return r[c.id];});
-    h+='<ul class="ra-checks">';
-    fails.concat(passes).forEach(function(c){var ok=r[c.id];
-      h+='<li><button type="button" class="ra-check '+(ok?"ra-pass":"ra-fail")+'" data-issue="'+c.issue+'"'+(ok?' data-pass="1"':'')+'><span class="ra-dot">'+(ok?"✓":"!")+'</span><span><b>'+esc(c.label)+(!ok&&c.red?'<span class="ra-tag">Red flag</span>':'')+'</b>'+(ok?'':'<small>'+esc(ISSUES[c.issue].why)+'</small>')+'</span>'+(ok?'':'<span class="ra-more">Why</span>')+'</button></li>';});
-    h+='</ul></section>';
+    h+='</section>';
 
-    h+='<section class="ra-card"><h3 class="ra-sech">Your resume, marked up</h3><p class="ra-lead">Tap anything highlighted to see why, in Kedeisha\'s words, with a real before and after.</p>';
+    h+='<section class="ra-card"><h3 class="ra-sech">Your resume, marked up</h3><p class="ra-lead">Tap any <b style="color:var(--red)">✕</b> or crossed-out phrase to see why, in Kedeisha\'s words, with a real before and after.</p>';
     h+='<div class="ra-legend"><span><i style="background:#fff1f3;border:1px solid #fecdd6"></i>Cut this</span><span><i style="background:var(--green-box);border:1px solid var(--green-b)"></i>Direction to fix</span><span><i style="background:#fff7e6;border:1px dashed #fcd34d"></i>Missing</span></div>';
-    h+='<div class="ra-paper">';
-    A.lines.forEach(function(l,i){
-      h+=lineHtml(l,i);
-      if(i===0&&!r.title)h+='<button type="button" class="ra-missing" data-issue="title">+ Add your target title here, e.g. “Data Analyst”</button>';
-      if(i===0&&!r.links)h+='<button type="button" class="ra-missing" data-issue="links">+ Add your LinkedIn and portfolio links up here</button>';
-      if(l.head==="skills"&&!r.skills)h+='<button type="button" class="ra-missing" data-issue="skills">'+A.meta.tools+' tools listed. Cut to the 4 or 5 the job asks for.</button>';
-      if(l.head==="skills"&&!r.skillpct)h+='<button type="button" class="ra-missing" data-issue="skillpct">Remove skill percentages and ratings</button>';
-      if(l.head==="projects"&&!r.order)h+='<button type="button" class="ra-missing" data-issue="order">Move this section below your experience</button>';
-    });
-    h+='</div><p class="ra-dnote">The green notes point you in the right direction. They don\'t rewrite your lines for you. That\'s what we do together on the call.</p></section>';
+    h+='<div class="ra-paper">'+paperHtml(r)+'</div>';
+    h+='<p class="ra-dnote">The green notes point you in the right direction. They don\'t rewrite your lines for you. That\'s what we do together on the call.</p>';
+
+    var fails=CHECKS.filter(function(c){return !r[c.id];}).sort(function(a,b){return b.red-a.red;}),passes=CHECKS.filter(function(c){return r[c.id];});
+    h+='<h3 class="ra-sech" style="margin-top:22px">Your checklist</h3><p class="ra-lead">'+pass+' of '+total+' passed. Tap any item for the why.</p><ul class="ra-checks">';
+    fails.concat(passes).forEach(function(c){var ok=r[c.id];
+      h+='<li><button type="button" class="ra-check '+(ok?"ra-pass":"ra-fail")+'" data-issue="'+c.issue+'"'+(ok?' data-pass="1"':'')+'><span class="ra-dot">'+(ok?"✓":"✕")+'</span><span><b>'+esc(c.label)+(!ok&&c.red?'<span class="ra-tag">Red flag</span>':'')+'</b>'+(ok?'':'<small>'+esc(ISSUES[c.issue].why)+'</small>')+'</span>'+(ok?'':'<span class="ra-more">Why</span>')+'</button></li>';});
+    h+='</ul></section>';
 
     var strong=pct>=0.9&&flags===0;
     h+='<section class="ra-cta">';
@@ -479,11 +529,16 @@
   function start(text){state.text=text;state.answers={};ROOT.querySelectorAll(".ra-yn button").forEach(function(b){b.classList.remove("ra-on");});$("ra-see").disabled=true;show("ra-questions");}
 
   /* ---------- events ---------- */
-  $("ra-file").addEventListener("change",function(){var f=this.files&&this.files[0];if(!f)return;if(!/pdf$/i.test(f.type)&&!/\.pdf$/i.test(f.name)){showErr("Please choose a PDF file, or paste your text instead.");return;}readPdf(f);this.value="";});
+  $("ra-file").addEventListener("change",function(){var f=this.files&&this.files[0];if(!f)return;readFile(f);this.value="";});
   var drop=$("ra-drop");
   ["dragenter","dragover"].forEach(function(ev){drop.addEventListener(ev,function(e){e.preventDefault();drop.classList.add("ra-over");});});
   ["dragleave","drop"].forEach(function(ev){drop.addEventListener(ev,function(e){e.preventDefault();drop.classList.remove("ra-over");});});
-  drop.addEventListener("drop",function(e){var f=e.dataTransfer&&e.dataTransfer.files[0];if(f)readPdf(f);});
+  drop.addEventListener("drop",function(e){var f=e.dataTransfer&&e.dataTransfer.files[0];if(f)readFile(f);});
+  function readFile(f){
+    if(/pdf$/i.test(f.type)||/\.pdf$/i.test(f.name))return readPdf(f);
+    if(/^text\//i.test(f.type)||/\.txt$/i.test(f.name)){f.text().then(function(t){if(t.replace(/\s/g,"").length<80){showErr("That file looks too short. Make sure it's your whole resume.");return;}$("ra-err").classList.add("ra-hidden");start(t);}).catch(function(){showErr("We couldn't read that file. Try pasting the text instead.");});return;}
+    showErr("Please choose a PDF or TXT file, or paste your text instead.");
+  }
 
   ROOT.addEventListener("click",function(e){
     var yn=e.target.closest(".ra-yn button");

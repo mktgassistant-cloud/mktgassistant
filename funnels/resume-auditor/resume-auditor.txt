@@ -106,6 +106,15 @@
 #dimra .ra-top,#dimra #ra-upload,#dimra #ra-questions,#dimra #ra-results>section,#dimra .ra-dochead{max-width:760px;margin-left:auto;margin-right:auto}
 #dimra #ra-results>section{margin-top:14px}
 #dimra .ra-dochead{margin-top:22px}
+#dimra .ra-encourage{background:var(--green-box);border:1px solid var(--green-b);border-radius:18px;padding:18px}
+#dimra .ra-enc-top{display:flex;gap:12px;align-items:center}
+#dimra .ra-enc-top .ra-photo{flex-basis:52px;height:52px}
+#dimra .ra-enc-k{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#15803d}
+#dimra .ra-encourage h3{font-size:20px;font-weight:800;line-height:1.25}
+#dimra .ra-encourage>p{margin-top:10px;font-size:15px;color:#14532d}
+#dimra .ra-encourage blockquote{margin:12px 0 0;padding:10px 14px;background:#fff;border-left:4px solid var(--green);border-radius:10px;font-size:15px;font-weight:600}
+#dimra .ra-encourage cite{display:block;margin-top:6px;font-style:normal;font-size:12px;color:var(--muted);font-weight:700}
+
 #dimra .ra-doc{position:relative;margin:12px auto 0}
 #dimra .ra-lines{position:absolute;left:0;top:0;pointer-events:none;overflow:visible;display:none}
 #dimra .ra-notes{display:none}
@@ -444,8 +453,8 @@
     {min:.9,g:"A",t:"Strong. One small gap could still be costing you callbacks."},
     {min:.75,g:"B",t:"Solid base. But recruiters skim fast, and the marks below are where they'd stop reading."},
     {min:.6,g:"C",t:"You're in the maybe pile. Fixable, but right now you're easy to pass over."},
-    {min:.4,g:"D",t:"Most recruiters would skim right past this. Not because you're not good. Because they can't see it yet."},
-    {min:0,g:"F",t:"Right now this resume is getting ghosted. That's about what's on the page, not your ability, and it's fixable."}
+    {min:.4,g:"D",t:"Recruiters would likely skim past this version. Not because you're not good. Because they can't see it yet."},
+    {min:0,g:"F",t:"This version isn't showing what you can do yet. That's about the page, not you, and every mark below is fixable."}
   ];
   var LVL=["Ghosted","Maybe","Interview Ready"];
   var A;
@@ -590,15 +599,18 @@
     var pct=pass/total,g=GRADES[GRADES.length-1];
     var gp=pct;if(flags>=4)gp=Math.min(gp,0.39);else if(flags>=2)gp=Math.min(gp,0.59);else if(flags===1)gp=Math.min(gp,0.89);
     for(var i=0;i<GRADES.length;i++)if(gp>=GRADES[i].min-1e-9){g=GRADES[i];break;}
-    var lvl=(pct>=0.8&&flags===0)?2:(pct>=0.45?1:0);
+    var lvl=(gp>=0.8&&flags===0)?2:(gp>=0.45?1:0);
     var marks=0;A.lines.forEach(function(l){marks+=l.marks?l.marks.length:0;if(l.nonum)marks++;});
-    var fill=pct*100;if(flags>0&&fill>78)fill=78;
+    var fill=gp*100;if(flags>0&&fill>78)fill=78;
 
-    var h='<section class="ra-card"><p class="ra-step">Your audit</p><h2 class="ra-h2">Would a recruiter call you back?</h2>';
+    var h='<section class="ra-encourage"><div class="ra-enc-top"><div class="ra-photo"><img src="'+PHOTO+'" alt="Kedeisha Bryan"></div><div><p class="ra-enc-k">Before you scroll</p><h3>This is about your resume, not you.</h3></div></div>'+
+      '<p>Every mark below is a fix to how your resume reads, not a judgment of what you can do. Truck drivers, teachers, nurses, retail and admin folks can all become data analysts. Your past work is usually where your best story is hiding. We just have to make it visible.</p>'+
+      '<blockquote>“Being new to the data analytics space and having no professional experience are not the same thing... You already have more experience than you think. You just need to learn how to translate it.”<cite>Kedeisha Bryan, Video 1</cite></blockquote></section>';
+    h+='<section class="ra-card"><p class="ra-step">Your audit</p><h2 class="ra-h2">Would a recruiter call you back?</h2>';
     h+='<div class="ra-grade-wrap"><div class="ra-grade">'+g.g+'</div><div><p class="ra-gcopy">'+esc(g.t)+'</p><p class="ra-pct">'+pass+' of '+total+' checks passed</p></div></div>';
     h+='<div class="ra-track"><div class="ra-fill" style="width:'+fill+'%"></div></div><div class="ra-scale">'+LVL.map(function(n,k){return '<span'+(k===lvl?' class="ra-on"':'')+'>'+n+'</span>';}).join("")+'</div>';
     h+='<div class="ra-stats"><div class="ra-stat"><b>'+LVL[lvl]+'</b><span>Callback meter</span></div><div class="ra-stat '+(flags?"ra-red":"ra-ok")+'"><b>'+flags+'</b><span>Red flag'+(flags===1?"":"s")+'</span></div><div class="ra-stat"><b>'+marks+'</b><span>Spots marked up</span></div></div>';
-    if(flags)h+='<p class="ra-lead" style="margin-top:12px;color:var(--red);font-weight:700">You have '+flags+' red flag'+(flags===1?"":"s")+' recruiters reject on sight.</p>';
+    if(flags)h+='<p class="ra-lead" style="margin-top:12px;color:var(--text);font-weight:700">Start with your <span style="color:var(--red)">'+flags+' red flag'+(flags===1?"":"s")+'</span>. They\'re what recruiters screen out first, and they\'re the quickest wins.</p>';
     h+='</section>';
 
     h+='<div class="ra-dochead"><h3 class="ra-sech">Your resume, marked up</h3><p class="ra-lead">Tap any <b style="color:var(--red)">✕</b>, crossed-out phrase or note to see why, in Kedeisha\'s words, with a real before and after.</p>';

@@ -1,0 +1,498 @@
+<!--
+  The $100k Resume Auditor (Data In Motion)
+  Paste into a GHL Custom HTML element. Inline CSS + JS.
+  The only external file is pdf.js (cdnjs, pinned 3.11.174), loaded when someone uploads a PDF, to read the text.
+  The resume never leaves the visitor's browser: nothing is uploaded, sent or saved.
+  Booking link (several places) uses the Hyros UTM: utm_source=hyros, utm_medium=el, utm_campaign=webinar_bonus.
+  Every quote and before/after comes from Kedeisha's videos (video number shown on each).
+-->
+<div id="dimra">
+<style>
+#dimra{
+  --brand-primary:#4f46e5;
+  --brand-secondary:#1e1b4b;
+  --brand-accent:#06b6d4;
+  --brand-font:"Plus Jakarta Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  --primary-hover:#4338ca;--accent-light:#67e8f9;--text:#0f172a;--muted:#526077;--line:#e3e8f1;--bg:#f6f8fc;--white:#fff;
+  --lav:#eef0ff;--lav-b:#c7cdfa;--cyan-box:#e7f9fc;--cyan-b:#b9e8f0;--green:#22c55e;--green-box:#ecfdf3;--green-b:#bbf7d0;
+  --blue-box:#eef4ff;--blue-b:#c7d7fa;--red:#e11d48;--gray:#94a3b8;
+  --grad:linear-gradient(135deg,#4f46e5 0%,#06b6d4 100%);
+  font-family:var(--brand-font);color:var(--text);background:var(--bg);line-height:1.5;-webkit-font-smoothing:antialiased;
+  max-width:760px;margin:0 auto;padding:16px 16px 110px;box-sizing:border-box;position:relative;
+}
+#dimra *,#dimra *::before,#dimra *::after{box-sizing:border-box}
+#dimra h1,#dimra h2,#dimra h3,#dimra p{margin:0}
+#dimra button{font-family:inherit;cursor:pointer}
+#dimra .ra-hidden{display:none!important}
+#dimra .ra-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
+#dimra .ra-logo{width:64px;height:64px;border-radius:14px;overflow:hidden;background:#fff;border:1px solid var(--line)}
+#dimra .ra-logo img{display:block;width:100%;height:100%;object-fit:contain}
+#dimra .ra-link{background:none;border:0;color:var(--muted);font-size:14px;text-decoration:underline;padding:10px 4px;min-height:44px}
+#dimra .ra-card{background:var(--white);border:1px solid var(--line);border-radius:18px;padding:22px 18px;box-shadow:0 6px 24px rgba(15,23,42,.05)}
+#dimra .ra-card+.ra-card{margin-top:14px}
+#dimra .ra-ribbon{display:inline-block;background:var(--brand-secondary);color:var(--accent-light);font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:6px 12px;border-radius:999px;margin-bottom:14px}
+#dimra .ra-title{font-size:30px;line-height:1.15;font-weight:800;letter-spacing:-.02em}
+#dimra .ra-title span{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+#dimra .ra-sub{font-size:18px;font-weight:700;color:var(--muted);margin-top:8px}
+#dimra .ra-voice{display:flex;gap:14px;align-items:flex-start;margin-top:18px}
+#dimra .ra-photo{flex:0 0 64px;height:64px;border-radius:50%;border:2px solid var(--blue-b);overflow:hidden;background:#fff}
+#dimra .ra-photo img{width:100%;height:100%;object-fit:cover;display:block}
+#dimra .ra-voice p{font-size:16px}
+#dimra .ra-sign{margin-top:6px;font-weight:700;color:var(--brand-primary)}
+#dimra .ra-drop{display:block;cursor:pointer;margin-top:20px;border:2px dashed var(--lav-b);background:var(--lav);border-radius:18px;padding:26px 16px;text-align:center;transition:.15s;position:relative}
+#dimra .ra-drop.ra-over{border-color:var(--brand-primary);background:#e4e7ff}
+#dimra .ra-drop input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%}
+#dimra .ra-drop-icon{width:52px;height:52px;margin:0 auto 10px;border-radius:14px;background:var(--grad);display:flex;align-items:center;justify-content:center}
+#dimra .ra-drop b{display:block;font-size:18px}
+#dimra .ra-drop small{display:block;color:var(--muted);font-size:14px;margin-top:4px}
+#dimra .ra-btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:56px;border:0;border-radius:14px;background:var(--grad);color:#fff;font-size:18px;font-weight:800;text-decoration:none;padding:14px 18px;box-shadow:0 8px 20px rgba(79,70,229,.25);text-align:center}
+#dimra .ra-btn:active{transform:scale(.98)}
+#dimra .ra-btn.ra-solid{background:var(--brand-primary)}
+#dimra .ra-btn.ra-solid:hover{background:var(--primary-hover)}
+#dimra .ra-ghost{display:flex;align-items:center;justify-content:center;width:100%;min-height:50px;border:1px solid var(--line);background:#fff;color:var(--text);border-radius:14px;font-size:16px;font-weight:700;padding:12px 16px}
+#dimra .ra-alt{display:flex;gap:10px;margin-top:12px}
+#dimra .ra-alt .ra-ghost{font-size:15px}
+#dimra .ra-paste textarea{width:100%;min-height:200px;margin-top:12px;border:1px solid var(--line);border-radius:12px;padding:12px;font:14px/1.5 var(--brand-font);color:var(--text);resize:vertical}
+#dimra .ra-paste .ra-btn{margin-top:10px}
+#dimra .ra-privacy{margin-top:14px;display:flex;gap:8px;align-items:flex-start;font-size:13px;color:var(--muted);background:var(--green-box);border:1px solid var(--green-b);border-radius:12px;padding:10px 12px}
+#dimra .ra-fine{margin-top:12px;font-size:13px;color:var(--muted);text-align:center}
+#dimra .ra-err{margin-top:12px;background:#fff1f3;border:1px solid #fecdd6;color:#9f1239;border-radius:12px;padding:10px 12px;font-size:14px;font-weight:600}
+#dimra .ra-loading{margin-top:14px;text-align:center;font-weight:700;color:var(--brand-primary)}
+#dimra .ra-spin{display:inline-block;width:18px;height:18px;border:3px solid var(--lav-b);border-top-color:var(--brand-primary);border-radius:50%;animation:raSpin .8s linear infinite;vertical-align:-4px;margin-right:8px}
+@keyframes raSpin{to{transform:rotate(360deg)}}
+
+/* questions */
+#dimra .ra-step{font-size:13px;font-weight:800;color:var(--brand-primary);text-transform:uppercase;letter-spacing:.08em}
+#dimra .ra-h2{font-size:24px;font-weight:800;line-height:1.2;margin-top:6px}
+#dimra .ra-lead{color:var(--muted);margin-top:6px;font-size:15px}
+#dimra .ra-q{margin-top:16px;border:1px solid var(--line);border-radius:14px;padding:14px}
+#dimra .ra-q b{display:block;font-size:16px}
+#dimra .ra-q small{display:block;color:var(--muted);font-size:14px;margin-top:2px}
+#dimra .ra-yn{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+#dimra .ra-yn button{min-height:48px;border-radius:12px;border:1px solid var(--line);background:#fff;font-weight:800;font-size:16px;color:var(--text)}
+#dimra .ra-yn button.ra-on{background:var(--brand-primary);border-color:var(--brand-primary);color:#fff}
+
+/* results */
+#dimra .ra-grade-wrap{display:flex;gap:16px;align-items:center;margin-top:12px}
+#dimra .ra-grade{flex:0 0 92px;height:92px;border-radius:24px;background:var(--grad);color:#fff;display:flex;align-items:center;justify-content:center;font-size:42px;font-weight:800;box-shadow:0 10px 24px rgba(79,70,229,.3)}
+#dimra .ra-gcopy{font-size:16px;font-weight:600}
+#dimra .ra-pct{font-size:13px;color:var(--muted);font-weight:700;margin-top:4px}
+#dimra .ra-track{position:relative;height:12px;border-radius:999px;background:linear-gradient(90deg,#fde2e7 0%,#eef0ff 50%,#ecfdf3 100%);border:1px solid var(--line);margin:14px 0 6px;overflow:hidden}
+#dimra .ra-fill{position:absolute;left:0;top:0;bottom:0;background:var(--grad);border-radius:999px;transition:width .6s}
+#dimra .ra-scale{display:flex;justify-content:space-between;font-size:12px;font-weight:700;color:var(--gray)}
+#dimra .ra-scale .ra-on{color:var(--brand-primary)}
+#dimra .ra-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}
+#dimra .ra-stat{border-radius:14px;padding:10px;border:1px solid var(--line);background:var(--bg)}
+#dimra .ra-stat b{display:block;font-size:19px;font-weight:800;line-height:1.2}
+#dimra .ra-stat span{font-size:12px;color:var(--muted);font-weight:700}
+#dimra .ra-stat.ra-red{background:#fff1f3;border-color:#fecdd6}#dimra .ra-stat.ra-red b{color:var(--red)}
+#dimra .ra-stat.ra-ok{background:var(--green-box);border-color:var(--green-b)}#dimra .ra-stat.ra-ok b{color:#15803d}
+#dimra .ra-checks{list-style:none;padding:0;margin:12px 0 0;display:grid;gap:8px}
+#dimra .ra-check{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line);border-radius:12px;padding:12px;background:#fff;width:100%;text-align:left;font-size:15px;color:var(--text);min-height:48px}
+#dimra .ra-check.ra-fail{border-color:#fecdd6;background:#fff8f9}
+#dimra .ra-check.ra-pass{border-color:var(--green-b);background:var(--green-box)}
+#dimra .ra-dot{flex:0 0 24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:14px;margin-top:1px}
+#dimra .ra-fail .ra-dot{background:var(--red)}#dimra .ra-pass .ra-dot{background:var(--green)}
+#dimra .ra-check b{display:block}
+#dimra .ra-check small{display:block;color:var(--muted);font-size:13px;margin-top:2px}
+#dimra .ra-check .ra-more{margin-left:auto;font-size:13px;font-weight:800;color:var(--brand-primary);white-space:nowrap;align-self:center}
+#dimra .ra-tag{display:inline-block;font-size:11px;font-weight:800;border-radius:999px;padding:2px 8px;background:#fff1f3;color:var(--red);border:1px solid #fecdd6;margin-left:6px;vertical-align:1px}
+#dimra .ra-sech{font-size:18px;font-weight:800}
+#dimra .ra-legend{display:flex;gap:12px;flex-wrap:wrap;font-size:13px;color:var(--muted);margin-top:6px}
+#dimra .ra-legend span{display:inline-flex;align-items:center;gap:6px}
+#dimra .ra-legend i{display:inline-block;width:22px;height:10px;border-radius:3px}
+
+/* paper */
+#dimra .ra-paper{margin-top:12px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px 16px;font-size:14px;line-height:1.75;box-shadow:inset 0 0 0 4px var(--bg);max-height:none;word-wrap:break-word}
+#dimra .ra-ln{margin:0 0 2px}
+#dimra .ra-ln.ra-head{font-weight:800;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--brand-secondary);margin-top:12px;border-bottom:1px solid var(--line);padding-bottom:2px}
+#dimra .ra-ln.ra-name{font-weight:800;font-size:18px}
+#dimra .ra-x{color:var(--red);text-decoration:line-through;text-decoration-thickness:2px;background:#fff1f3;border-radius:4px;padding:0 2px;cursor:pointer;border:0;font:inherit;line-height:inherit}
+#dimra .ra-fix{display:inline;white-space:nowrap;font-size:12px!important;background:var(--green-box);color:#15803d;font-weight:700;border-radius:4px;padding:0 4px;margin:0 2px;cursor:pointer;border:0;font:inherit;font-weight:700;line-height:inherit}
+#dimra .ra-add{display:inline;background:#fff7e6;color:#b45309;font-weight:700;border:1px dashed #fcd34d;border-radius:6px;padding:0 6px;margin-left:4px;cursor:pointer;font:inherit;font-size:12px;font-weight:800;line-height:inherit;white-space:nowrap}
+#dimra .ra-missing{display:block;width:100%;text-align:left;background:#fff7e6;border:1px dashed #fcd34d;color:#b45309;border-radius:8px;padding:6px 10px;margin:6px 0;font:inherit;font-size:13px;font-weight:800;cursor:pointer}
+#dimra .ra-flash{animation:raFlash 1.6s ease}
+@keyframes raFlash{0%,60%{box-shadow:0 0 0 4px var(--accent-light)}100%{box-shadow:none}}
+
+/* sheet */
+#dimra .ra-modal{position:fixed;inset:0;background:rgba(15,23,42,.55);display:flex;align-items:flex-end;justify-content:center;z-index:2147483000;padding:16px}
+#dimra .ra-dialog{width:100%;max-width:540px;max-height:88vh;overflow:auto;background:#fff;border-radius:20px;padding:20px 18px;box-shadow:0 20px 50px rgba(15,23,42,.3);animation:raUp .25s ease}
+@keyframes raUp{from{transform:translateY(30px);opacity:0}to{transform:none;opacity:1}}
+#dimra .ra-dh{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+#dimra .ra-dh h3{font-size:19px;font-weight:800;line-height:1.25}
+#dimra .ra-close{border:0;background:var(--bg);border-radius:10px;min-width:44px;min-height:44px;font-size:20px;font-weight:800;color:var(--muted)}
+#dimra .ra-dwhy{color:var(--muted);font-size:15px;margin-top:6px}
+#dimra .ra-says{display:flex;gap:10px;align-items:center;margin-top:14px;font-weight:800}
+#dimra .ra-says .ra-photo{flex-basis:40px;height:40px}
+#dimra .ra-quote{margin-top:8px;background:var(--lav);border-left:4px solid var(--brand-primary);border-radius:10px;padding:12px 14px;font-size:15px;font-weight:600}
+#dimra .ra-quote cite{display:block;margin-top:6px;font-style:normal;font-size:12px;color:var(--muted);font-weight:700}
+#dimra .ra-ba{margin-top:14px;display:grid;gap:8px}
+#dimra .ra-ba div{border-radius:12px;padding:12px;font-size:15px;font-weight:600}
+#dimra .ra-ba .ra-b{background:#fff1f3;border:1px solid #fecdd6;color:var(--muted);text-decoration:line-through;text-decoration-color:rgba(225,29,72,.6)}
+#dimra .ra-ba .ra-a{background:var(--green-box);border:1px solid var(--green-b);color:#14532d}
+#dimra .ra-ba small{display:block;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;margin-bottom:4px}
+#dimra .ra-ba .ra-b small{color:var(--red);display:inline-block}
+#dimra .ra-ba .ra-a small{color:#15803d}
+#dimra .ra-dnote{margin-top:12px;font-size:13px;color:var(--muted)}
+#dimra .ra-dialog .ra-btn{margin-top:14px;min-height:52px;font-size:16px}
+
+/* cta */
+#dimra .ra-cta{margin-top:14px;background:var(--brand-secondary);color:#fff;border-radius:20px;padding:24px 18px}
+#dimra .ra-cta h3{font-size:24px;font-weight:800;line-height:1.2}
+#dimra .ra-cta p{color:#c7d2fe;margin-top:10px;font-size:15px}
+#dimra .ra-cta ul{list-style:none;padding:0;margin:14px 0 18px;display:grid;gap:8px}
+#dimra .ra-cta li{display:flex;gap:10px;align-items:flex-start;font-size:15px;font-weight:600;color:#fff}
+#dimra .ra-cta li i{flex:0 0 22px;height:22px;border-radius:50%;background:var(--brand-accent);display:flex;align-items:center;justify-content:center;font-style:normal;font-size:13px;font-weight:800;color:var(--brand-secondary);margin-top:1px}
+#dimra .ra-cta .ra-small{font-size:13px;color:#a5b4fc;margin-top:12px;text-align:center}
+#dimra .ra-sticky{position:fixed;left:0;right:0;bottom:0;z-index:2147482000;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:rgba(255,255,255,.94);border-top:1px solid var(--line);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+#dimra .ra-sticky .ra-btn{max-width:728px;margin:0 auto;min-height:52px;font-size:17px}
+@media (min-width:560px){
+  #dimra .ra-card{padding:30px 28px}
+  #dimra .ra-title{font-size:38px}
+  #dimra .ra-modal{align-items:center}
+  #dimra .ra-paper{padding:26px 28px}
+  #dimra .ra-stat b{font-size:22px}
+}
+@media (prefers-reduced-motion:reduce){#dimra *{transition:none!important;animation:none!important}}
+</style>
+
+<div class="ra-top">
+  <div class="ra-logo"><img src="data:image/jpeg;base64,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" alt="Data in Motion"></div>
+  <button type="button" class="ra-link ra-hidden" data-act="restart" id="ra-restart">Audit another resume</button>
+</div>
+
+<!-- UPLOAD -->
+<section id="ra-upload" class="ra-card">
+  <div class="ra-ribbon">Free webinar bonus</div>
+  <h1 class="ra-title">The <span>$100k</span> Resume Auditor</h1>
+  <p class="ra-sub">Upload your resume. See exactly what a recruiter would cross out.</p>
+  <div class="ra-voice">
+    <div class="ra-photo"><img src="data:image/jpeg;base64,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" alt="Kedeisha Bryan"></div>
+    <div>
+      <p>Recruiters are fast, tired, and looking for a reason to say no. This audit runs your resume through the same things I look for, marks up what's costing you callbacks, and shows you real before and afters from my videos.</p>
+      <p class="ra-sign">Kedeisha Bryan, Data In Motion</p>
+    </div>
+  </div>
+
+  <label class="ra-drop" id="ra-drop">
+    <input type="file" id="ra-file" accept="application/pdf,.pdf">
+    <div class="ra-drop-icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4M6 10l6-6 6 6"/><path d="M4 20h16"/></svg></div>
+    <b>Upload your resume (PDF)</b>
+    <small>Tap to choose a file, or drop it here</small>
+  </label>
+  <div class="ra-alt">
+    <button type="button" class="ra-ghost" data-act="paste">Paste text instead</button>
+    <button type="button" class="ra-ghost" data-act="sample">Try a sample</button>
+  </div>
+  <div class="ra-paste ra-hidden" id="ra-paste">
+    <textarea id="ra-text" placeholder="Paste your full resume text here, top to bottom."></textarea>
+    <button type="button" class="ra-btn ra-solid" data-act="paste-go">Audit my resume</button>
+  </div>
+  <div class="ra-loading ra-hidden" id="ra-loading"><span class="ra-spin"></span>Reading your resume…</div>
+  <div class="ra-err ra-hidden" id="ra-err"></div>
+  <div class="ra-privacy"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#15803d" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="flex:0 0 18px;margin-top:1px"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span>Private by design. Your resume is read inside your browser. It isn't uploaded, sent or saved anywhere.</span></div>
+  <p class="ra-fine">This audit spots gaps. It won't rewrite your resume, and it's no substitute for real experience or projects. That's what the call is for.</p>
+</section>
+
+<!-- QUESTIONS -->
+<section id="ra-questions" class="ra-card ra-hidden">
+  <p class="ra-step">Two quick questions</p>
+  <h2 class="ra-h2">A couple of things we can't see from the text</h2>
+  <p class="ra-lead">Answer honestly. Layout problems get resumes scrambled before a human ever reads them.</p>
+  <div class="ra-q"><b>Is your resume one single column?</b><small>No sidebar, no two-column layout, no tables or text boxes.</small>
+    <div class="ra-yn" data-q="oneCol"><button type="button" data-v="1">Yes</button><button type="button" data-v="0">No</button></div></div>
+  <div class="ra-q"><b>Does it have skill bars, star ratings, icons or a photo?</b><small>Anything like “Python ●●●●○” or “SQL 85%”, or a designed template.</small>
+    <div class="ra-yn" data-q="graphics"><button type="button" data-v="1">Yes</button><button type="button" data-v="0">No</button></div></div>
+  <button type="button" class="ra-btn ra-solid" data-act="results" id="ra-see" style="margin-top:18px" disabled>See my audit</button>
+</section>
+
+<!-- RESULTS -->
+<div id="ra-results" class="ra-hidden"></div>
+
+<!-- SHEET -->
+<div id="ra-modal" class="ra-modal ra-hidden" role="dialog" aria-modal="true" aria-labelledby="ra-mt">
+  <div class="ra-dialog" id="ra-dialog"></div>
+</div>
+
+<div class="ra-sticky"><a class="ra-btn" href="https://datacareerblueprint.com/?utm_source=hyros&amp;utm_medium=el&amp;utm_campaign=webinar_bonus" target="_top">Get my resume reviewed</a></div>
+
+<script>
+(function(){
+  var ROOT=document.getElementById("dimra");
+  var BOOK="https://datacareerblueprint.com/?utm_source=hyros&utm_medium=el&utm_campaign=webinar_bonus";
+  var PDFJS="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js";
+  var PDFJS_WORKER="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+  var PHOTO=ROOT.querySelector(".ra-voice .ra-photo img").getAttribute("src");
+  function $(id){return document.getElementById(id);}
+  function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
+
+  /* Real before/afters from the videos */
+  var EX={
+    report:{before:"Create a weekly Excel report for management.",after:"Automated weekly Excel reporting, reducing preparation time from 4 hours to 1 hour.",v:"1"},
+    sql:{before:"Responsible for building reports, tasked with cleaning data.",after:"Cut monthly reporting from 6 hours to 30 minutes by rebuilding the process in SQL.",v:"2"},
+    nurse:{before:"Aspiring data analyst with a healthcare background.",after:"Turned three years of messy patient records into dashboards that cut a hospital unit's reporting time from a full day to under an hour.",v:"2"},
+    pitch:{before:"Results-driven professional.",after:"I help supply chain teams find where they're losing money using SQL and Tableau.",v:"2"},
+    retail:{before:"Managed eight people.",after:"Cut turnover 23% with smarter scheduling.",v:"3"},
+    capstone:{before:"Countless capstone projects that everyone else is doing.",after:"Worked with an actual business that was struggling to understand its monthly fundraising performance.",v:"1"}
+  };
+
+  /* Phrase rules: struck through inline, with a suggested direction (not a rewrite) */
+  var PHRASES=[
+    {id:"task",re:/\b(responsible for|tasked with|duties (?:included|include)|in charge of)\b/gi,fix:"Result first",title:"This is a task, not a result",why:"A task tells them what you did. A result tells them why it mattered.",quote:"Stop listing tasks and start showing results.",v:"3",ex:"sql",check:"task"},
+    {id:"weak",re:/\b(participated in|assisted (?:with|in)|helped (?:with|to)|worked on)\b/gi,fix:"Lead with impact",title:"Your best evidence is buried",why:"Soft openers hide what you actually did. Lead with the action and the outcome.",quote:"They accidentally bury their best evidence.",v:"1",ex:"report",check:"task"},
+    {id:"label",re:/\b(results?[- ]?(?:driven|oriented)(?: professional)?)\b/gi,fix:"Data Analyst",title:"Vague label",why:"Nobody knows what this means. Say the role you're targeting.",quote:"Result-oriented professional. What the heck is that?",v:"1",ex:"pitch",check:"buzz"},
+    {id:"buzz",re:/\b(passionate|hard[- ]?working|highly motivated|motivated|detail[- ]?oriented|dedicated|self[- ]?starter|team player|go[- ]getter|dynamic)\b/gi,fix:"Be specific",title:"Words everyone uses",why:"Every resume says this, so it makes you invisible.",quote:"Not a paragraph about why you're passionate, hardworking, motivated, or detail oriented... Everybody says that. But tell me something useful.",v:"1",ex:"pitch",check:"buzz"},
+    {id:"ghost",re:/\b(seeking(?: to)?|leverag(?:e|ing))\b/gi,fix:"Say the problem you solve",title:"Ghost summary language",why:"This reads like every other summary. Say what problem you solve.",quote:"A ghost isn't rejected because a person is bad. It's rejected because a person is invisible.",v:"2",ex:"pitch",check:"buzz"},
+    {id:"aspiring",re:/\b(aspiring(?: data analyst)?)\b/gi,fix:"Show what you do",title:"“Aspiring” is forgettable",why:"It tells them you're not there yet. Show what you can already do.",quote:"Your headline can't just say aspiring data analyst. That's weak and that's forgettable.",v:"5",ex:"nurse",check:"aspiring"}
+  ];
+
+  var ISSUES={
+    nonum:{title:"No result in this bullet",why:"No number, no outcome. Add time saved, errors cut, or a process made faster. Estimate honestly; don't make numbers up.",quote:"If a bullet has no result, it's just holding a spot a result should be sitting in.",v:"2",ex:"report"},
+    title:{title:"No target job title under your name",why:"It's the first thing a recruiter looks for. Put the role you want right under your name.",quote:"If you're targeting data analyst roles, underneath your name, it should say data analyst. That's boring, but it's effective.",v:"1",ex:"pitch"},
+    links:{title:"No LinkedIn or portfolio link at the top",why:"A link lets them check your work instead of taking your word for it.",quote:"Almost every hired resume had a link at the top, a portfolio, a LinkedIn. It says, ‘You don't have to believe me. Go look.’",v:"2"},
+    skills:{title:"Too many tools listed",why:"Pick the 4 or 5 the job asks for, then prove them in your bullets.",quote:"When you're good at 25 different things, you're memorable at none of them. A wall of tools isn't proof. It's just a list.",v:"2"},
+    skillpct:{title:"Skill percentages or ratings",why:"Nobody knows what these numbers mean. They add noise, not proof.",quote:"Those little skill bars telling me that you're 85% proficient in Python. No one knows what that 85% even means.",v:"1"},
+    order:{title:"Projects are above your experience",why:"Projects on top can signal you have no experience, even when you do.",quote:"Whenever I see projects above experience... that just screams you don't have experience. I typically like to say put it below.",v:"6",ex:"capstone"},
+    column:{title:"Not a single-column layout",why:"Columns and tables get scrambled by screening software before a human reads them.",quote:"79% of hiring managers now screen resumes with AI. So, the two-column layouts and tables get scrambled before a human ever sees your reframe.",v:"3"},
+    graphics:{title:"Skill bars, icons or a designed template",why:"Boring is easy to read. Easy to read gets read.",quote:"Your resume does not need to be creative. Don't bother with the beautiful résumé templates from Canva. The ones with two columns, colors, photos, icons, none of that.",v:"1"}
+  };
+  /* merge phrase rules into ISSUES for the sheet */
+  PHRASES.forEach(function(p){ISSUES["p_"+p.id]=p;});
+
+  var CHECKS=[
+    {id:"title",red:true,label:"Target job title under your name",issue:"title"},
+    {id:"links",red:false,label:"LinkedIn or portfolio link at the top",issue:"links"},
+    {id:"buzz",red:true,label:"Summary says something specific (no buzzwords)",issue:"p_buzz"},
+    {id:"aspiring",red:false,label:"No “aspiring” positioning",issue:"p_aspiring"},
+    {id:"task",red:true,label:"Bullets lead with results, not tasks",issue:"p_task"},
+    {id:"numbers",red:false,label:"Most bullets show a result or number",issue:"nonum"},
+    {id:"skills",red:true,label:"A focused skills list (not a wall of tools)",issue:"skills"},
+    {id:"skillpct",red:true,label:"No skill percentages or ratings",issue:"skillpct"},
+    {id:"order",red:true,label:"Experience comes before projects",issue:"order"},
+    {id:"column",red:true,label:"One clean column",issue:"column"},
+    {id:"graphics",red:true,label:"No skill bars, icons or photo",issue:"graphics"}
+  ];
+
+  var SAMPLE=["Jordan Rivera","Results-driven professional","jordan.rivera@email.com | (555) 010-2030 | Chicago, IL","SUMMARY","Passionate and detail-oriented aspiring data analyst seeking to leverage analytical skills in a dynamic, data-driven role.","SKILLS","Excel, SQL, Python, R, Tableau, Power BI, Looker, SAS, SPSS, Java, C++, HTML, CSS, JavaScript, Jira, Salesforce, SAP, Alteryx, Snowflake, AWS, Python 85%","PROJECTS","• Capstone: Sales dashboard in Tableau for a course project","EXPERIENCE","Operations Coordinator, Midwest Logistics (2020 to Present)","• Responsible for creating weekly reports for management","• Participated in weekly stakeholder meetings","• Tasked with cleaning shipment data in Excel","• Automated a monthly inventory report, saving the team about 8 hours each month","Retail Supervisor, City Outfitters (2016 to 2020)","• Managed eight people on the sales floor","• Helped with scheduling and inventory counts","EDUCATION","B.A. Communications, State University"].join("\n");
+
+  var state={lines:[],answers:{}};
+
+  /* ---------- reading ---------- */
+  function showErr(m){var e=$("ra-err");e.textContent=m;e.classList.remove("ra-hidden");}
+  function busy(on){$("ra-loading").classList.toggle("ra-hidden",!on);if(on)$("ra-err").classList.add("ra-hidden");}
+  function loadPdfJs(){
+    return new Promise(function(res,rej){
+      if(window.pdfjsLib)return res(window.pdfjsLib);
+      var s=document.createElement("script");s.src=PDFJS;s.onload=function(){if(window.pdfjsLib){window.pdfjsLib.GlobalWorkerOptions.workerSrc=PDFJS_WORKER;res(window.pdfjsLib);}else rej();};s.onerror=rej;document.head.appendChild(s);
+    });
+  }
+  function readPdf(file){
+    busy(true);
+    loadPdfJs().then(function(lib){return file.arrayBuffer().then(function(buf){return lib.getDocument({data:buf}).promise;});})
+    .then(function(pdf){
+      var pages=[];for(var i=1;i<=Math.min(pdf.numPages,4);i++)pages.push(pdf.getPage(i).then(function(p){return p.getTextContent();}));
+      return Promise.all(pages);
+    })
+    .then(function(contents){
+      var out=[];
+      contents.forEach(function(tc){
+        var items=tc.items.filter(function(it){return it.str&&it.str.trim()!==""||it.hasEOL;}).map(function(it){return {s:it.str||"",x:it.transform?it.transform[4]:0,y:it.transform?it.transform[5]:0,w:it.width||0};});
+        items.sort(function(a,b){return Math.abs(b.y-a.y)>3?b.y-a.y:a.x-b.x;});
+        var cur=null,lastY=null,lastEnd=null;
+        items.forEach(function(it){
+          if(!it.s)return;
+          if(lastY===null||Math.abs(it.y-lastY)>3){if(cur!==null)out.push(cur);cur=it.s;lastY=it.y;lastEnd=it.x+it.w;}
+          else{cur+=((it.x-lastEnd)>1.5&&!/\s$/.test(cur)&&!/^\s/.test(it.s)?" ":"")+it.s;lastEnd=it.x+it.w;}
+        });
+        if(cur!==null)out.push(cur);
+      });
+      busy(false);
+      var text=out.join("\n");
+      if(text.replace(/\s/g,"").length<80){showErr("We couldn't read text from that PDF (it may be a scanned image). Tap “Paste text instead” and paste your resume.");return;}
+      start(text);
+    })
+    .catch(function(){busy(false);showErr("We couldn't open that file. Try another PDF, or tap “Paste text instead”.");});
+  }
+
+  /* ---------- analysis ---------- */
+  var HEADS=[
+    {k:"summary",re:/^(professional\s+)?(summary|profile|about( me)?|objective|career summary|professional profile)$/i},
+    {k:"experience",re:/^(professional\s+|work\s+|relevant\s+)?(experience|employment( history)?|work history|career history)$/i},
+    {k:"projects",re:/^(data\s+|key\s+|selected\s+|portfolio\s+)?(projects?|portfolio)$/i},
+    {k:"skills",re:/^(technical\s+|core\s+|key\s+)?(skills|competencies|tools( & technologies)?|technical skills|skills & tools|tools and technologies|skills and tools)$/i},
+    {k:"education",re:/^(education|education & training)$/i},
+    {k:"certs",re:/^(certifications?|certificates?|licenses?( & certifications)?|certifications? & training)$/i}
+  ];
+  var BULLET=/^\s*[•●▪◦‣\-–*·■□►➢✓]\s*/;
+
+  function headKey(t){var c=t.replace(/[:|]/g,"").trim();if(c.length>40)return null;for(var i=0;i<HEADS.length;i++)if(HEADS[i].re.test(c))return HEADS[i].k;return null;}
+
+  function analyze(text){
+    var raw=text.replace(/\r/g,"").split("\n").map(function(l){return l.replace(/\s+/g," ").trim();}).filter(function(l){return l.length;});
+    /* merge wrapped bullet lines */
+    var L=[];
+    raw.forEach(function(t){
+      var prev=L[L.length-1];
+      if(prev&&prev.bullet&&!BULLET.test(t)&&!headKey(t)&&/^[a-z(,&]/.test(t)){prev.text+=" "+t;return;}
+      L.push({text:t,bullet:BULLET.test(t)});
+    });
+    var sec=null,heads={},firstHeadIdx=-1;
+    L.forEach(function(l,i){var k=headKey(l.text);if(k){l.head=k;sec=k;if(!(k in heads))heads[k]=i;if(firstHeadIdx<0)firstHeadIdx=i;}else l.sec=sec;});
+    if(L.length)L[0].name=true;
+    /* bullets in experience/projects without bullet glyphs: long lines that aren't dates/titles */
+    var hasGlyph=L.some(function(l){return l.bullet;});
+    L.forEach(function(l){
+      if(l.head)return;
+      if(!hasGlyph&&(l.sec==="experience")&&l.text.length>55)l.bullet=true;
+    });
+    /* phrase hits */
+    var hits={task:0,buzz:0,aspiring:0};
+    L.forEach(function(l){
+      l.marks=[];
+      if(l.head)return;
+      PHRASES.forEach(function(p){
+        p.re.lastIndex=0;var m;
+        while((m=p.re.exec(l.text))){l.marks.push({s:m.index,e:m.index+m[0].length,rule:p});}
+      });
+      l.marks.sort(function(a,b){return a.s-b.s;});
+      var keep=[],end=-1;l.marks.forEach(function(m){if(m.s>=end){keep.push(m);end=m.e;}});l.marks=keep;
+      keep.forEach(function(m){hits[m.rule.check]=(hits[m.rule.check]||0)+1;});
+      if(l.bullet&&(l.sec==="experience"||l.sec===null||l.sec==="projects")&&!/\d|%|\$/.test(l.text)&&l.text.length>20)l.nonum=true;
+    });
+    var top=L.slice(0,Math.max(4,firstHeadIdx>0?firstHeadIdx:6)).map(function(l){return l.text;}).join(" \n ");
+    var hdr=L.slice(1,firstHeadIdx>0?Math.min(firstHeadIdx,5):4).map(function(l){return l.text;}).join(" \n ");
+    var titleOk=/\b(analyst|analytics|business intelligence|scientist|data engineer|BI developer)\b/i.test(hdr.replace(/aspiring[^,|\n]*/ig,""));
+    var linksOk=/linkedin|github|portfolio|https?:\/\/|www\.|\b[a-z0-9-]+\.(com|io|dev|me|net|co|site|app)\/[^\s]*/i.test(top)||/linkedin\.com|github\.com/i.test(top);
+    /* skills */
+    var skillText=L.filter(function(l){return l.sec==="skills";}).map(function(l){return l.text.replace(/^[^:]{2,30}:\s*/,"");}).join(", ");
+    var tools=skillText.split(/[,|•●;\/]+/).map(function(s){return s.replace(BULLET,"").trim();}).filter(function(s){return s.length>0&&s.length<35;});
+    var pctSkill=/\b\d{2,3}\s?%/.test(skillText)||/[●○★☆]{3,}/.test(skillText);
+    var bullets=L.filter(function(l){return l.bullet&&(l.sec==="experience"||l.sec==="projects"||l.sec===null);});
+    var nonum=bullets.filter(function(l){return l.nonum;}).length;
+    var orderBad=("projects" in heads)&&("experience" in heads)&&heads.projects<heads.experience;
+
+    var res={
+      title:titleOk,links:linksOk,buzz:!hits.buzz,aspiring:!hits.aspiring,task:!hits.task,
+      numbers:bullets.length===0?true:(nonum/bullets.length)<=0.4,
+      skills:tools.length<=15,skillpct:!pctSkill,order:!orderBad,
+      column:state.answers.oneCol==="1",graphics:state.answers.graphics==="0"
+    };
+    return {lines:L,res:res,meta:{tools:tools.length,bullets:bullets.length,nonum:nonum,hits:hits,heads:heads}};
+  }
+
+  /* ---------- rendering ---------- */
+  var GRADES=[
+    {min:1,g:"A+",t:"Your resume reads like an analyst. Now let's get it in front of the right people."},
+    {min:.9,g:"A",t:"Strong. One small gap could still be costing you callbacks."},
+    {min:.75,g:"B",t:"Solid base. But recruiters skim fast, and the marks below are where they'd stop reading."},
+    {min:.6,g:"C",t:"You're in the maybe pile. Fixable, but right now you're easy to pass over."},
+    {min:.4,g:"D",t:"Most recruiters would skim right past this. Not because you're not good. Because they can't see it yet."},
+    {min:0,g:"F",t:"Right now this resume is getting ghosted. That's about what's on the page, not your ability, and it's fixable."}
+  ];
+  var LVL=["Ghosted","Maybe","Interview Ready"];
+  var A;
+
+  function lineHtml(l,i){
+    if(l.head)return '<p class="ra-ln ra-head" id="ra-l'+i+'">'+esc(l.text)+'</p>';
+    var t=l.text,h="",pos=0;
+    l.marks.forEach(function(m,k){
+      h+=esc(t.slice(pos,m.s));
+      h+='<button type="button" class="ra-x" data-issue="p_'+m.rule.id+'">'+esc(t.slice(m.s,m.e))+'</button>';
+      var later=l.marks.slice(k+1).some(function(n){return n.rule.fix===m.rule.fix;});
+      if(!later)h+='<button type="button" class="ra-fix" data-issue="p_'+m.rule.id+'">→ '+esc(m.rule.fix)+'</button>';
+      pos=m.e;
+    });
+    h+=esc(t.slice(pos));
+    if(l.nonum)h+='<button type="button" class="ra-add" data-issue="nonum">+ add the result</button>';
+    return '<p class="ra-ln'+(l.name?' ra-name':'')+'" id="ra-l'+i+'">'+h+'</p>';
+  }
+
+  function render(){
+    A=analyze(state.text);
+    var r=A.res,total=CHECKS.length,pass=0,flags=0;
+    CHECKS.forEach(function(c){if(r[c.id])pass++;else if(c.red)flags++;});
+    var pct=pass/total,g=GRADES[GRADES.length-1];
+    for(var i=0;i<GRADES.length;i++)if(pct>=GRADES[i].min-1e-9){g=GRADES[i];break;}
+    var lvl=(pct>=0.8&&flags===0)?2:(pct>=0.45?1:0);
+    var marks=0;A.lines.forEach(function(l){marks+=l.marks?l.marks.length:0;if(l.nonum)marks++;});
+    var fill=pct*100;if(flags>0&&fill>78)fill=78;
+
+    var h='<section class="ra-card"><p class="ra-step">Your audit</p><h2 class="ra-h2">Would a recruiter call you back?</h2>';
+    h+='<div class="ra-grade-wrap"><div class="ra-grade">'+g.g+'</div><div><p class="ra-gcopy">'+esc(g.t)+'</p><p class="ra-pct">'+pass+' of '+total+' checks passed</p></div></div>';
+    h+='<div class="ra-track"><div class="ra-fill" style="width:'+fill+'%"></div></div><div class="ra-scale">'+LVL.map(function(n,k){return '<span'+(k===lvl?' class="ra-on"':'')+'>'+n+'</span>';}).join("")+'</div>';
+    h+='<div class="ra-stats"><div class="ra-stat"><b>'+LVL[lvl]+'</b><span>Callback meter</span></div><div class="ra-stat '+(flags?"ra-red":"ra-ok")+'"><b>'+flags+'</b><span>Red flag'+(flags===1?"":"s")+'</span></div><div class="ra-stat"><b>'+marks+'</b><span>Lines marked up</span></div></div>';
+    if(flags)h+='<p class="ra-lead" style="margin-top:12px;color:var(--red);font-weight:700">You have '+flags+' red flag'+(flags===1?"":"s")+' recruiters reject on sight.</p>';
+    var fails=CHECKS.filter(function(c){return !r[c.id];}).sort(function(a,b){return b.red-a.red;}),passes=CHECKS.filter(function(c){return r[c.id];});
+    h+='<ul class="ra-checks">';
+    fails.concat(passes).forEach(function(c){var ok=r[c.id];
+      h+='<li><button type="button" class="ra-check '+(ok?"ra-pass":"ra-fail")+'" data-issue="'+c.issue+'"'+(ok?' data-pass="1"':'')+'><span class="ra-dot">'+(ok?"✓":"!")+'</span><span><b>'+esc(c.label)+(!ok&&c.red?'<span class="ra-tag">Red flag</span>':'')+'</b>'+(ok?'':'<small>'+esc(ISSUES[c.issue].why)+'</small>')+'</span>'+(ok?'':'<span class="ra-more">Why</span>')+'</button></li>';});
+    h+='</ul></section>';
+
+    h+='<section class="ra-card"><h3 class="ra-sech">Your resume, marked up</h3><p class="ra-lead">Tap anything highlighted to see why, in Kedeisha\'s words, with a real before and after.</p>';
+    h+='<div class="ra-legend"><span><i style="background:#fff1f3;border:1px solid #fecdd6"></i>Cut this</span><span><i style="background:var(--green-box);border:1px solid var(--green-b)"></i>Direction to fix</span><span><i style="background:#fff7e6;border:1px dashed #fcd34d"></i>Missing</span></div>';
+    h+='<div class="ra-paper">';
+    A.lines.forEach(function(l,i){
+      h+=lineHtml(l,i);
+      if(i===0&&!r.title)h+='<button type="button" class="ra-missing" data-issue="title">+ Add your target title here, e.g. “Data Analyst”</button>';
+      if(i===0&&!r.links)h+='<button type="button" class="ra-missing" data-issue="links">+ Add your LinkedIn and portfolio links up here</button>';
+      if(l.head==="skills"&&!r.skills)h+='<button type="button" class="ra-missing" data-issue="skills">'+A.meta.tools+' tools listed. Cut to the 4 or 5 the job asks for.</button>';
+      if(l.head==="skills"&&!r.skillpct)h+='<button type="button" class="ra-missing" data-issue="skillpct">Remove skill percentages and ratings</button>';
+      if(l.head==="projects"&&!r.order)h+='<button type="button" class="ra-missing" data-issue="order">Move this section below your experience</button>';
+    });
+    h+='</div><p class="ra-dnote">The green notes point you in the right direction. They don\'t rewrite your lines for you. That\'s what we do together on the call.</p></section>';
+
+    var strong=pct>=0.9&&flags===0;
+    h+='<section class="ra-cta">';
+    if(strong){h+='<h3>Your resume reads like an analyst. Now let\'s get you interviews.</h3><p>A strong resume is step one. On a free Data Career Strategy Call, we look at where you\'re applying, your LinkedIn and what\'s holding back callbacks.</p>';}
+    else{h+='<h3>Not ready to present yourself as an analyst yet?</h3><p>That\'s normal. A resume can only show what you\'ve actually built. When it comes back marked up like this, the fix usually isn\'t better wording. It\'s the proof behind it, and knowing how to position it.</p>';}
+    h+='<p style="color:#fff;font-weight:700;margin-top:14px">That\'s what the Data Career Launch Program is built for:</p><ul>'+
+      '<li><i>✓</i><span>25+ hands-on projects and case studies, so your skills section has proof</span></li>'+
+      '<li><i>✓</i><span>A 4-week consulting internship you can put on your resume as real experience</span></li>'+
+      '<li><i>✓</i><span>1:1 mentor calls and daily office hours to shape how you present yourself</span></li></ul>';
+    h+='<a class="ra-btn" href="'+esc(BOOK)+'" target="_top">Book my free Data Career Strategy Call</a>';
+    h+='<p class="ra-small">This audit shows you the gaps. The call is where we look at your resume together and map out how to fix them.</p></section>';
+    $("ra-results").innerHTML=h;
+  }
+
+  function sheet(key,pass){
+    var it=ISSUES[key];if(!it)return;
+    var h='<div class="ra-dh"><h3 id="ra-mt">'+(pass?"You passed: ":"")+esc(it.title)+'</h3><button type="button" class="ra-close" data-act="close" aria-label="Close">×</button></div>';
+    h+='<p class="ra-dwhy">'+esc(it.why)+'</p>';
+    h+='<div class="ra-says"><div class="ra-photo"><img src="'+PHOTO+'" alt=""></div>Kedeisha says</div>';
+    h+='<div class="ra-quote">“'+esc(it.quote)+'”<cite>Video '+esc(it.v)+'</cite></div>';
+    if(it.ex&&EX[it.ex]){var e=EX[it.ex];h+='<div class="ra-ba"><div class="ra-b"><small>Before</small><br>'+esc(e.before)+'</div><div class="ra-a"><small>After</small>'+esc(e.after)+'</div></div><p class="ra-dnote">A real example from Kedeisha\'s video '+esc(e.v)+'. Want yours rewritten like this? That\'s the call.</p>';}
+    h+='<a class="ra-btn" href="'+esc(BOOK)+'" target="_top">Get my resume reviewed</a>';
+    $("ra-dialog").innerHTML=h;$("ra-modal").classList.remove("ra-hidden");
+  }
+  function closeSheet(){$("ra-modal").classList.add("ra-hidden");}
+
+  function show(id){["ra-upload","ra-questions","ra-results"].forEach(function(s){$(s).classList.toggle("ra-hidden",s!==id);});$("ra-restart").classList.toggle("ra-hidden",id==="ra-upload");
+    try{var r=ROOT.getBoundingClientRect();if(r.top<0)window.scrollTo({top:window.pageYOffset+r.top-8,behavior:"smooth"});}catch(e){}}
+  function start(text){state.text=text;state.answers={};ROOT.querySelectorAll(".ra-yn button").forEach(function(b){b.classList.remove("ra-on");});$("ra-see").disabled=true;show("ra-questions");}
+
+  /* ---------- events ---------- */
+  $("ra-file").addEventListener("change",function(){var f=this.files&&this.files[0];if(!f)return;if(!/pdf$/i.test(f.type)&&!/\.pdf$/i.test(f.name)){showErr("Please choose a PDF file, or paste your text instead.");return;}readPdf(f);this.value="";});
+  var drop=$("ra-drop");
+  ["dragenter","dragover"].forEach(function(ev){drop.addEventListener(ev,function(e){e.preventDefault();drop.classList.add("ra-over");});});
+  ["dragleave","drop"].forEach(function(ev){drop.addEventListener(ev,function(e){e.preventDefault();drop.classList.remove("ra-over");});});
+  drop.addEventListener("drop",function(e){var f=e.dataTransfer&&e.dataTransfer.files[0];if(f)readPdf(f);});
+
+  ROOT.addEventListener("click",function(e){
+    var yn=e.target.closest(".ra-yn button");
+    if(yn){var g=yn.parentNode;g.querySelectorAll("button").forEach(function(b){b.classList.toggle("ra-on",b===yn);});state.answers[g.getAttribute("data-q")]=yn.getAttribute("data-v");$("ra-see").disabled=!(state.answers.oneCol&&state.answers.graphics);return;}
+    var iss=e.target.closest("[data-issue]");
+    if(iss){sheet(iss.getAttribute("data-issue"),iss.hasAttribute("data-pass"));return;}
+    var b=e.target.closest("[data-act]");if(!b)return;
+    var a=b.getAttribute("data-act");
+    if(a==="paste"){$("ra-paste").classList.toggle("ra-hidden");$("ra-text").focus();}
+    else if(a==="paste-go"){var t=$("ra-text").value;if(t.replace(/\s/g,"").length<80){showErr("That looks too short. Paste your whole resume, top to bottom.");return;}$("ra-err").classList.add("ra-hidden");start(t);}
+    else if(a==="sample"){start(SAMPLE);}
+    else if(a==="results"){if(b.disabled)return;render();show("ra-results");}
+    else if(a==="close"){closeSheet();}
+    else if(a==="restart"){state={lines:[],answers:{}};$("ra-text").value="";closeSheet();show("ra-upload");}
+  });
+  $("ra-modal").addEventListener("click",function(e){if(e.target===this)closeSheet();});
+  document.addEventListener("keydown",function(e){if(e.key==="Escape")closeSheet();});
+})();
+</script>
+</div>

@@ -627,14 +627,21 @@
       h+='<li><button type="button" class="ra-check '+(ok?"ra-pass":"ra-fail")+'" data-issue="'+c.issue+'"'+(ok?' data-pass="1"':'')+'><span class="ra-dot">'+(ok?"✓":"✕")+'</span><span><b>'+esc(c.label)+(!ok&&c.red?'<span class="ra-tag">Red flag</span>':'')+'</b>'+(ok?'':'<small>'+esc(ISSUES[c.issue].why)+'</small>')+'</span>'+(ok?'':'<span class="ra-more">Why</span>')+'</button></li>';});
     h+='</ul></section>';
 
-    var strong=pct>=0.9&&flags===0;
+    var strong=gp>=0.75;
     h+='<section class="ra-cta">';
-    if(strong){h+='<h3>Your resume reads like an analyst. Now let\'s get you interviews.</h3><p>A strong resume is step one. On a free Data Career Strategy Call, we look at where you\'re applying, your LinkedIn and what\'s holding back callbacks.</p>';}
-    else{h+='<h3>Not ready to present yourself as an analyst yet?</h3><p>That\'s normal. A resume can only show what you\'ve actually built. When it comes back marked up like this, the fix usually isn\'t better wording. It\'s the proof behind it, and knowing how to position it.</p>';}
-    h+='<p style="color:#fff;font-weight:700;margin-top:14px">That\'s what the Data Career Launch Program is built for:</p><ul>'+
-      '<li><i>✓</i><span>25+ hands-on projects and case studies, so your skills section has proof</span></li>'+
-      '<li><i>✓</i><span>A 4-week consulting internship you can put on your resume as real experience</span></li>'+
-      '<li><i>✓</i><span>1:1 mentor calls and daily office hours to shape how you present yourself</span></li></ul>';
+    if(strong){
+      h+='<h3>Not getting callbacks? Or not ready to present yourself as a senior data analyst?</h3><p>Your resume is in good shape, so the gap probably isn\'t on this page. It\'s usually where you\'re applying, how you\'re positioned, or the proof you need to step up to the next level.</p>';
+      h+='<p style="color:#fff;font-weight:700;margin-top:14px">That\'s what the Data Career Launch Program helps with:</p><ul>'+
+        '<li><i>✓</i><span>1:1 mentor calls to position you for the roles you actually want</span></li>'+
+        '<li><i>✓</i><span>The Interview Accelerator Club for job search support, plus a mock SQL assessment</span></li>'+
+        '<li><i>✓</i><span>25+ hands-on projects and case studies to prove next-level skills</span></li></ul>';
+    }else{
+      h+='<h3>Not ready to present yourself as an analyst yet?</h3><p>That\'s normal. A resume can only show what you\'ve actually built. When it comes back marked up like this, the fix usually isn\'t better wording. It\'s the proof behind it, and knowing how to position it.</p>';
+      h+='<p style="color:#fff;font-weight:700;margin-top:14px">That\'s what the Data Career Launch Program is built for:</p><ul>'+
+        '<li><i>✓</i><span>25+ hands-on projects and case studies, so your skills section has proof</span></li>'+
+        '<li><i>✓</i><span>A 4-week consulting internship you can put on your resume as real experience</span></li>'+
+        '<li><i>✓</i><span>1:1 mentor calls and daily office hours to shape how you present yourself</span></li></ul>';
+    }
     h+='<a class="ra-btn" href="'+esc(BOOK)+'" target="_top">Book my free Data Career Strategy Call</a>';
     h+='<p class="ra-small">This audit shows you the gaps. The call is where we look at your resume together and map out how to fix them.</p></section>';
     $("ra-results").innerHTML=h;

@@ -1,0 +1,23 @@
+Daniel Kim
+Data Analyst
+linkedin.com/in/danielkim | danielkim.dev/portfolio | daniel.kim@email.com
+
+SUMMARY
+Data analyst who helps retail operations teams find where they're losing margin, using SQL, Power BI and Excel.
+
+SKILLS
+SQL, Power BI, Excel, Python, Tableau
+
+EXPERIENCE
+Data Analyst, Northwind Retail (2022 to Present)
+• Cut weekly sales reporting from 5 hours to 30 minutes by automating it in SQL and Power BI
+• Found $40K in yearly shrink by joining inventory and point-of-sale data across 12 stores
+• Built a returns dashboard used by 3 regional managers to spot problem products each week
+Operations Associate, Northwind Retail (2019 to 2022)
+• Reduced stock count errors by 15% by redesigning the Excel count sheet
+
+PROJECTS
+• Nonprofit fundraising analysis: cleaned 3 years of donor data for a local food bank and showed which campaigns drove repeat gifts
+
+EDUCATION
+B.S. Business Administration, University of Illinois

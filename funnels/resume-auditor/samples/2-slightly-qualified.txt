@@ -1,0 +1,26 @@
+Tanya Brooks
+Aspiring Data Analyst
+tanya.brooks@email.com | (555) 330-9182 | Atlanta, GA
+
+SUMMARY
+Passionate and detail-oriented professional seeking to leverage my analytical skills in a data-driven role.
+
+PROJECTS
+• Capstone: Bike share analysis in R and Tableau for the Google Data Analytics Certificate
+
+EXPERIENCE
+Office Administrator, Peachtree Dental Group (2018 to Present)
+• Responsible for scheduling patients and managing the front desk
+• Tracked monthly patient no-shows in Excel and shared the numbers with the office manager
+• Built a pivot table report that cut end-of-month billing review from 2 days to half a day
+• Assisted with insurance claims and billing questions
+
+SKILLS
+Excel, SQL, Tableau, R, Python, Power BI, Google Sheets, Microsoft Office, Communication, Problem solving
+
+CERTIFICATIONS
+Google Data Analytics Certificate
+IBM Data Analyst Certificate
+
+EDUCATION
+B.A. Psychology, Georgia State University

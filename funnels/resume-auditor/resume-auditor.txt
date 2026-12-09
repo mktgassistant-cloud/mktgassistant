@@ -252,6 +252,8 @@
     links:{title:"No LinkedIn or portfolio link at the top",why:"A link lets them check your work instead of taking your word for it.",quote:"Almost every hired resume had a link at the top, a portfolio, a LinkedIn. It says, ‘You don't have to believe me. Go look.’",v:"2"},
     skills:{title:"Too many tools listed",why:"Pick the 4 or 5 the job asks for, then prove them in your bullets.",quote:"When you're good at 25 different things, you're memorable at none of them. A wall of tools isn't proof. It's just a list.",v:"2"},
     skillpct:{title:"Skill percentages or ratings",why:"Nobody knows what these numbers mean. They add noise, not proof.",quote:"Those little skill bars telling me that you're 85% proficient in Python. No one knows what that 85% even means.",v:"1"},
+    tools:{title:"No data tools on your resume",why:"If you're going for analyst roles, the tools the job asks for have to be on the page, and proven.",quote:"Pick the four or five tools the job actually asked for and then prove them somewhere on the page.",v:"2"},
+    proof:{title:"No proof you've done data work yet",why:"Nothing here shows you using data to get a result. That's the real gap, and better wording alone won't close it.",quote:"This is where we create that experience by working with local nonprofits and small businesses doing 30 days of analytical work for free.",v:"1",ex:"capstone"},
     order:{title:"Projects are above your experience",why:"Projects on top can signal you have no experience, even when you do.",quote:"Whenever I see projects above experience... that just screams you don't have experience. I typically like to say put it below.",v:"6",ex:"capstone"},
     column:{title:"Not a single-column layout",why:"Columns and tables get scrambled by screening software before a human reads them.",quote:"79% of hiring managers now screen resumes with AI. So, the two-column layouts and tables get scrambled before a human ever sees your reframe.",v:"3"},
     graphics:{title:"Skill bars, icons or a designed template",why:"Boring is easy to read. Easy to read gets read.",quote:"Your resume does not need to be creative. Don't bother with the beautiful résumé templates from Canva. The ones with two columns, colors, photos, icons, none of that.",v:"1"}
@@ -261,6 +263,8 @@
 
   var CHECKS=[
     {id:"title",red:true,label:"Target job title under your name",issue:"title"},
+    {id:"tools",red:true,label:"Data tools the job asks for (SQL, Excel, Tableau...)",issue:"tools"},
+    {id:"proof",red:false,label:"Proof you've done data work (a project or data bullet)",issue:"proof"},
     {id:"links",red:false,label:"LinkedIn or portfolio link at the top",issue:"links"},
     {id:"buzz",red:true,label:"Summary says something specific (no buzzwords)",issue:"p_buzz"},
     {id:"aspiring",red:false,label:"No “aspiring” positioning",issue:"p_aspiring"},
@@ -369,10 +373,13 @@
     var pctSkill=/\b\d{2,3}\s?%/.test(skillText)||/[●○★☆]{3,}/.test(skillText);
     var bullets=L.filter(function(l){return l.bullet&&(l.sec==="experience"||l.sec==="projects"||l.sec===null);});
     var nonum=bullets.filter(function(l){return l.nonum;}).length;
+    var TOOLRE=/\b(SQL|MySQL|PostgreSQL|Excel|Tableau|Power ?BI|Python|Looker|Alteryx|Snowflake|BigQuery|pivot tables?|VLOOKUP|XLOOKUP|dashboards?|Google Sheets|SAS|SPSS)\b/i;
+    var toolsOk=TOOLRE.test(L.map(function(l){return l.text;}).join(" \n "));
+    var proofOk=("projects" in heads&&L.some(function(l){return l.sec==="projects"&&!l.head;}))||L.some(function(l){return l.sec==="experience"&&!l.head&&TOOLRE.test(l.text);});
     var orderBad=("projects" in heads)&&("experience" in heads)&&heads.projects<heads.experience;
 
     var res={
-      title:titleOk,links:linksOk,buzz:!hits.buzz,aspiring:!hits.aspiring,task:!hits.task,
+      title:titleOk||/aspiring\s+data\s+analyst/i.test(hdr),tools:toolsOk,proof:proofOk,links:linksOk,buzz:!hits.buzz,aspiring:!hits.aspiring,task:!hits.task,
       numbers:bullets.length===0?true:(nonum/bullets.length)<=0.4,
       skills:tools.length<=15,skillpct:!pctSkill,order:!orderBad,
       column:state.answers.oneCol==="1",graphics:state.answers.graphics==="0"
@@ -412,7 +419,8 @@
     var r=A.res,total=CHECKS.length,pass=0,flags=0;
     CHECKS.forEach(function(c){if(r[c.id])pass++;else if(c.red)flags++;});
     var pct=pass/total,g=GRADES[GRADES.length-1];
-    for(var i=0;i<GRADES.length;i++)if(pct>=GRADES[i].min-1e-9){g=GRADES[i];break;}
+    var gp=pct;if(flags>=4)gp=Math.min(gp,0.39);else if(flags>=2)gp=Math.min(gp,0.59);else if(flags===1)gp=Math.min(gp,0.89);
+    for(var i=0;i<GRADES.length;i++)if(gp>=GRADES[i].min-1e-9){g=GRADES[i];break;}
     var lvl=(pct>=0.8&&flags===0)?2:(pct>=0.45?1:0);
     var marks=0;A.lines.forEach(function(l){marks+=l.marks?l.marks.length:0;if(l.nonum)marks++;});
     var fill=pct*100;if(flags>0&&fill>78)fill=78;

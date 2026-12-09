@@ -1,0 +1,531 @@
+<!--
+  The $100k Data Analyst Resume Checklist (Data In Motion)
+  Self-contained: inline CSS + JS, no external libraries or images.
+  Swap these placeholders before publishing:
+    [BOOKING_LINK_PLACEHOLDER]     -> booking page URL (find/replace, appears in several links)
+    [DIM_LOGO_PLACEHOLDER]         -> replace the .rc-logo div text with an <img>
+    [KEDEISHA_PHOTO_PLACEHOLDER]   -> replace the .rc-photo div text with an <img>
+  Font: Plus Jakarta Sans is used if the host page loads it; otherwise falls back to system fonts.
+-->
+<div id="dimrc">
+<style>
+#dimrc{
+  --brand-primary:#4f46e5;
+  --brand-secondary:#1e1b4b;
+  --brand-accent:#06b6d4;
+  --brand-font:"Plus Jakarta Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  --primary-hover:#4338ca;
+  --accent-light:#67e8f9;
+  --text:#0f172a;
+  --muted:#526077;
+  --line:#e3e8f1;
+  --bg:#f6f8fc;
+  --white:#ffffff;
+  --lav:#eef0ff; --lav-b:#c7cdfa;
+  --cyan-box:#e7f9fc; --cyan-b:#b9e8f0;
+  --green:#22c55e; --green-box:#ecfdf3; --green-b:#bbf7d0;
+  --blue-box:#eef4ff; --blue-b:#c7d7fa;
+  --red:#e11d48;
+  --gray:#94a3b8;
+  --grad:linear-gradient(135deg,#4f46e5 0%,#06b6d4 100%);
+  font-family:var(--brand-font);color:var(--text);background:var(--bg);
+  line-height:1.5;-webkit-font-smoothing:antialiased;
+  max-width:720px;margin:0 auto;padding:16px 16px 110px;box-sizing:border-box;position:relative;
+}
+#dimrc *,#dimrc *::before,#dimrc *::after{box-sizing:border-box}
+#dimrc h1,#dimrc h2,#dimrc h3,#dimrc p{margin:0}
+#dimrc button{font-family:inherit;cursor:pointer}
+#dimrc a{color:inherit}
+#dimrc .rc-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
+#dimrc .rc-logo{font-size:12px;font-weight:700;color:var(--muted);border:1px dashed var(--lav-b);border-radius:8px;padding:8px 10px;background:var(--white)}
+#dimrc .rc-reset{background:none;border:0;color:var(--muted);font-size:14px;text-decoration:underline;padding:10px 4px;min-height:44px}
+#dimrc .rc-card{background:var(--white);border:1px solid var(--line);border-radius:18px;padding:22px 18px;box-shadow:0 6px 24px rgba(15,23,42,.05)}
+#dimrc .rc-hidden{display:none!important}
+
+/* intro */
+#dimrc .rc-ribbon{display:inline-block;background:var(--brand-secondary);color:var(--accent-light);font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:6px 12px;border-radius:999px;margin-bottom:14px}
+#dimrc .rc-title{font-size:30px;line-height:1.15;font-weight:800;letter-spacing:-.02em}
+#dimrc .rc-title span{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+#dimrc .rc-sub{font-size:19px;font-weight:700;color:var(--muted);margin-top:8px}
+#dimrc .rc-hook{margin-top:18px;background:var(--lav);border:1px solid var(--lav-b);border-radius:14px;padding:14px 16px;font-weight:700;font-size:17px}
+#dimrc .rc-voice{display:flex;gap:14px;align-items:flex-start;margin-top:18px}
+#dimrc .rc-photo{flex:0 0 72px;height:72px;border-radius:50%;background:var(--blue-box);border:2px solid var(--blue-b);display:flex;align-items:center;justify-content:center;text-align:center;font-size:8px;font-weight:700;color:var(--muted);overflow:hidden;padding:4px;word-break:break-all}
+#dimrc .rc-photo img{width:100%;height:100%;object-fit:cover}
+#dimrc .rc-voice p{font-size:16px}
+#dimrc .rc-voice .rc-sign{margin-top:6px;font-weight:700;color:var(--brand-primary)}
+#dimrc .rc-btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:56px;border:0;border-radius:14px;background:var(--grad);color:var(--white);font-size:18px;font-weight:800;text-decoration:none;padding:14px 18px;box-shadow:0 8px 20px rgba(79,70,229,.25);transition:transform .1s,filter .15s}
+#dimrc .rc-btn:hover{filter:brightness(.95)}
+#dimrc .rc-btn:active{transform:scale(.98)}
+#dimrc .rc-btn.rc-solid{background:var(--brand-primary)}
+#dimrc .rc-btn.rc-solid:hover{background:var(--primary-hover);filter:none}
+#dimrc .rc-btn-ghost{display:flex;align-items:center;justify-content:center;min-height:52px;border:1px solid var(--line);background:var(--white);color:var(--text);border-radius:14px;font-size:16px;font-weight:700;padding:12px 18px}
+#dimrc .rc-start{margin-top:22px}
+#dimrc .rc-fine{margin-top:14px;font-size:13px;color:var(--muted);text-align:center}
+#dimrc .rc-meta{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:12px}
+#dimrc .rc-pill{font-size:13px;font-weight:700;background:var(--cyan-box);border:1px solid var(--cyan-b);border-radius:999px;padding:5px 11px}
+
+/* 7-second scan */
+#dimrc .rc-scan{margin-top:18px;border:1px solid var(--line);border-radius:16px;background:var(--bg);padding:14px}
+#dimrc .rc-scan-head{display:flex;justify-content:space-between;align-items:center;gap:10px}
+#dimrc .rc-scan-head h3{font-size:16px;font-weight:800}
+#dimrc .rc-scan-play{border:0;background:var(--brand-secondary);color:var(--white);font-weight:800;border-radius:10px;min-height:44px;padding:8px 14px;font-size:14px;white-space:nowrap}
+#dimrc .rc-timer{font-variant-numeric:tabular-nums;color:var(--accent-light)}
+#dimrc .rc-paper{position:relative;margin-top:12px;background:var(--white);border:1px solid var(--line);border-radius:10px;padding:14px}
+#dimrc .rc-zone{position:relative;border-radius:8px;padding:8px;margin-bottom:8px;transition:background .3s,box-shadow .3s}
+#dimrc .rc-zone .rc-bars{filter:blur(2.5px);opacity:.7;transition:filter .3s,opacity .3s}
+#dimrc .rc-bar{height:8px;border-radius:4px;background:#cbd5e1;margin:6px 0}
+#dimrc .rc-bar.rc-b-dark{background:#475569;height:12px}
+#dimrc .rc-bar.rc-b-acc{background:var(--brand-primary)}
+#dimrc .rc-zone.rc-lit{background:var(--cyan-box);box-shadow:0 0 0 2px var(--brand-accent)}
+#dimrc .rc-zone.rc-lit .rc-bars{filter:none;opacity:1}
+#dimrc .rc-zlabel{position:absolute;right:8px;top:6px;font-size:12px;font-weight:800;background:var(--brand-secondary);color:var(--white);border-radius:999px;padding:3px 9px;opacity:0;transform:translateY(-4px);transition:.3s}
+#dimrc .rc-zone.rc-lit .rc-zlabel{opacity:1;transform:none}
+#dimrc .rc-scan-note{margin-top:10px;font-size:14px;color:var(--muted)}
+
+/* meter */
+#dimrc .rc-meterbox{margin-bottom:14px;background:var(--white);border:1px solid var(--line);border-radius:16px;padding:12px 14px}
+#dimrc .rc-meter-row{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:13px;font-weight:700;color:var(--muted)}
+#dimrc .rc-status{font-size:15px;font-weight:800;color:var(--text)}
+#dimrc .rc-track{position:relative;height:12px;border-radius:999px;background:linear-gradient(90deg,#fde2e7 0%,#eef0ff 50%,#ecfdf3 100%);border:1px solid var(--line);margin:8px 0 6px;overflow:hidden}
+#dimrc .rc-fill{position:absolute;left:0;top:0;bottom:0;width:0;background:var(--grad);border-radius:999px;transition:width .45s ease}
+#dimrc .rc-scale{display:flex;justify-content:space-between;font-size:12px;font-weight:700;color:var(--gray)}
+#dimrc .rc-scale span.rc-on{color:var(--brand-primary)}
+#dimrc .rc-flags{color:var(--red)}
+#dimrc .rc-flags.rc-zero{color:var(--green)}
+
+/* section */
+#dimrc .rc-progress{height:6px;border-radius:999px;background:var(--line);overflow:hidden;margin-bottom:14px}
+#dimrc .rc-progress i{display:block;height:100%;background:var(--grad);transition:width .3s}
+#dimrc .rc-step{font-size:13px;font-weight:800;color:var(--brand-primary);text-transform:uppercase;letter-spacing:.08em}
+#dimrc .rc-h2{font-size:24px;font-weight:800;line-height:1.2;margin-top:6px}
+#dimrc .rc-lead{color:var(--muted);margin-top:6px;font-size:15px}
+#dimrc .rc-list{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:10px}
+#dimrc .rc-item{display:flex;gap:12px;align-items:flex-start;border:1px solid var(--line);border-radius:14px;padding:14px;background:var(--white);cursor:pointer;min-height:56px;transition:background .15s,border-color .15s;-webkit-tap-highlight-color:transparent}
+#dimrc .rc-item input{position:absolute;opacity:0;width:1px;height:1px}
+#dimrc .rc-box{flex:0 0 28px;height:28px;border-radius:8px;border:2px solid var(--lav-b);background:var(--white);display:flex;align-items:center;justify-content:center;margin-top:1px;transition:.15s}
+#dimrc .rc-box svg{width:16px;height:16px;opacity:0;transform:scale(.5);transition:.15s}
+#dimrc .rc-item.rc-checked{background:var(--green-box);border-color:var(--green-b)}
+#dimrc .rc-item.rc-checked .rc-box{background:var(--green);border-color:var(--green)}
+#dimrc .rc-item.rc-checked .rc-box svg{opacity:1;transform:none}
+#dimrc .rc-item input:focus-visible+.rc-box{outline:3px solid var(--brand-accent);outline-offset:2px}
+#dimrc .rc-itext{font-weight:700;font-size:16px;line-height:1.35}
+#dimrc .rc-why{color:var(--muted);font-size:14px;margin-top:4px}
+#dimrc .rc-tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+#dimrc .rc-tag{font-size:11px;font-weight:800;border-radius:999px;padding:3px 8px;background:var(--bg);color:var(--muted);border:1px solid var(--line)}
+#dimrc .rc-tag.rc-red{background:#fff1f3;color:var(--red);border-color:#fecdd6}
+#dimrc .rc-item.rc-checked .rc-tag.rc-red{background:var(--white);color:var(--gray);border-color:var(--line);text-decoration:line-through}
+
+/* flip cards */
+#dimrc .rc-flips{margin-top:20px}
+#dimrc .rc-flips h3{font-size:16px;font-weight:800}
+#dimrc .rc-flips .rc-lead{margin-top:2px;font-size:14px}
+#dimrc .rc-fgrid{display:grid;gap:12px;margin-top:10px}
+#dimrc .rc-flip{display:block;width:100%;border:0;background:none;padding:0;text-align:left;perspective:1200px;-webkit-tap-highlight-color:transparent}
+#dimrc .rc-flip-in{display:grid;transition:transform .55s;transform-style:preserve-3d}
+#dimrc .rc-flip.rc-flipped .rc-flip-in{transform:rotateY(180deg)}
+#dimrc .rc-face{grid-area:1/1;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:14px;padding:16px;min-height:132px;display:flex;flex-direction:column;justify-content:space-between;gap:10px}
+#dimrc .rc-front{background:var(--blue-box);border:1px solid var(--blue-b)}
+#dimrc .rc-back{background:var(--brand-secondary);color:var(--white);transform:rotateY(180deg)}
+#dimrc .rc-flabel{font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+#dimrc .rc-front .rc-flabel{color:var(--red)}
+#dimrc .rc-back .rc-flabel{color:var(--accent-light)}
+#dimrc .rc-ftext{font-size:16px;font-weight:700;line-height:1.4}
+#dimrc .rc-front .rc-ftext{color:var(--muted);text-decoration:line-through;text-decoration-color:rgba(225,29,72,.6)}
+#dimrc .rc-fhint{font-size:12px;font-weight:700;color:var(--muted);display:flex;justify-content:space-between}
+#dimrc .rc-back .rc-fhint{color:#c7d2fe}
+
+/* nav */
+#dimrc .rc-nav{display:grid;grid-template-columns:1fr 2fr;gap:10px;margin-top:20px}
+
+/* modal */
+#dimrc .rc-modal{position:fixed;inset:0;background:rgba(15,23,42,.55);display:flex;align-items:flex-end;justify-content:center;z-index:2147483000;padding:16px}
+#dimrc .rc-dialog{width:100%;max-width:520px;background:var(--white);border-radius:20px;padding:20px 18px;box-shadow:0 20px 50px rgba(15,23,42,.3);animation:rcUp .25s ease}
+@keyframes rcUp{from{transform:translateY(30px);opacity:0}to{transform:none;opacity:1}}
+#dimrc .rc-says{display:flex;gap:12px;align-items:center}
+#dimrc .rc-says .rc-photo{flex-basis:52px;height:52px}
+#dimrc .rc-says h3{font-size:18px;font-weight:800}
+#dimrc .rc-says small{color:var(--muted);font-size:13px;font-weight:600}
+#dimrc .rc-quote{margin-top:14px;background:var(--lav);border-left:4px solid var(--brand-primary);border-radius:10px;padding:14px;font-size:16px;font-weight:600;line-height:1.45}
+#dimrc .rc-quote cite{display:block;margin-top:8px;font-style:normal;font-size:12px;color:var(--muted);font-weight:700}
+#dimrc .rc-mbtns{display:grid;gap:10px;margin-top:16px}
+
+/* results */
+#dimrc .rc-grade-wrap{display:flex;gap:16px;align-items:center;margin-top:12px}
+#dimrc .rc-grade{flex:0 0 96px;height:96px;border-radius:24px;background:var(--grad);color:var(--white);display:flex;align-items:center;justify-content:center;font-size:44px;font-weight:800;letter-spacing:-.03em;box-shadow:0 10px 24px rgba(79,70,229,.3)}
+#dimrc .rc-gcopy{font-size:16px;font-weight:600}
+#dimrc .rc-pct{font-size:13px;color:var(--muted);font-weight:700;margin-top:4px}
+#dimrc .rc-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:16px}
+#dimrc .rc-stat{border-radius:14px;padding:10px;border:1px solid var(--line);background:var(--bg)}
+#dimrc .rc-stat b{display:block;font-size:17px;font-weight:800;line-height:1.2}
+#dimrc .rc-stat span{font-size:13px;color:var(--muted);font-weight:700}
+#dimrc .rc-stat.rc-s-red{background:#fff1f3;border-color:#fecdd6}
+#dimrc .rc-stat.rc-s-red b{color:var(--red)}
+#dimrc .rc-stat.rc-s-ok{background:var(--green-box);border-color:var(--green-b)}
+#dimrc .rc-stat.rc-s-ok b{color:#15803d}
+#dimrc .rc-block{margin-top:20px}
+#dimrc .rc-block h3{font-size:18px;font-weight:800}
+#dimrc .rc-weak{display:grid;gap:8px;margin-top:10px}
+#dimrc .rc-wrow{display:grid;grid-template-columns:1fr auto;gap:4px 10px;align-items:center;font-weight:700;font-size:15px}
+#dimrc .rc-wbar{grid-column:1/-1;height:8px;border-radius:999px;background:var(--line);overflow:hidden}
+#dimrc .rc-wbar i{display:block;height:100%;background:var(--brand-accent)}
+#dimrc .rc-fixlist{list-style:none;padding:0;margin:10px 0 0;display:grid;gap:8px}
+#dimrc .rc-fixlist li{border:1px solid var(--line);border-radius:12px;padding:12px;background:var(--white);font-size:15px}
+#dimrc .rc-fixlist li b{display:block}
+#dimrc .rc-fixlist li small{display:block;color:var(--muted);font-size:13px;margin-top:2px}
+#dimrc .rc-fixlist li.rc-fx-red{border-color:#fecdd6;background:#fff8f9}
+#dimrc .rc-fixsec{font-size:12px;font-weight:800;color:var(--brand-primary);text-transform:uppercase;letter-spacing:.06em;margin-top:12px}
+#dimrc .rc-gap-note{margin-top:16px;background:var(--cyan-box);border:1px solid var(--cyan-b);border-radius:14px;padding:14px;font-size:15px;font-weight:600}
+#dimrc .rc-cta{margin-top:22px;background:var(--brand-secondary);color:var(--white);border-radius:20px;padding:22px 18px;text-align:center}
+#dimrc .rc-cta h3{font-size:22px;font-weight:800;line-height:1.25}
+#dimrc .rc-cta p{color:#c7d2fe;margin:10px 0 16px;font-size:15px}
+#dimrc .rc-cta .rc-btn{background:linear-gradient(135deg,#4f46e5,#06b6d4)}
+#dimrc .rc-ready{display:none;margin-top:16px;background:var(--green-box);border:1px solid var(--green-b);border-radius:16px;padding:16px;text-align:center}
+#dimrc .rc-ready h3{font-size:20px;font-weight:800}
+#dimrc .rc-ready .rc-btn{margin-top:12px}
+#dimrc .rc-review{margin-top:16px;display:flex;justify-content:center}
+
+/* sticky */
+#dimrc .rc-sticky{position:fixed;left:0;right:0;bottom:0;z-index:2147482000;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:rgba(255,255,255,.94);border-top:1px solid var(--line);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+#dimrc .rc-sticky .rc-btn{max-width:688px;margin:0 auto;min-height:52px;font-size:17px}
+#dimrc canvas.rc-confetti{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:2147483001}
+
+@media (min-width:560px){
+  #dimrc{padding-top:24px}
+  #dimrc .rc-card{padding:30px 28px}
+  #dimrc .rc-title{font-size:38px}
+  #dimrc .rc-fgrid{grid-template-columns:1fr 1fr}
+  #dimrc .rc-modal{align-items:center}
+  #dimrc .rc-stat b{font-size:22px}
+}
+@media (prefers-reduced-motion:reduce){
+  #dimrc *{transition:none!important;animation:none!important}
+}
+</style>
+
+<div class="rc-top">
+  <div class="rc-logo">[DIM_LOGO_PLACEHOLDER]</div>
+  <button type="button" class="rc-reset" data-act="reset">Start over</button>
+</div>
+
+<div id="rc-meter" class="rc-meterbox rc-hidden" aria-live="polite">
+  <div class="rc-meter-row">
+    <span>Callback meter: <span class="rc-status" id="rc-status">Ghosted</span></span>
+    <span class="rc-flags" id="rc-flagcount">0 red flags</span>
+  </div>
+  <div class="rc-track"><div class="rc-fill" id="rc-fill"></div></div>
+  <div class="rc-scale"><span data-lvl="0">Ghosted</span><span data-lvl="1">Maybe</span><span data-lvl="2">Interview Ready</span></div>
+</div>
+
+<!-- INTRO -->
+<section id="rc-intro" class="rc-card">
+  <div class="rc-ribbon">Free webinar bonus</div>
+  <h1 class="rc-title">The <span>$100k</span> Data Analyst Resume Checklist</h1>
+  <p class="rc-sub">Fix What's Keeping You From Interviews</p>
+  <p class="rc-hook">Would a recruiter call you back? Find out in 3 minutes.</p>
+  <div class="rc-voice">
+    <div class="rc-photo">[KEDEISHA_PHOTO_PLACEHOLDER]</div>
+    <div>
+      <p>I analyzed 2,457 data analyst resumes. When I put the hired ones next to the rejected ones, the skills were basically the same. The difference wasn't what they knew. It was how fast you could see it.</p>
+      <p style="margin-top:8px">Go through 9 quick sections and tick only what's true about your resume today. At the end you'll get your grade, your red flags, and the exact gaps holding you back.</p>
+      <p class="rc-sign">Kedeisha Bryan, Data In Motion</p>
+    </div>
+  </div>
+
+  <div class="rc-scan">
+    <div class="rc-scan-head">
+      <h3>See what a recruiter sees in 7 seconds</h3>
+      <button type="button" class="rc-scan-play" data-act="scan">Play <span class="rc-timer" id="rc-timer">7s</span></button>
+    </div>
+    <div class="rc-paper" aria-hidden="true">
+      <div class="rc-zone" data-z="0"><span class="rc-zlabel">1. Target role</span><div class="rc-bars"><div class="rc-bar rc-b-dark" style="width:45%"></div><div class="rc-bar rc-b-acc" style="width:30%"></div><div class="rc-bar" style="width:60%"></div></div></div>
+      <div class="rc-zone" data-z="1"><span class="rc-zlabel">2. A couple of skills</span><div class="rc-bars"><div class="rc-bar" style="width:90%"></div><div class="rc-bar" style="width:70%"></div></div></div>
+      <div class="rc-zone" data-z="2"><span class="rc-zlabel">3. Most recent job</span><div class="rc-bars"><div class="rc-bar rc-b-dark" style="width:55%"></div><div class="rc-bar" style="width:95%"></div><div class="rc-bar" style="width:85%"></div><div class="rc-bar" style="width:75%"></div></div></div>
+      <div class="rc-zone" style="margin-bottom:0"><div class="rc-bars"><div class="rc-bar" style="width:40%"></div><div class="rc-bar" style="width:80%"></div><div class="rc-bar" style="width:65%"></div></div></div>
+    </div>
+    <p class="rc-scan-note" id="rc-scan-note">“My eyes hit at the top of the page and I'll glance at the role that you're targeting and I'll look for a couple skills and then I will jump to your most recent experience.” (Video 1)</p>
+  </div>
+
+  <button type="button" class="rc-btn rc-start" data-act="start" id="rc-startbtn">Start the checklist</button>
+  <div class="rc-meta"><span class="rc-pill">9 sections</span><span class="rc-pill">29 checks</span><span class="rc-pill">About 3 minutes</span></div>
+  <p class="rc-fine">This checklist finds your gaps. It won't rewrite your resume for you, and it's no substitute for real experience, real projects or the program. That's what the call is for.</p>
+</section>
+
+<!-- SECTION SCREEN (filled by JS) -->
+<section id="rc-section" class="rc-card rc-hidden"></section>
+
+<!-- RESULTS (filled by JS) -->
+<section id="rc-results" class="rc-card rc-hidden"></section>
+
+<!-- KEDEISHA SAYS -->
+<div id="rc-modal" class="rc-modal rc-hidden" role="dialog" aria-modal="true" aria-labelledby="rc-says-title">
+  <div class="rc-dialog">
+    <div class="rc-says">
+      <div class="rc-photo">[KEDEISHA_PHOTO_PLACEHOLDER]</div>
+      <div><h3 id="rc-says-title">Kedeisha says</h3><small id="rc-says-sub">You left some boxes unticked.</small></div>
+    </div>
+    <div class="rc-quote" id="rc-says-quote"></div>
+    <div class="rc-mbtns">
+      <button type="button" class="rc-btn rc-solid" data-act="modal-fix">Let me look again</button>
+      <button type="button" class="rc-btn-ghost" data-act="modal-go">Keep going</button>
+    </div>
+  </div>
+</div>
+
+<div class="rc-sticky">
+  <a class="rc-btn" href="[BOOKING_LINK_PLACEHOLDER]" target="_top" data-cta="sticky">Get my resume reviewed</a>
+</div>
+
+<script>
+(function(){
+  var ROOT=document.getElementById("dimrc");
+  var BOOK="[BOOKING_LINK_PLACEHOLDER]";
+  var KEY="dim_resume_checklist_v1";
+
+  /* Every item, quote and before/after below comes from Kedeisha's videos (source video number in "v"). */
+  var SECTIONS=[
+    {name:"First impression",title:"The top of your resume",lead:"Recruiters skim the top before they read anything else. This is where you earn the next second.",items:[
+      {id:"t1",red:true,v:"1",text:"Your target job title sits right under your name (for example, “Data Analyst”).",why:"It's the first thing a recruiter looks for. A vague label makes them guess what you want.",quote:"If you're targeting data analyst roles, underneath your name, it should say data analyst. That's boring, but it's effective."},
+      {id:"t2",red:false,v:"1, 2",text:"In 7 seconds, someone can spot your target role, a few key skills and your most recent job.",why:"If your value isn't obvious fast, they move on before they ever read your bullets.",quote:"A resume is not about just having the right information. It is about making the right information obvious."},
+      {id:"t3",red:false,v:"2",text:"Your LinkedIn and portfolio links are at the top.",why:"A link lets a recruiter check your work instead of taking your word for it.",quote:"Almost every hired resume had a link at the top, a portfolio, a LinkedIn. It says, ‘You don't have to believe me. Go look.’"}
+    ]},
+    {name:"Format and layout",title:"Format and layout",lead:"Boring wins. Clean and easy to scan beats pretty every time.",items:[
+      {id:"f1",red:true,v:"1",text:"One clean column. No Canva template with two columns, colors, photos or icons.",why:"Designed templates look nice but make you harder to scan.",quote:"Your resume does not need to be creative. Don't bother with the beautiful résumé templates from Canva. The ones with two columns, colors, photos, icons, none of that."},
+      {id:"f2",red:true,v:"1",text:"No skill bars, star ratings or “85% in Python” graphics.",why:"Nobody knows what those numbers mean. They add noise, not proof.",quote:"Those little skill bars telling me that you're 85% proficient in Python. No one knows what that 85% even means."},
+      {id:"f3",red:false,v:"1",text:"Clear section headings and the same formatting all the way down.",why:"Easy to read gets read.",quote:"The best thing you can do for your resume is make it boring. One clean column, clear sections, consistent formatting."}
+    ]},
+    {name:"Professional summary",title:"Your professional summary",lead:"Your summary should make you impossible to confuse with anyone else.",items:[
+      {id:"s1",red:true,v:"1, 2",text:"Your summary says something specific, not “passionate, hardworking, detail-oriented”.",why:"Everyone writes those words, so they make you invisible.",quote:"Not a paragraph about why you're passionate, hardworking, motivated, or detail oriented... Everybody says that. But tell me something useful."},
+      {id:"s2",red:false,v:"1",text:"It connects your past background to data (for example, years in operations plus Excel reporting).",why:"Your background is what sets you apart from everyone who took the same course.",quote:"Six years working in operations and your strength is using Excel reporting and process data to improve performance and identify bottlenecks."},
+      {id:"s3",red:false,v:"2",text:"You can say what you do in one line: who you help, what problem you solve, which tools.",why:"A recruiter has to pitch you to someone else. Hand them the sentence.",quote:"A recruiter doesn't hire you. They walk into a room and pitch you to someone else."}
+    ],cards:[
+      {v:"2",before:"Aspiring data analyst with a healthcare background.",after:"Turned three years of messy patient records into dashboards that cut a hospital unit's reporting time from a full day to under an hour."},
+      {v:"2",before:"Results-driven professional.",after:"I help supply chain teams find where they're losing money using SQL and Tableau."}
+    ]},
+    {name:"Skills",title:"Your skills section",lead:"Fewer tools, more proof.",items:[
+      {id:"k1",red:true,v:"2",text:"You list the 4 or 5 tools the job actually asks for, not a wall of 20.",why:"A long list makes you memorable at nothing.",quote:"When you're good at 25 different things, you're memorable at none of them. A wall of tools isn't proof. It's just a list."},
+      {id:"k2",red:false,v:"2",text:"Each key tool shows up again in a bullet that proves you used it.",why:"Listing a skill is a claim. Using it to get a result is proof.",quote:"A named skill is a promise. A shown skill is proof."},
+      {id:"k3",red:false,v:"1",text:"You can back up every skill on the page in an interview.",why:"If it's on your resume, someone will ask you about it.",quote:"Do not turn your resume into a collection of words that you think your employers want to hear because eventually someone is going to ask you about them."}
+    ]},
+    {name:"Experience",title:"Your experience",lead:"Same job, same experience. Just go one layer deeper.",items:[
+      {id:"e1",red:true,v:"1, 2, 3, 6",text:"Your bullets show results, not just tasks.",why:"A task says what you did. A result says why it mattered.",quote:"Stop listing tasks and start showing results."},
+      {id:"e2",red:false,v:"1",text:"Your strongest bullet comes first in each job.",why:"Recruiters may only read the first one or two.",quote:"They accidentally bury their best evidence. I want them ordered based on how much they help me trust that you could actually do the job."},
+      {id:"e3",red:false,v:"1",text:"Your numbers are honest estimates: time saved, errors cut, a process made faster.",why:"You don't need a huge win. You need a real, believable one.",quote:"I don't want you making numbers up. I just want you to actually responsibly estimate."},
+      {id:"e4",red:false,v:"1, 2, 3",text:"Your past non-data jobs are translated into data terms, not deleted.",why:"Your old career is your edge, not something to hide.",quote:"The thing that you're calling irrelevant experience is the exact thing that makes you different from someone else who just finished the same SQL course."}
+    ],cards:[
+      {v:"1",before:"Create a weekly Excel report for management.",after:"Automated weekly Excel reporting, reducing preparation time from 4 hours to 1 hour."},
+      {v:"2",before:"Responsible for building reports, tasked with cleaning data.",after:"Cut monthly reporting from 6 hours to 30 minutes by rebuilding the process in SQL."},
+      {v:"3",before:"Managed eight people.",after:"Cut turnover 23% with smarter scheduling."},
+      {v:"2",before:"Wrote graded assignments and tracked student progress.",after:"Analyzed two years of student performance data to spot which topics were failing, then rebuilt the lessons around it."}
+    ]},
+    {name:"Projects and portfolio",title:"Projects and portfolio",lead:"Projects back up your story. They shouldn't replace it.",items:[
+      {id:"p1",red:true,v:"6",text:"If you have work experience, your projects sit below it, not above.",why:"Projects on top can signal you have no experience, even when you do.",quote:"Whenever I see projects above experience... that just screams you don't have experience. I typically like to say put it below."},
+      {id:"p2",red:false,v:"1, 6",text:"At least one project solves a real problem for a real business or nonprofit, not only a course capstone.",why:"Real data and a real client beat the capstone everyone else did.",quote:"This is where we create that experience by working with local nonprofits and small businesses doing 30 days of analytical work for free."},
+      {id:"p3",red:false,v:"6",text:"Your portfolio link is organized and easy to click through.",why:"Most recruiters aren't GitHub experts. Make it easy for them.",quote:"I don't think GitHub should be where you lead them... most people don't even have an organized GitHub to send people."}
+    ],cards:[
+      {v:"1",before:"Countless capstone projects that everyone else is doing.",after:"Worked with an actual business that was struggling to understand its monthly fundraising performance."}
+    ]},
+    {name:"Education and certifications",title:"Education and certifications",lead:"Credentials support your story. They're not the headline.",items:[
+      {id:"c1",red:false,v:"4",text:"As a career changer, you lead with your experience and add your degree or bootcamp, not the other way round.",why:"Leading with only the new degree makes you look like a new grad.",quote:"I like for people to combine the two, because when you just lead with education, the same thing that new grads are doing... you're not really a true new grad."},
+      {id:"c2",red:false,v:"2, 6",text:"You list certifications that matter, not a stack of course-completion certificates.",why:"A tested certification isn't the same as a completion certificate, and one more won't fix the real gap.",quote:"You don't need another certificate to stack on top of three that you already have."}
+    ]},
+    {name:"ATS and keywords",title:"ATS and keywords",lead:"Get past the software, then win the human.",items:[
+      {id:"a1",red:false,v:"1",text:"Your keywords match real job posts (check about 10 and see which tools keep repeating).",why:"If a tool is in most postings, it needs to be easy to find on your resume.",quote:"If you look at 10 data analyst jobs and SQL [shows up] in eight of them, that tells you something."},
+      {id:"a2",red:true,v:"3",text:"No tables, text boxes or two-column layouts that screening software can scramble.",why:"If software scrambles your resume, a human may never see it.",quote:"79% of hiring managers now screen resumes with AI. So, the two-column layouts and tables get scrambled before a human ever sees your reframe."},
+      {id:"a3",red:false,v:"1, 6",text:"You write for a human reader, not for a paid ATS “score”.",why:"Score sites sell fixes. The real goal is a person who gets it.",quote:"The eventual goal is for a human to actually understand them."}
+    ]},
+    {name:"LinkedIn alignment",title:"LinkedIn alignment",lead:"Recruiters will look you up. Make sure they find the same story.",items:[
+      {id:"l1",red:false,v:"5",text:"Your LinkedIn tells the same story as your resume.",why:"Recruiters check LinkedIn, often before your resume.",quote:"LinkedIn is the new ATS. 87% of recruiters use LinkedIn to vet candidates before they even look at your resume."},
+      {id:"l2",red:false,v:"2, 5",text:"Your headline says what you do and your tools, not just “aspiring data analyst”.",why:"“Aspiring” is forgettable. Your headline is prime real estate.",quote:"Your headline can't just say aspiring data analyst. That's weak and that's forgettable."},
+      {id:"l3",red:false,v:"5",text:"Your banner is used, not left blank.",why:"It's free space to back up your brand.",quote:"Your banner, use it. Don't just leave it blank."},
+      {id:"l4",red:false,v:"5",text:"Your About section tells your story: why data, what problems you solve, what makes you different.",why:"It's where they learn why you, not just what you know.",quote:"Tell your story, why data, what problems do you solve, and what makes you different?"},
+      {id:"l5",red:false,v:"5",text:"Your Featured section shows your portfolio projects, case studies and wins.",why:"It's proof they can click without leaving your profile.",quote:"In your feature section, make sure you showcase your portfolio projects, case studies, and your wins."}
+    ]}
+  ];
+
+  var ALL=[];SECTIONS.forEach(function(s,si){s.items.forEach(function(it){it.si=si;ALL.push(it);});});
+  var state={checked:{},screen:"intro",nudged:{}};
+
+  function load(){try{var raw=localStorage.getItem(KEY);if(raw){var d=JSON.parse(raw);if(d&&typeof d==="object"){state.checked=d.checked||{};state.screen=(d.screen!==undefined)?d.screen:"intro";}}}catch(e){}}
+  function save(){try{localStorage.setItem(KEY,JSON.stringify({checked:state.checked,screen:state.screen}));}catch(e){}}
+
+  function $(id){return document.getElementById(id);}
+  function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
+
+  function stats(){
+    var done=0,flags=0;
+    ALL.forEach(function(it){if(state.checked[it.id])done++;else if(it.red)flags++;});
+    var pct=done/ALL.length;
+    var lvl=(pct>=0.8&&flags===0)?2:(pct>=0.45?1:0);
+    return {done:done,total:ALL.length,pct:pct,flags:flags,lvl:lvl};
+  }
+  var LVL=["Ghosted","Maybe","Interview Ready"];
+
+  function updateMeter(){
+    var s=stats();
+    var w=s.pct*100; if(s.flags>0&&w>78)w=78;
+    $("rc-fill").style.width=w+"%";
+    $("rc-status").textContent=LVL[s.lvl];
+    var fc=$("rc-flagcount");
+    fc.textContent=s.flags===0?"0 red flags":(s.flags+" red flag"+(s.flags===1?"":"s"));
+    fc.className="rc-flags"+(s.flags===0?" rc-zero":"");
+    var spans=ROOT.querySelectorAll(".rc-scale span");
+    for(var i=0;i<spans.length;i++)spans[i].className=(i===s.lvl)?"rc-on":"";
+  }
+
+  var CHECK='<svg viewBox="0 0 16 16" fill="none"><path d="M3 8.5l3.2 3L13 4.5" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
+  function renderSection(i){
+    var s=SECTIONS[i],h="";
+    h+='<div class="rc-progress"><i style="width:'+((i+1)/SECTIONS.length*100)+'%"></i></div>';
+    h+='<p class="rc-step">Section '+(i+1)+' of '+SECTIONS.length+'</p>';
+    h+='<h2 class="rc-h2">'+esc(s.title)+'</h2><p class="rc-lead">'+esc(s.lead)+' Tick what\'s true for your resume right now.</p>';
+    h+='<ul class="rc-list">';
+    s.items.forEach(function(it){
+      var on=!!state.checked[it.id];
+      h+='<li><label class="rc-item'+(on?" rc-checked":"")+'"><input type="checkbox" data-id="'+it.id+'"'+(on?" checked":"")+'><span class="rc-box">'+CHECK+'</span><span><span class="rc-itext">'+esc(it.text)+'</span><span class="rc-why" style="display:block">'+esc(it.why)+'</span><span class="rc-tags">'+(it.red?'<span class="rc-tag rc-red">Red flag if missing</span>':'')+'<span class="rc-tag">Video '+esc(it.v)+'</span></span></span></label></li>';
+    });
+    h+='</ul>';
+    if(s.cards&&s.cards.length){
+      h+='<div class="rc-flips"><h3>Real before and after</h3><p class="rc-lead">From Kedeisha\'s videos. Tap a card to flip it.</p><div class="rc-fgrid">';
+      s.cards.forEach(function(c){
+        h+='<button type="button" class="rc-flip" aria-pressed="false" data-act="flip"><span class="rc-flip-in">'+
+          '<span class="rc-face rc-front"><span class="rc-flabel">Before</span><span class="rc-ftext">'+esc(c.before)+'</span><span class="rc-fhint"><span>Tap to see the fix</span><span>Video '+esc(c.v)+'</span></span></span>'+
+          '<span class="rc-face rc-back"><span class="rc-flabel">After</span><span class="rc-ftext">'+esc(c.after)+'</span><span class="rc-fhint"><span>Tap to flip back</span><span>Video '+esc(c.v)+'</span></span></span>'+
+          '</span></button>';
+      });
+      h+='</div></div>';
+    }
+    h+='<div class="rc-nav"><button type="button" class="rc-btn-ghost" data-act="back">Back</button><button type="button" class="rc-btn rc-solid" data-act="next">'+(i===SECTIONS.length-1?"See my results":"Next section")+'</button></div>';
+    $("rc-section").innerHTML=h;
+  }
+
+  var GRADES=[
+    {min:1,g:"A+",t:"Every box ticked. On paper, you're interview ready. Now let's get it in front of the right people."},
+    {min:.9,g:"A",t:"So close. A couple of small gaps could still be costing you callbacks."},
+    {min:.75,g:"B",t:"Solid base. But recruiters skim fast, and the gaps below are exactly where they stop reading."},
+    {min:.6,g:"C",t:"You're in the maybe pile. Very fixable, but right now you're easy to pass over."},
+    {min:.4,g:"D",t:"Most recruiters would skim right past this one. Not because you're not good. Because they can't see it yet."},
+    {min:0,g:"F",t:"Right now this resume is getting ghosted. That's not about your ability. It's about what's on the page, and that part is fixable."}
+  ];
+  function grade(p){for(var i=0;i<GRADES.length;i++)if(p>=GRADES[i].min-1e-9)return GRADES[i];return GRADES[GRADES.length-1];}
+
+  function renderResults(){
+    var s=stats(),g=grade(s.pct),h="";
+    h+='<p class="rc-step">Your results</p><h2 class="rc-h2">Would a recruiter call you back?</h2>';
+    h+='<div class="rc-grade-wrap"><div class="rc-grade">'+g.g+'</div><div><p class="rc-gcopy">'+esc(g.t)+'</p><p class="rc-pct">'+s.done+' of '+s.total+' checks passed ('+Math.round(s.pct*100)+'%)</p></div></div>';
+    h+='<div class="rc-stats"><div class="rc-stat"><b>'+LVL[s.lvl]+'</b><span>Callback meter</span></div>';
+    h+='<div class="rc-stat '+(s.flags?"rc-s-red":"rc-s-ok")+'"><b>'+s.flags+'</b><span>Red flag'+(s.flags===1?"":"s")+'</span></div>';
+    h+='<div class="rc-stat"><b>'+(s.total-s.done)+'</b><span>Gaps to fix</span></div></div>';
+    if(s.flags>0){h+='<div class="rc-gap-note" style="background:#fff1f3;border-color:#fecdd6">You have '+s.flags+' red flag'+(s.flags===1?"":"s")+' recruiters reject on sight. Those come first.</div>';}
+
+    var secs=SECTIONS.map(function(sec,i){var d=0;sec.items.forEach(function(it){if(state.checked[it.id])d++;});return {i:i,name:sec.name,p:d/sec.items.length,d:d,n:sec.items.length};})
+      .filter(function(x){return x.p<1;}).sort(function(a,b){return a.p-b.p||a.i-b.i;}).slice(0,3);
+    if(secs.length){
+      h+='<div class="rc-block"><h3>Your weakest sections</h3><div class="rc-weak">';
+      secs.forEach(function(x){h+='<div class="rc-wrow"><span>'+esc(x.name)+'</span><span>'+x.d+'/'+x.n+'</span><div class="rc-wbar"><i style="width:'+Math.round(x.p*100)+'%"></i></div></div>';});
+      h+='</div></div>';
+    }
+
+    var open=ALL.filter(function(it){return !state.checked[it.id];});
+    if(open.length){
+      open.sort(function(a,b){return (b.red-a.red)||(a.si-b.si);});
+      h+='<div class="rc-block"><h3>Here\'s what we\'d fix on your call</h3><ul class="rc-fixlist">';
+      open.forEach(function(it){h+='<li'+(it.red?' class="rc-fx-red"':'')+'><b>'+(it.red?'<span style="color:var(--red)">Red flag: </span>':'')+esc(it.text)+'</b><small>'+esc(SECTIONS[it.si].name)+' · '+esc(it.why)+'</small></li>';});
+      h+='</ul></div>';
+    }
+    h+='<div class="rc-gap-note">This checklist shows you the gaps. The call is where they get fixed, with someone looking at your actual resume, your background and the roles you\'re going after.</div>';
+
+    h+='<div class="rc-ready" id="rc-ready"><h3>You\'re ready. Now let\'s get you interviews.</h3><p style="margin-top:6px;color:var(--muted)">A clean resume is step one. On the call we look at where you\'re applying, your LinkedIn and what\'s next.</p><a class="rc-btn" href="[BOOKING_LINK_PLACEHOLDER]" target="_top" data-cta="ready">Book my free Data Career Strategy Call</a></div>';
+
+    h+='<div class="rc-cta"><h3>Want Kedeisha\'s team to review YOUR resume?</h3><p>This checklist finds the gaps. On a free Data Career Strategy Call, we go through your resume with you and map out how to fix them.</p><a class="rc-btn" href="[BOOKING_LINK_PLACEHOLDER]" target="_top" data-cta="closing">Book your free Data Career Strategy Call</a></div>';
+    h+='<div class="rc-review"><button type="button" class="rc-btn-ghost" data-act="review">Go back and edit my answers</button></div>';
+    $("rc-results").innerHTML=h;
+    if(s.done===s.total){$("rc-ready").style.display="block";confetti();}
+  }
+
+  function show(screen,noScroll){
+    state.screen=screen;save();
+    $("rc-intro").classList.toggle("rc-hidden",screen!=="intro");
+    $("rc-section").classList.toggle("rc-hidden",typeof screen!=="number");
+    $("rc-results").classList.toggle("rc-hidden",screen!=="results");
+    $("rc-meter").classList.toggle("rc-hidden",typeof screen!=="number");
+    if(typeof screen==="number")renderSection(screen);
+    if(screen==="results")renderResults();
+    if(screen==="intro")$("rc-startbtn").textContent=Object.keys(state.checked).length?"Continue the checklist":"Start the checklist";
+    updateMeter();
+    if(!noScroll){try{var r=ROOT.getBoundingClientRect();if(r.top<0)window.scrollTo({top:window.pageYOffset+r.top-8,behavior:"smooth"});}catch(e){}}
+  }
+
+  /* Kedeisha says */
+  var pendingNext=null;
+  function nudge(i){
+    var open=SECTIONS[i].items.filter(function(it){return !state.checked[it.id];});
+    if(!open.length||state.nudged[i])return false;
+    open.sort(function(a,b){return b.red-a.red;});
+    var it=open[0];
+    state.nudged[i]=true;
+    $("rc-says-sub").textContent=open.length+" thing"+(open.length===1?"":"s")+" in "+SECTIONS[i].name+" still unticked.";
+    $("rc-says-quote").innerHTML="“"+esc(it.quote)+"”<cite>Kedeisha Bryan, Video "+esc(it.v)+"</cite>";
+    $("rc-modal").classList.remove("rc-hidden");
+    pendingNext=i+1;
+    return true;
+  }
+  function closeModal(){$("rc-modal").classList.add("rc-hidden");}
+  function goNext(i){show(i>=SECTIONS.length?"results":i);}
+
+  /* 7-second scan */
+  var scanT=[];
+  function scan(){
+    scanT.forEach(clearTimeout);scanT=[];
+    var zones=ROOT.querySelectorAll(".rc-zone[data-z]");
+    for(var i=0;i<zones.length;i++)zones[i].classList.remove("rc-lit");
+    var t=7,el=$("rc-timer");el.textContent=t+"s";
+    for(var k=1;k<=7;k++)(function(k){scanT.push(setTimeout(function(){el.textContent=(7-k)+"s";if(k===7){$("rc-scan-note").textContent="“You're trying to earn the eighth second and then the ninth and then the 10th.” (Video 1)";}},k*1000));})(k);
+    [0,2000,4200].forEach(function(ms,z){scanT.push(setTimeout(function(){zones[z].classList.add("rc-lit");},ms+300));});
+  }
+
+  /* confetti */
+  function confetti(){
+    if(window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+    var c=document.createElement("canvas");c.className="rc-confetti";ROOT.appendChild(c);
+    var ctx=c.getContext("2d"),W,H,dpr=window.devicePixelRatio||1;
+    function size(){W=window.innerWidth;H=window.innerHeight;c.width=W*dpr;c.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);}size();
+    var cols=["#4f46e5","#06b6d4","#67e8f9","#22c55e","#1e1b4b","#c7cdfa"],P=[];
+    for(var i=0;i<160;i++)P.push({x:W/2+(Math.random()-.5)*W*.3,y:H*.35,vx:(Math.random()-.5)*12,vy:-Math.random()*13-4,s:5+Math.random()*6,r:Math.random()*6,vr:(Math.random()-.5)*.3,c:cols[i%cols.length]});
+    var start=null;
+    function f(ts){if(!start)start=ts;var el=ts-start;ctx.clearRect(0,0,W,H);
+      P.forEach(function(p){p.vy+=.32;p.vx*=.99;p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.r);ctx.globalAlpha=Math.max(0,1-el/3800);ctx.fillStyle=p.c;ctx.fillRect(-p.s/2,-p.s/4,p.s,p.s/2);ctx.restore();});
+      if(el<3800)requestAnimationFrame(f);else c.remove();}
+    requestAnimationFrame(f);
+  }
+
+  /* events */
+  ROOT.addEventListener("change",function(e){
+    var t=e.target;if(!t.matches||!t.matches("input[data-id]"))return;
+    if(t.checked)state.checked[t.getAttribute("data-id")]=true;else delete state.checked[t.getAttribute("data-id")];
+    t.closest(".rc-item").classList.toggle("rc-checked",t.checked);
+    save();updateMeter();
+  });
+  ROOT.addEventListener("click",function(e){
+    var b=e.target.closest("[data-act]");if(!b||!ROOT.contains(b))return;
+    var a=b.getAttribute("data-act"),cur=state.screen;
+    if(a==="start"){var first=0;for(var i=0;i<SECTIONS.length;i++){if(SECTIONS[i].items.some(function(it){return !state.checked[it.id];})){first=i;break;}}show(Object.keys(state.checked).length?first:0);}
+    else if(a==="next"){if(!nudge(cur))goNext(cur+1);}
+    else if(a==="back"){show(cur===0?"intro":cur-1);}
+    else if(a==="flip"){var on=!b.classList.contains("rc-flipped");b.classList.toggle("rc-flipped",on);b.setAttribute("aria-pressed",on?"true":"false");}
+    else if(a==="modal-fix"){closeModal();}
+    else if(a==="modal-go"){closeModal();if(pendingNext!==null)goNext(pendingNext);}
+    else if(a==="review"){show(SECTIONS.length-1);}
+    else if(a==="scan"){scan();}
+    else if(a==="reset"){state.checked={};state.nudged={};try{localStorage.removeItem(KEY);}catch(err){}closeModal();show("intro");}
+  });
+  $("rc-modal").addEventListener("click",function(e){if(e.target===this)closeModal();});
+  document.addEventListener("keydown",function(e){if(e.key==="Escape")closeModal();});
+
+  load();
+  var sc=state.screen;
+  if(!(sc==="intro"||sc==="results"||(typeof sc==="number"&&sc>=0&&sc<SECTIONS.length)))sc="intro";
+  show(sc,true);
+})();
+</script>
+</div>

@@ -52,6 +52,9 @@ export function buildGhl() {
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
-  writeFileSync(GHL_OUTPUT, buildGhl());
-  process.stdout.write(`wrote ${GHL_OUTPUT}\n`);
+  const html = buildGhl();
+  writeFileSync(GHL_OUTPUT, html);
+  // Plain-text copy for pasting into GoHighLevel.
+  writeFileSync(GHL_OUTPUT.replace(/\.html$/, '.txt'), html);
+  process.stdout.write(`wrote ${GHL_OUTPUT} and .txt copy\n`);
 }

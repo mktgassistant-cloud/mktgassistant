@@ -190,6 +190,14 @@ var CONFIG = {
   ghlFormId: "",
   ghlFormName: "Data Career Scorecard Opt In",
   ghlDomain: "https://go.datacareerblueprint.com",
+
+  // Tracking added to the "Book My FREE Clarity Call" link (for HYROS).
+  // Change the values here; leave a value "" to drop it from the link.
+  utm: {
+    utm_source: "hyros",
+    utm_medium: "el",
+    utm_campaign: "webinar_bonus",
+  },
 };
 
 /* Scoring data generated from data-career-scorecard/config (do not edit here). */
@@ -201,6 +209,12 @@ var SC = createScorecard(DATA);
 var Q = DATA.quiz;
 var BOOKING = DATA.bookingUrl;
 var STORE_KEY = "dcs_scorecard_answers";
+function bookingLink() {
+  var q = new URLSearchParams();
+  Object.keys(CONFIG.utm || {}).forEach(function (k) { if (CONFIG.utm[k]) q.set(k, CONFIG.utm[k]); });
+  var qs = q.toString();
+  return BOOKING + (qs ? "?" + qs : "");
+}
 var params = new URLSearchParams(location.search);
 var el = function (id) { return document.getElementById("dcs-" + id); };
 var esc = function (s) { return String(s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); };
@@ -443,7 +457,7 @@ function resultHTML(a, name) {
   H.push('<section class="dcs-cta"><span class="dcs-step">7. Book your FREE Data Career Clarity Call</span>');
   H.push("<p>" + esc(r.cta.intro) + "</p>");
   r.cta.text.split("\n\n").forEach(function (p) { if (p.trim() !== BOOKING) H.push("<p>" + esc(p) + "</p>"); });
-  H.push('<a class="dcs-btn" href="' + BOOKING + '">Book My FREE Clarity Call <span class="dcs-arrow">→</span></a>');
+  H.push('<a class="dcs-btn" href="' + esc(bookingLink()) + '">Book My FREE Clarity Call <span class="dcs-arrow">→</span></a>');
   H.push('<p class="dcs-note">A free strategy session to map your next steps. No pressure.</p>');
   H.push("</section>");
   return H.join("");

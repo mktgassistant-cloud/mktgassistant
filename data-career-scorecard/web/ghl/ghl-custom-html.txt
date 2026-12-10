@@ -10,107 +10,107 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
   /* Data Career Blueprint / Data in Motion brand. Everything is scoped to #dcs-card. */
-  html, body, .hl_page-preview--content { background: #07080d !important; }
+  html, body, .hl_page-preview--content { background: #f6f8fc !important; }
   .c-section, .c-row, .c-column { background: transparent !important; }
   #dcs-card {
-    --bg: #07080d; --panel: #0d1336; --line: rgba(102, 126, 234, .28); --ink: #ffffff; --muted: #a3abc4;
-    --blue: #0038ff; --violet: #667eea; --coral: #ff6240; --green: #37ca37; --amber: #f5b301; --radius: 14px;
-    background: radial-gradient(1200px 600px at 50% -200px, rgba(0, 56, 255, .18), transparent 70%), var(--bg);
+    --bg: #f6f8fc; --panel: #ffffff; --line: #e3e8f1; --ink: #0f172a; --muted: #526077;
+    --blue: #4f46e5; --violet: #4f46e5; --coral: #06b6d4; --red: #e11d48; --green: #22c55e; --amber: #f59e0b; --radius: 16px;
+    background: var(--bg);
     color: var(--ink); font: 17px/1.6 Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
     -webkit-font-smoothing: antialiased; text-align: left; min-height: 100vh;
   }
   #dcs-card *, #dcs-card *::before, #dcs-card *::after { box-sizing: border-box; }
   #dcs-card .dcs-wrap { max-width: 640px; margin: 0 auto; padding: 22px 16px 40px; }
-  #dcs-card .dcs-logo { display: block; width: 64px; height: 64px; margin: 0 auto 22px; border-radius: 50%; box-shadow: 0 0 28px rgba(24, 139, 246, .35); }
+  #dcs-card .dcs-logo { display: block; width: 64px; height: 64px; margin: 0 auto 22px; border-radius: 50%; box-shadow: 0 6px 20px rgba(79, 70, 229, .18); }
   #dcs-card .dcs-screen { display: none; }
   #dcs-card .dcs-screen.dcs-active { display: block; animation: dcs-fade .25s ease; }
   @keyframes dcs-fade { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
 
   #dcs-card h1, #dcs-card h2, #dcs-card h3, #dcs-card p { color: var(--ink); font-family: inherit; padding: 0; }
-  #dcs-card .dcs-eyebrow { display: block; text-align: center; font-size: 12px; font-weight: 800; letter-spacing: .14em; color: var(--coral); margin-bottom: 12px; text-transform: uppercase; }
-  #dcs-card h1 { font-size: 34px; line-height: 1.1; font-weight: 900; letter-spacing: -.025em; margin: 0 0 14px; text-align: center; }
-  #dcs-card h2 { font-size: 22px; line-height: 1.3; font-weight: 800; letter-spacing: -.01em; margin: 0 0 18px; }
-  #dcs-card h3 { font-size: 19px; line-height: 1.3; font-weight: 800; margin: 0 0 12px; }
+  #dcs-card .dcs-eyebrow { display: block; text-align: center; font-size: 12px; font-weight: 600; letter-spacing: .12em; color: var(--blue); margin-bottom: 12px; text-transform: uppercase; }
+  #dcs-card h1 { font-size: 34px; line-height: 1.08; font-weight: 600; letter-spacing: -.035em; margin: 0 0 14px; text-align: center; }
+  #dcs-card h2 { font-size: 22px; line-height: 1.3; font-weight: 600; letter-spacing: -.025em; margin: 0 0 18px; }
+  #dcs-card h3 { font-size: 19px; line-height: 1.3; font-weight: 600; letter-spacing: -.02em; margin: 0 0 12px; }
   #dcs-card p { font-size: 17px; line-height: 1.6; margin: 0 0 12px; }
-  #dcs-card b { font-weight: 700; }
+  #dcs-card b { font-weight: 600; }
   #dcs-card .dcs-sub { color: var(--muted); font-size: 18px; text-align: center; margin: 0 auto 20px; max-width: 540px; }
   #dcs-card .dcs-checks { list-style: none; padding: 0; margin: 0 auto 24px; max-width: 420px; }
-  #dcs-card .dcs-checks li { padding-left: 30px; position: relative; margin-bottom: 8px; font-weight: 600; }
-  #dcs-card .dcs-checks li::before { content: "✓"; position: absolute; left: 0; top: 0; color: var(--coral); font-weight: 900; font-size: 18px; }
+  #dcs-card .dcs-checks li { padding-left: 30px; position: relative; margin-bottom: 8px; font-weight: 500; }
+  #dcs-card .dcs-checks li::before { content: "✓"; position: absolute; left: 0; top: 0; color: var(--blue); font-weight: 700; font-size: 18px; }
 
-  #dcs-card .dcs-form-card { background: #fff; border-radius: var(--radius); padding: 6px; box-shadow: 0 10px 40px rgba(0, 56, 255, .25); min-height: 380px; }
+  #dcs-card .dcs-form-card { background: #fff; border-radius: var(--radius); padding: 6px; border: 1px solid var(--line); box-shadow: 0 10px 30px rgba(15, 23, 42, .06); min-height: 380px; }
   #dcs-card .dcs-form-card iframe { display: block; width: 100%; min-height: 380px; border: none; border-radius: 8px; }
   #dcs-card .dcs-trust { text-align: center; color: var(--muted); font-size: 14px; margin-top: 12px; }
 
-  #dcs-card .dcs-panel { position: relative; background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 28px 22px; overflow: hidden; }
-  #dcs-card .dcs-panel::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 3px; background: linear-gradient(90deg, var(--blue), var(--violet), var(--coral)); }
+  #dcs-card .dcs-panel { position: relative; background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 28px 22px; overflow: hidden; box-shadow: 0 10px 30px rgba(15, 23, 42, .05); }
+  #dcs-card .dcs-panel::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 3px; background: linear-gradient(90deg, #4f46e5, #06b6d4); }
 
   #dcs-card .dcs-btn {
     display: block; width: 100%; text-align: center; text-decoration: none; cursor: pointer; white-space: normal;
-    font: inherit; font-weight: 800; font-size: 18px; line-height: 1.3; color: #fff;
-    background: linear-gradient(135deg, var(--blue), #2952e3); border: 1px solid rgba(255, 255, 255, .15);
-    border-radius: 10px; padding: 17px 18px; box-shadow: 0 6px 24px rgba(0, 56, 255, .45); transition: transform .08s, box-shadow .15s;
+    font: inherit; font-weight: 600; font-size: 17px; line-height: 1.3; color: #fff;
+    background: var(--blue); border: 0;
+    border-radius: 999px; padding: 16px 22px; transition: transform .08s, background .15s;
   }
-  #dcs-card .dcs-btn:hover { color: #fff; text-decoration: none; box-shadow: 0 8px 32px rgba(0, 56, 255, .6); }
+  #dcs-card .dcs-btn:hover { color: #fff; text-decoration: none; background: #4338ca; }
   #dcs-card .dcs-btn:active { transform: translateY(1px); }
-  #dcs-card .dcs-arrow { color: var(--coral); }
+  #dcs-card .dcs-arrow { color: #a5f3fc; }
 
   /* Quiz */
   #dcs-card .dcs-progress { display: flex; justify-content: space-between; align-items: center; font-size: 14px; color: var(--muted); margin-bottom: 8px; gap: 12px; }
-  #dcs-card .dcs-bar { height: 6px; background: rgba(255, 255, 255, .08); border-radius: 999px; overflow: hidden; margin-bottom: 22px; }
-  #dcs-card .dcs-bar > span { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--blue), var(--violet)); transition: width .3s ease; }
-  #dcs-card .dcs-section { color: var(--coral); font-size: 13px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; margin-bottom: 6px; }
+  #dcs-card .dcs-bar { height: 6px; background: var(--line); border-radius: 999px; overflow: hidden; margin-bottom: 22px; }
+  #dcs-card .dcs-bar > span { display: block; height: 100%; width: 0; background: var(--blue); transition: width .3s ease; }
+  #dcs-card .dcs-section { color: var(--blue); font-size: 13px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; margin-bottom: 6px; }
   #dcs-card .dcs-intro { color: var(--muted); font-size: 15px; margin-bottom: 14px; }
-  #dcs-card h2.dcs-opening { white-space: pre-line; font-size: 18px; font-weight: 600; line-height: 1.55; letter-spacing: 0; margin-bottom: 18px; }
+  #dcs-card h2.dcs-opening { white-space: pre-line; font-size: 18px; font-weight: 500; line-height: 1.55; letter-spacing: -.01em; margin-bottom: 18px; }
   #dcs-card .dcs-opts { display: grid; gap: 10px; }
   #dcs-card .dcs-opt {
     display: block; width: 100%; text-align: left; font: inherit; font-size: 16px; line-height: 1.45; color: var(--ink);
-    background: rgba(255, 255, 255, .03); border: 1.5px solid var(--line); border-radius: 10px;
+    background: #fff; border: 1.5px solid var(--line); border-radius: 12px;
     padding: 14px 16px; margin: 0; cursor: pointer; white-space: normal; transition: border-color .15s, background .15s;
   }
-  @media (hover: hover) { #dcs-card .dcs-opt:hover { border-color: var(--violet); background: rgba(102, 126, 234, .08); } }
-  #dcs-card .dcs-opt.dcs-picked { border-color: var(--violet); background: rgba(102, 126, 234, .18); font-weight: 700; }
+  @media (hover: hover) { #dcs-card .dcs-opt:hover { border-color: #c7cdfa; background: #f5f6ff; } }
+  #dcs-card .dcs-opt.dcs-picked { border-color: var(--blue); background: #eef0ff; font-weight: 600; }
   #dcs-card .dcs-opt.dcs-unsure { background: none; border-style: dashed; color: var(--muted); text-align: center; font-size: 15px; padding: 10px 16px; }
   #dcs-card .dcs-back { background: none; border: 0; color: var(--muted); font: inherit; font-size: 14px; cursor: pointer; padding: 0; }
   #dcs-card .dcs-back[hidden] { visibility: hidden; display: inline; }
 
   /* Loading */
   #dcs-card .dcs-loading { text-align: center; padding: 40px 0; }
-  #dcs-card .dcs-spinner { width: 46px; height: 46px; border: 4px solid rgba(255, 255, 255, .1); border-top-color: var(--violet); border-radius: 50%; margin: 0 auto 18px; animation: dcs-spin .8s linear infinite; }
+  #dcs-card .dcs-spinner { width: 46px; height: 46px; border: 4px solid var(--line); border-top-color: var(--blue); border-radius: 50%; margin: 0 auto 18px; animation: dcs-spin .8s linear infinite; }
   @keyframes dcs-spin { to { transform: rotate(360deg); } }
 
   /* Results */
   #dcs-card .dcs-result > section { margin-top: 18px; }
-  #dcs-card .dcs-step { color: var(--coral); font-size: 12px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; margin-bottom: 6px; display: block; }
+  #dcs-card .dcs-step { color: var(--blue); font-size: 12px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; margin-bottom: 6px; display: block; }
   #dcs-card .dcs-score { text-align: center; }
   #dcs-card .dcs-dial { width: 150px; height: 150px; border-radius: 50%; margin: 0 auto 12px; display: grid; place-items: center;
-    background: conic-gradient(var(--dial-color) calc(var(--p) * 1%), rgba(255, 255, 255, .08) 0); }
-  #dcs-card .dcs-dial > div { width: 122px; height: 122px; border-radius: 50%; background: var(--panel); display: grid; place-items: center; font-size: 36px; font-weight: 900; line-height: 1; }
-  #dcs-card .dcs-dial small { display: block; font-size: 14px; color: var(--muted); font-weight: 700; margin-top: 4px; }
-  #dcs-card .dcs-level { display: inline-block; font-weight: 900; font-size: 24px; margin: 4px 0 6px; }
+    background: conic-gradient(var(--dial-color) calc(var(--p) * 1%), #eef0ff 0); }
+  #dcs-card .dcs-dial > div { width: 122px; height: 122px; border-radius: 50%; background: var(--panel); display: grid; place-items: center; font-size: 38px; font-weight: 300; letter-spacing: -.04em; line-height: 1; }
+  #dcs-card .dcs-dial small { display: block; font-size: 13px; color: var(--muted); font-weight: 500; letter-spacing: 0; margin-top: 4px; }
+  #dcs-card .dcs-level { display: inline-block; font-weight: 600; letter-spacing: -.025em; font-size: 24px; margin: 4px 0 6px; }
   #dcs-card .dcs-range { color: var(--muted); font-size: 14px; }
-  #dcs-card .dcs-notice { border: 1px solid var(--amber); background: rgba(245, 179, 1, .08); border-radius: 10px; padding: 12px 14px; font-size: 15px; margin-top: 16px; }
+  #dcs-card .dcs-notice { border: 1px solid #fde68a; background: #fffbeb; color: #78350f; border-radius: 10px; padding: 12px 14px; font-size: 15px; margin-top: 16px; }
   #dcs-card .dcs-cat { padding: 12px 0; border-bottom: 1px solid var(--line); }
   #dcs-card .dcs-cat:last-child { border-bottom: 0; }
-  #dcs-card .dcs-cat-head { display: flex; justify-content: space-between; gap: 12px; font-weight: 700; }
+  #dcs-card .dcs-cat-head { display: flex; justify-content: space-between; gap: 12px; font-weight: 600; }
   #dcs-card .dcs-cat-head span:last-child { white-space: nowrap; }
-  #dcs-card .dcs-meter { height: 8px; background: rgba(255, 255, 255, .08); border-radius: 999px; overflow: hidden; margin: 8px 0 6px; }
+  #dcs-card .dcs-meter { height: 8px; background: #eef0ff; border-radius: 999px; overflow: hidden; margin: 8px 0 6px; }
   #dcs-card .dcs-meter > span { display: block; height: 100%; border-radius: 999px; }
   #dcs-card .dcs-cat p { color: var(--muted); font-size: 14px; margin: 0; line-height: 1.5; }
-  #dcs-card .dcs-gap { border: 1px solid var(--line); border-radius: 12px; padding: 16px; margin-bottom: 10px; background: rgba(255, 255, 255, .02); }
-  #dcs-card .dcs-gap h4 { margin: 0 0 4px; font-size: 18px; font-weight: 800; color: var(--ink); }
-  #dcs-card .dcs-tag { display: inline-block; font-size: 12px; font-weight: 700; color: var(--muted); border: 1px solid var(--line); border-radius: 999px; padding: 2px 10px; margin: 0 6px 10px 0; text-transform: capitalize; }
+  #dcs-card .dcs-gap { border: 1px solid var(--line); border-radius: 12px; padding: 16px; margin-bottom: 10px; background: #fff; }
+  #dcs-card .dcs-gap h4 { margin: 0 0 4px; font-size: 18px; font-weight: 600; letter-spacing: -.02em; color: var(--ink); }
+  #dcs-card .dcs-tag { display: inline-block; font-size: 12px; font-weight: 500; color: var(--muted); border: 1px solid var(--line); border-radius: 999px; padding: 2px 10px; margin: 0 6px 10px 0; text-transform: capitalize; }
   #dcs-card .dcs-gap p { font-size: 15px; margin-bottom: 8px; }
   #dcs-card .dcs-day { border-left: 3px solid var(--violet); padding: 4px 0 4px 14px; margin-bottom: 16px; }
   #dcs-card .dcs-day.dcs-review { border-left-color: var(--coral); }
   #dcs-card .dcs-day b { display: block; }
-  #dcs-card .dcs-day small { color: var(--muted); font-size: 12px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
+  #dcs-card .dcs-day small { color: var(--muted); font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; }
   #dcs-card .dcs-day p { font-size: 15px; margin: 4px 0 0; }
   #dcs-card .dcs-list { padding-left: 20px; margin: 6px 0 0; }
   #dcs-card .dcs-list li { font-size: 15px; margin-bottom: 4px; }
   #dcs-card .dcs-cta { margin-top: 22px; padding-top: 22px; border-top: 1px solid var(--line); }
   #dcs-card .dcs-note { text-align: center; color: var(--muted); font-size: 14px; margin-top: 12px; }
-  #dcs-card .dcs-disclaimer { color: #6b7391; font-size: 12px; text-align: center; margin-top: 26px; line-height: 1.5; }
+  #dcs-card .dcs-disclaimer { color: #94a3b8; font-size: 12px; text-align: center; margin-top: 26px; line-height: 1.5; }
 
   @media (min-width: 640px) {
     #dcs-card .dcs-wrap { padding-top: 40px; }
@@ -579,7 +579,7 @@ function names(list) {
   if (list.length < 2) return list[0] || "";
   return list.slice(0, -1).join(", ") + " and " + list[list.length - 1];
 }
-function color(ratio) { return ratio >= 0.8 ? "var(--green)" : ratio >= 0.6 ? "var(--violet)" : ratio >= 0.4 ? "var(--amber)" : "var(--coral)"; }
+function color(ratio) { return ratio >= 0.8 ? "var(--green)" : ratio >= 0.6 ? "var(--violet)" : ratio >= 0.4 ? "var(--amber)" : "var(--red)"; }
 
 function categoryNote(c) {
   var strong = c.subscores.filter(function (s) { return s.level !== null && s.level >= 3; }).map(function (s) { return s.name; });

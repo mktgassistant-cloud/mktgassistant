@@ -1,0 +1,356 @@
+<!--
+  The Start Over in 2027 Data Analyst Roadmap (Data In Motion)
+  Self-contained: inline CSS + JS, no external fonts, libraries or images. Paste into a GHL Custom HTML element.
+  Booking link uses the Hyros UTM (utm_source=hyros, utm_medium=el, utm_campaign=webinar_bonus). Find/replace to change it.
+  Logo: the "Data in Motion" text logo can be swapped for an <img> ([DIM_LOGO_PLACEHOLDER]).
+  Every stage, action, quote and number comes from Kedeisha's video "The Data Analytics Path That Actually Works".
+-->
+<div id="dimrm">
+<style>
+#dimrm{
+  --brand-bg:#160d1a;
+  --brand-card:#22162a;
+  --brand-card-2:#2b1d35;
+  --brand-accent:#f5a3c7;
+  --brand-accent-deep:#e97fb0;
+  --brand-text:#ffffff;
+  --brand-muted:#c9bccf;
+  --brand-line:rgba(255,255,255,.10);
+  --brand-font:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  background:var(--brand-bg);color:var(--brand-text);font-family:var(--brand-font);line-height:1.55;-webkit-font-smoothing:antialiased;
+  position:relative;
+}
+#dimrm *,#dimrm *::before,#dimrm *::after{box-sizing:border-box}
+#dimrm h1,#dimrm h2,#dimrm h3,#dimrm p{margin:0}
+#dimrm a{color:inherit}
+#dimrm button{font-family:inherit;cursor:pointer}
+#dimrm .rm-wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+#dimrm .rm-hidden{display:none!important}
+
+/* top bar */
+#dimrm .rm-top{display:flex;justify-content:space-between;align-items:center;padding:22px 0}
+#dimrm .rm-logo{font-weight:800;font-size:18px;letter-spacing:-.01em}
+#dimrm .rm-logo span{color:var(--brand-accent)}
+#dimrm .rm-toplink{color:var(--brand-accent);font-weight:700;text-decoration:none;padding:10px 4px;min-height:44px;display:inline-flex;align-items:center}
+#dimrm .rm-toplink:hover{text-decoration:underline}
+
+/* hero */
+#dimrm .rm-hero{display:grid;grid-template-columns:1fr;gap:36px;padding:28px 0 56px}
+#dimrm .rm-eyebrow{display:inline-block;font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--brand-accent);border:1px solid rgba(245,163,199,.35);border-radius:999px;padding:6px 12px;margin-bottom:18px}
+#dimrm .rm-h1{font-size:38px;line-height:1.08;font-weight:800;letter-spacing:-.025em}
+#dimrm .rm-h1 em{font-style:normal;color:var(--brand-accent)}
+#dimrm .rm-intro{color:var(--brand-muted);font-size:17px;margin-top:18px;max-width:560px}
+#dimrm .rm-intro b{color:var(--brand-text)}
+#dimrm .rm-sign{margin-top:12px;font-weight:700;color:var(--brand-text);font-size:15px}
+#dimrm .rm-pill{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--brand-accent);color:#2a0f1f;font-weight:800;font-size:17px;text-decoration:none;border-radius:999px;padding:16px 28px;min-height:54px;margin-top:26px;transition:background .15s,transform .1s;text-align:center}
+#dimrm .rm-pill:hover{background:var(--brand-accent-deep)}
+#dimrm .rm-pill:active{transform:scale(.98)}
+#dimrm .rm-stats{display:grid;grid-template-columns:1fr 1fr;align-self:center;border-radius:20px;background:var(--brand-card);overflow:hidden}
+#dimrm .rm-stat{padding:26px 22px}
+#dimrm .rm-stat:nth-child(1),#dimrm .rm-stat:nth-child(2){border-bottom:1px solid var(--brand-line)}
+#dimrm .rm-stat:nth-child(odd){border-right:1px solid var(--brand-line)}
+#dimrm .rm-stat b{display:block;font-size:44px;font-weight:800;letter-spacing:-.03em;line-height:1;color:var(--brand-text)}
+#dimrm .rm-stat span{display:block;margin-top:8px;color:var(--brand-muted);font-size:14px;font-weight:600}
+
+/* flow */
+#dimrm .rm-sec-title{font-size:28px;font-weight:800;letter-spacing:-.02em}
+#dimrm .rm-sec-sub{color:var(--brand-muted);margin-top:6px}
+#dimrm .rm-flow{padding:40px 0 24px;border-top:1px solid var(--brand-line)}
+#dimrm .rm-metro{position:relative;margin-top:28px}
+#dimrm .rm-metro ol{list-style:none;margin:0;padding:0}
+/* mobile: vertical */
+#dimrm .rm-metro ol{position:relative;padding-left:34px}
+#dimrm .rm-metro ol::before{content:"";position:absolute;left:12px;top:8px;bottom:8px;width:3px;border-radius:3px;background:linear-gradient(var(--brand-accent),rgba(245,163,199,.35))}
+#dimrm .rm-stop{position:relative;margin-bottom:14px}
+#dimrm .rm-stop button{display:block;width:100%;text-align:left;background:none;border:0;color:inherit;padding:8px 0;min-height:48px}
+#dimrm .rm-dot{position:absolute;left:-30px;top:12px;width:18px;height:18px;border-radius:50%;background:var(--brand-accent);border:3px solid var(--brand-bg);box-shadow:0 0 0 2px var(--brand-accent)}
+#dimrm .rm-stop.rm-mile .rm-dot{background:#fff;box-shadow:0 0 0 2px #fff,0 0 14px rgba(255,255,255,.55)}
+#dimrm .rm-when{display:block;font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--brand-muted)}
+#dimrm .rm-sname{display:block;font-weight:800;font-size:16px;margin-top:2px}
+#dimrm .rm-note{display:inline-block;margin-top:6px;font-size:12px;font-weight:700;color:var(--brand-accent);background:rgba(245,163,199,.10);border-radius:999px;padding:3px 10px}
+#dimrm .rm-stop.rm-mile .rm-note{color:#fff;background:rgba(255,255,255,.12)}
+#dimrm .rm-legend{display:flex;gap:18px;flex-wrap:wrap;margin-top:8px;font-size:13px;color:var(--brand-muted)}
+#dimrm .rm-legend i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+
+/* sticky bar */
+#dimrm .rm-sticky{position:sticky;top:0;z-index:20;background:rgba(22,13,26,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:1px solid var(--brand-line);border-bottom:1px solid var(--brand-line);margin-top:24px}
+#dimrm .rm-bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:12px 0 8px}
+#dimrm .rm-search{flex:1 1 0;min-width:0;position:relative}
+#dimrm .rm-search input{width:100%;background:var(--brand-card);border:1px solid var(--brand-line);color:var(--brand-text);border-radius:999px;padding:12px 16px 12px 40px;font:inherit;font-size:15px;min-height:46px;outline:none}
+#dimrm .rm-search input:focus{border-color:var(--brand-accent)}
+#dimrm .rm-search input::placeholder{color:#9d8ea6}
+#dimrm .rm-search svg{position:absolute;left:14px;top:50%;transform:translateY(-50%)}
+#dimrm .rm-expand{flex:0 0 auto;white-space:nowrap;background:transparent;border:1px solid rgba(245,163,199,.5);color:var(--brand-accent);font-weight:700;border-radius:999px;padding:10px 16px;min-height:46px;font-size:14px}
+#dimrm .rm-chips{display:flex;gap:8px;overflow-x:auto;padding:4px 0 10px;scrollbar-width:none}
+#dimrm .rm-chips::-webkit-scrollbar{display:none}
+#dimrm .rm-chip{flex:0 0 auto;background:var(--brand-card);border:1px solid var(--brand-line);color:var(--brand-text);border-radius:999px;padding:8px 14px;font-size:13px;font-weight:700;min-height:40px;white-space:nowrap}
+#dimrm .rm-chip.rm-on{border-color:var(--brand-accent);color:var(--brand-accent)}
+#dimrm .rm-prog{display:flex;align-items:center;gap:12px;padding:0 0 12px;font-size:13px;font-weight:700;color:var(--brand-muted)}
+#dimrm .rm-track{flex:1;height:4px;border-radius:4px;background:var(--brand-line);overflow:hidden}
+#dimrm .rm-track i{display:block;height:100%;width:0;background:var(--brand-accent);transition:width .3s}
+
+/* stages */
+#dimrm .rm-stage{display:grid;grid-template-columns:1fr;gap:22px;padding:44px 0;border-bottom:1px solid var(--brand-line);scroll-margin-top:170px}
+#dimrm .rm-stage-l .rm-when{color:var(--brand-accent)}
+#dimrm .rm-stage-l h3{font-size:28px;font-weight:800;line-height:1.15;letter-spacing:-.02em;margin-top:8px}
+#dimrm .rm-stage-l p{color:var(--brand-muted);margin-top:10px;font-size:16px}
+#dimrm .rm-count{display:inline-block;margin-top:14px;font-size:13px;font-weight:700;color:var(--brand-muted);border:1px solid var(--brand-line);border-radius:999px;padding:4px 12px}
+#dimrm .rm-mstone{display:block;margin-top:12px;font-size:14px;font-weight:700;color:var(--brand-text);background:var(--brand-card);border-left:3px solid var(--brand-accent);border-radius:10px;padding:10px 12px}
+#dimrm .rm-mstone small{display:block;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--brand-accent);font-weight:800;margin-bottom:2px}
+#dimrm .rm-cards{display:grid;gap:12px}
+#dimrm .rm-card{position:relative;background:var(--brand-card);border:1px solid var(--brand-line);border-radius:18px;padding:18px 18px 14px 70px;transition:border-color .15s}
+#dimrm .rm-card.rm-done{border-color:rgba(245,163,199,.45)}
+#dimrm .rm-num{position:absolute;left:16px;top:14px;font-size:32px;font-weight:800;line-height:1;color:rgba(255,255,255,.12);letter-spacing:-.04em}
+#dimrm .rm-card h4{margin:0;font-size:17px;font-weight:800;padding-right:76px}
+#dimrm .rm-card.rm-done h4{text-decoration:line-through;text-decoration-color:rgba(245,163,199,.7)}
+#dimrm .rm-card p{color:var(--brand-muted);margin-top:4px;font-size:15px}
+#dimrm .rm-donebox{position:absolute;right:12px;top:12px;display:flex;align-items:center;gap:6px;font-size:12px;font-weight:700;color:var(--brand-muted);cursor:pointer;min-height:36px;padding:4px}
+#dimrm .rm-donebox input{position:absolute;opacity:0;width:1px;height:1px}
+#dimrm .rm-donebox i{width:22px;height:22px;border-radius:6px;border:2px solid rgba(255,255,255,.3);display:flex;align-items:center;justify-content:center;font-style:normal;font-size:13px;color:#2a0f1f}
+#dimrm .rm-donebox input:checked+i{background:var(--brand-accent);border-color:var(--brand-accent)}
+#dimrm .rm-donebox input:checked+i::after{content:"✓";font-weight:900}
+#dimrm .rm-donebox input:focus-visible+i{outline:2px solid #fff;outline-offset:2px}
+#dimrm .rm-more{background:none;border:0;color:var(--brand-accent);font-weight:700;font-size:14px;padding:8px 0 2px;min-height:40px}
+#dimrm .rm-extra{display:grid;grid-template-rows:0fr;transition:grid-template-rows .25s ease}
+#dimrm .rm-card.rm-open .rm-extra{grid-template-rows:1fr}
+#dimrm .rm-extra>div{overflow:hidden}
+#dimrm .rm-says{margin-top:8px;background:var(--brand-card-2);border-radius:12px;padding:12px 14px;font-size:15px}
+#dimrm .rm-says b{display:block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--brand-accent);margin-bottom:4px}
+#dimrm .rm-wrong{margin-top:8px;border:1px solid rgba(255,140,160,.35);background:rgba(255,120,150,.07);border-radius:12px;padding:10px 14px;font-size:14px;color:#ffd5df}
+#dimrm .rm-wrong b{color:#ff9fb6}
+#dimrm .rm-empty{padding:40px 0;text-align:center;color:var(--brand-muted)}
+#dimrm mark{background:rgba(245,163,199,.3);color:inherit;border-radius:3px;padding:0 2px}
+
+/* closing */
+#dimrm .rm-close{padding:64px 0 80px;text-align:center}
+#dimrm .rm-close-card{background:var(--brand-card);border-radius:24px;padding:40px 22px;max-width:760px;margin:0 auto}
+#dimrm .rm-close h2{font-size:30px;font-weight:800;letter-spacing:-.02em;line-height:1.15}
+#dimrm .rm-close p{color:var(--brand-muted);margin:14px auto 0;max-width:560px;font-size:16px}
+#dimrm .rm-close .rm-pill{max-width:520px;line-height:1.3}
+#dimrm .rm-fine{font-size:13px;color:#9d8ea6;margin-top:16px}
+
+@media (min-width:860px){
+  #dimrm .rm-wrap{padding:0 32px}
+  #dimrm .rm-hero{grid-template-columns:1.25fr 1fr;gap:56px;padding:48px 0 72px}
+  #dimrm .rm-h1{font-size:56px}
+  #dimrm .rm-stat{padding:34px 30px}
+  #dimrm .rm-stat b{font-size:56px}
+  /* horizontal metro line */
+  #dimrm .rm-metro ol{display:grid;grid-template-columns:repeat(6,1fr);padding:0;height:300px}
+  #dimrm .rm-metro ol::before{left:0;right:0;top:50%;bottom:auto;width:auto;height:3px;transform:translateY(-50%);background:linear-gradient(90deg,var(--brand-accent),rgba(245,163,199,.4))}
+  #dimrm .rm-stop{margin:0;position:relative;height:100%}
+  #dimrm .rm-dot{left:50%;top:50%;transform:translate(-50%,-50%);width:22px;height:22px}
+  #dimrm .rm-stop button{position:absolute;left:4px;right:4px;text-align:center;padding:6px}
+  #dimrm .rm-stop:nth-child(odd) button{bottom:calc(50% + 22px)}
+  #dimrm .rm-stop:nth-child(even) button{top:calc(50% + 22px)}
+  #dimrm .rm-stop button::after{content:"";position:absolute;left:50%;width:1px;height:14px;background:var(--brand-line)}
+  #dimrm .rm-stop:nth-child(odd) button::after{top:100%}
+  #dimrm .rm-stop:nth-child(even) button::after{bottom:100%}
+  #dimrm .rm-stop button:hover .rm-sname{color:var(--brand-accent)}
+  #dimrm .rm-stage{grid-template-columns:5fr 7fr;gap:48px;padding:64px 0}
+  #dimrm .rm-stage-l{position:sticky;top:180px;align-self:start}
+  #dimrm .rm-stage-l h3{font-size:34px}
+  #dimrm .rm-close h2{font-size:38px}
+}
+@media (prefers-reduced-motion:reduce){#dimrm *{transition:none!important;scroll-behavior:auto!important}}
+</style>
+
+<div class="rm-wrap">
+  <header class="rm-top">
+    <div class="rm-logo" aria-label="Data in Motion">Data <span>in</span> Motion</div>
+    <a class="rm-toplink" href="https://datacareerblueprint.com/?utm_source=hyros&amp;utm_medium=el&amp;utm_campaign=webinar_bonus" target="_top">Book a call →</a>
+  </header>
+
+  <section class="rm-hero">
+    <div>
+      <span class="rm-eyebrow">Free webinar bonus</span>
+      <h1 class="rm-h1">The Start Over in <em>2027</em> Data Analyst Roadmap</h1>
+      <p class="rm-intro">Everyone online is telling you something different. Learn Python first. Get a master's. Just get the certificate. When I first started, I spent months focusing on all the wrong things. <b>This is the path I'd follow if I had to start over</b>, the same framework I used to go from delivering pizzas to data analytics.</p>
+      <p class="rm-intro">It's a map, not the whole course. It shows you the stops and where you are right now. On a call, we turn it into a plan built for your situation.</p>
+      <p class="rm-sign">Kedeisha Bryan, Data In Motion</p>
+      <a class="rm-pill" href="https://datacareerblueprint.com/?utm_source=hyros&amp;utm_medium=el&amp;utm_campaign=webinar_bonus" target="_top">Book Your Roadmap Call</a>
+    </div>
+    <div class="rm-stats" aria-label="The roadmap at a glance">
+      <div class="rm-stat"><b>6</b><span>Months, one stage each</span></div>
+      <div class="rm-stat"><b id="rm-n-actions">29</b><span>Actions to check off</span></div>
+      <div class="rm-stat"><b>3</b><span>Milestone stops</span></div>
+      <div class="rm-stat"><b>3–4</b><span>Portfolio projects</span></div>
+    </div>
+  </section>
+
+  <section class="rm-flow" id="rm-flow">
+    <h2 class="rm-sec-title">How the roadmap flows</h2>
+    <p class="rm-sec-sub">Six stops, one a month. Tap a stop to jump to it.</p>
+    <div class="rm-metro"><ol id="rm-metro"></ol></div>
+    <div class="rm-legend"><span><i style="background:var(--brand-accent)"></i>Stage</span><span><i style="background:#fff;box-shadow:0 0 8px rgba(255,255,255,.6)"></i>Milestone stop</span></div>
+  </section>
+</div>
+
+<div class="rm-sticky" id="rm-sticky">
+  <div class="rm-wrap">
+    <div class="rm-bar">
+      <label class="rm-search"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#c9bccf" stroke-width="2.5" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input type="search" id="rm-q" placeholder="Search the roadmap" aria-label="Search the roadmap"></label>
+      <button type="button" class="rm-expand" id="rm-expand">Expand all</button>
+    </div>
+    <div class="rm-chips" id="rm-chips"></div>
+    <div class="rm-prog"><div class="rm-track"><i id="rm-pbar"></i></div><span id="rm-ptext">0 of 0 done</span><button type="button" id="rm-reset" style="background:none;border:0;color:#9d8ea6;font-size:12px;text-decoration:underline;padding:4px;min-height:32px">Reset</button></div>
+  </div>
+</div>
+
+<div class="rm-wrap">
+  <main id="rm-stages"></main>
+  <p class="rm-empty rm-hidden" id="rm-empty">Nothing matches that search. Try “SQL”, “portfolio” or “LinkedIn”.</p>
+
+  <section class="rm-close">
+    <div class="rm-close-card">
+      <h2>This is the map. On your call, we build <span style="color:var(--brand-accent)">YOUR</span> plan.</h2>
+      <p>Everyone starts from a different stop. Your background, your time and what you already know change the order and the pace. On a free Data Career Strategy Call, we look at where you are on this map and what to focus on first.</p>
+      <a class="rm-pill" href="https://datacareerblueprint.com/?utm_source=hyros&amp;utm_medium=el&amp;utm_campaign=webinar_bonus" target="_top">Want help building YOUR roadmap? Book your free Data Career Strategy Call</a>
+      <p class="rm-fine">This roadmap shows the path. It's not a job, salary or timeline guarantee.</p>
+    </div>
+  </section>
+</div>
+
+<script>
+(function(){
+  var ROOT=document.getElementById("dimrm");
+  var KEY="dim_start_over_2027_v1";
+  function $(id){return document.getElementById(id);}
+  function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
+
+  /* All content from Kedeisha's video. Captions cleaned, meaning unchanged. */
+  var STAGES=[
+    {id:"excel",when:"Month 1",name:"Excel and analytical thinking",mile:false,note:"Checkpoint: clean and analyze a messy dataset",
+     head:"Learn to think like an analyst in a tool you already know",
+     desc:"Excel isn't sexy, but it's where you learn analytical thinking before you take on tools that are brand new to you.",
+     checkpoint:"Take a messy dataset, clean it up, analyze it with pivot tables and draw basic conclusions. If you can't do that confidently, don't move on yet.",
+     actions:[
+      {t:"Pivot tables",d:"Summarize and analyze data fast. Your bread and butter for quick ad hoc analysis.",q:"Excel is where you want to learn how to think like an analyst.",w:"Skipping Excel to get to the cooler skills. Most people brush past it, even though it shows up in half of all job postings."},
+      {t:"Lookup functions",d:"Pull data from one place to another. VLOOKUP, XLOOKUP and INDEX MATCH are foundational.",q:"You need to know how to pull data from one place to another and this is foundational."},
+      {t:"Conditional formatting",d:"Make your data visually scannable so the patterns that matter are obvious at a glance.",q:"Highlight what actually matters and make patterns obvious at a glance."},
+      {t:"Power Query",d:"Automate repetitive cleaning so you're not doing the same work over and over.",q:"This is going to be your secret weapon for data cleaning. Most people don't even know it exists."},
+      {t:"Basic statistics",d:"Mean, median, mode, standard deviation, outliers and data types.",q:"You want to understand analytics in a tool that you already know before you move on to tools that you're learning for the first time."}
+     ]},
+    {id:"story",when:"Month 2",name:"Data storytelling and visualization",mile:false,note:"Checkpoint: one chart, one clear insight",
+     head:"Turn results into a story that drives action",
+     desc:"This is where most of your competition drops the ball. They can pull the data but have no idea what to do with the results.",
+     checkpoint:"Take any dataset and create a visual that communicates one clear insight without any explanation.",
+     actions:[
+      {t:"Know visualization vs storytelling",d:"A chart is just numbers made visual. A story crafts a narrative that drives action.",q:"Data storytelling is taking that same data and crafting a narrative that drives action.",w:"Running a query or pulling data, then having no idea what to do with the results."},
+      {t:"One clear message per chart",d:"If someone doesn't get your point right away, the chart didn't do its job.",q:"If someone looks at your visual and doesn't immediately understand your point, you failed."},
+      {t:"Use color as direction",d:"Use color to pull attention to what matters and push everything else to the background.",q:"Color isn't decoration. You use it as direction."},
+      {t:"Remove the clutter",d:"Learn what to take away (extra grid lines, borders, legends, labels) so the insight can breathe.",q:"Most people add way too much.",w:"Grid lines, borders, legends and labels everywhere."},
+      {t:"Pick the right chart for your audience",d:"Know when to use which chart, and design for what your audience sees first and what decision they should make. Practice in Excel, and read Storytelling with Data, twice.",q:"It's short, it's practical, and it will change how you think about presenting information."}
+     ]},
+    {id:"sql",when:"Month 3",name:"SQL",mile:false,note:"Checkpoint: complex queries from scratch",
+     head:"Learn the language of data",
+     desc:"This is the technical part that separates serious candidates from everyone else. It shows up in almost every technical interview.",
+     checkpoint:"Confidently write complex queries from scratch, and explain a window function or CTE in your own words.",
+     actions:[
+      {t:"Basic queries and aggregations",d:"Pull, filter and summarize data without thinking, so you can answer basic business questions.",q:"SQL is non-negotiable. If you can't write SQL, you are not getting hired today, period."},
+      {t:"Joins",d:"Combine data from multiple tables. This is where most people start to struggle, so don't rush it.",q:"Do not even think about right join. It's just going to confuse you. Trust me."},
+      {t:"Subqueries and CTEs",d:"Write clean, readable code, and know when to use a CTE versus a subquery, and why.",q:"You need to know when to use a CTE versus a subquery and explain why."},
+      {t:"Window functions and CASE",d:"The intermediate to advanced SQL you can expect in technical interviews for higher-paying roles.",q:"This is intermediate to advanced SQL, and this is what you can expect to get tested on in technical interviews."},
+      {t:"Practice on hard questions",d:"After the concepts, practice on sites like DataLemur. Harder than most, which is exactly what you want.",q:"You don't want the easy mode. Easy doesn't prepare you for real interviews.",w:"Taking a course and moving on. Or stressing about Python first: for entry-level data analyst roles, SQL is requested 1.5 times more than Python."}
+     ]},
+    {id:"dash",when:"Month 4",name:"Dashboards in Tableau or Power BI",mile:true,note:"Milestone: two polished dashboards",
+     head:"Put it all together in a professional BI tool",
+     desc:"Pick one tool and build dashboards that tell a story, using everything from month two.",
+     checkpoint:"At least two polished dashboards you'd be proud to show a hiring manager.",
+     actions:[
+      {t:"Pick one tool",d:"Tableau or Power BI. Either one works, and the principles are the same.",q:"Honestly, either one works. There's still plenty of jobs for either one."},
+      {t:"Learn the building blocks",d:"Connecting data sources, data modeling basics, visualizations, calculated fields, filters and parameters.",q:"What matters is your ability to build dashboards that tell a story."},
+      {t:"Answer one business question",d:"A real dashboard is intuitive, highlights what matters and guides the eye to the insight.",q:"That is not a dashboard, that is a data dump.",w:"Learning the tool but skipping the storytelling, so the dashboard looks like a canvas of random charts."},
+      {t:"Build two polished dashboards",d:"If yours still look cluttered and confusing, go back to month two before moving on.",q:"If you're still making dashboards that look cluttered and confusing, do not move on to the next step."}
+     ]},
+    {id:"brand",when:"Month 5",name:"Portfolio and personal brand",mile:true,note:"Milestone: portfolio, resume and LinkedIn done",
+     head:"Package your skills so the world can see you",
+     desc:"Now that you have the skills, this month is about your portfolio, your resume and your LinkedIn.",
+     checkpoint:"A complete portfolio with three to four projects, a polished resume and a LinkedIn profile that passes the 7-second test.",
+     actions:[
+      {t:"Find high-value problems",d:"Pick a target industry and research what keeps its leaders up at night, then find real datasets for those problems.",q:"Identify high-value problems in your target industry.",w:"Netflix dashboards, COVID dashboards and the Titanic survival analysis every beginner builds."},
+      {t:"Build 3 to 4 portfolio projects",d:"Each one gets a dashboard that answers a core business question and a consulting-style slide deck with recommendations.",q:"Your portfolio should have three to four polished portfolio projects that solve real business problems."},
+      {t:"Lead with the answer",d:"Use the pyramid principle and action titles on every slide, so the deck drives a decision.",q:"Not 'sales by region', that tells me nothing. Instead, 'West Coast sales dropped 15% due to a supply chain delay.' That's an action title."},
+      {t:"Fix your resume",d:"Every bullet answers “so what?”. Skills at the top, and work experience before projects.",q:"If it doesn't have a result attached to it, it's just a task and no one cares about tasks.",w:"Listing tasks instead of impact, or leading with projects when you have work experience. It can make you look junior."},
+      {t:"Optimize your LinkedIn",d:"Headline that communicates value, a banner for your brand, a summary that tells your story, and a featured section.",q:"If analyst isn't on your headline, you can fail the 7-second test easily."}
+     ]},
+    {id:"exp",when:"Month 6",name:"Real experience and your story",mile:true,note:"Milestone: real consulting experience",
+     head:"Create your own experience, then tell the story",
+     desc:"This is where you separate yourself from everyone else in the job market.",
+     checkpoint:"Real consulting experience on your resume, a clear story you can tell in any interview, and the confidence to start applying.",
+     actions:[
+      {t:"Offer 30 days of free analytics",d:"Reach out to small or mid-size creators (YouTubers, coaches, e-commerce owners) who are drowning in data they don't use.",q:"Stop waiting for someone to give you experience.",w:"Saying “I don't have experience” and waiting for someone to hand it to you."},
+      {t:"Run it like a paid consulting project",d:"Kickoff call, smart questions, their messy data, then a dashboard and a slide deck of recommendations, in 30 days or less.",q:"Treat this like a paid consulting project from day one."},
+      {t:"Turn it into proof",d:"Walk away with a case study, a resume bullet that matters, a testimonial and interview stories. Analytics consultant is a real title.",q:"It's not fake, that's real work with real impact."},
+      {t:"Translate your past with STAR",d:"Situation, task, action, result. Every past job can become a data story: teachers, retail, HR and more.",q:"Every experience can become an analytics data story if you know how to frame it."},
+      {t:"Nail your 30-second pitch",d:"Why should someone hire you? Know what you bring and what value you can add on day one.",q:"You should be able to answer it in 30 seconds or less."}
+     ]}
+  ];
+
+  var ALL=[];STAGES.forEach(function(s,si){s.actions.forEach(function(a,ai){a.id=s.id+"-"+ai;a.si=si;a.n=ai+1;ALL.push(a);});});
+  $("rm-n-actions").textContent=ALL.length;
+  var done={};try{done=JSON.parse(localStorage.getItem(KEY)||"{}")||{};}catch(e){done={};}
+  function save(){try{localStorage.setItem(KEY,JSON.stringify(done));}catch(e){}}
+
+  /* metro */
+  $("rm-metro").innerHTML=STAGES.map(function(s){return '<li class="rm-stop'+(s.mile?' rm-mile':'')+'"><span class="rm-dot"></span><button type="button" data-go="'+s.id+'"><span class="rm-when">'+esc(s.when)+'</span><span class="rm-sname">'+esc(s.name)+'</span><span class="rm-note">'+esc(s.note)+'</span></button></li>';}).join("");
+  $("rm-chips").innerHTML=STAGES.map(function(s){return '<button type="button" class="rm-chip" data-go="'+s.id+'">'+esc(s.when.replace("Month ","M")+" · "+s.name)+'</button>';}).join("");
+
+  function hl(text,q){var e=esc(text);if(!q)return e;var re=new RegExp("("+q.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+")","ig");return e.replace(re,"<mark>$1</mark>");}
+
+  function render(q){
+    q=(q||"").trim();var ql=q.toLowerCase(),h="",shown=0;
+    STAGES.forEach(function(s){
+      var acts=s.actions.filter(function(a){if(!ql)return true;return (a.t+" "+a.d+" "+a.q+" "+(a.w||"")+" "+s.name+" "+s.head).toLowerCase().indexOf(ql)>=0;});
+      if(!acts.length)return;shown+=acts.length;
+      h+='<section class="rm-stage" id="rm-'+s.id+'"><div class="rm-stage-l"><span class="rm-when">'+esc(s.when)+' · '+esc(s.name)+'</span><h3>'+esc(s.head)+'</h3><p>'+esc(s.desc)+'</p><span class="rm-count">'+s.actions.length+' actions</span>'+
+        '<span class="rm-mstone"><small>'+(s.mile?"Milestone":"Checkpoint")+'</small>'+esc(s.checkpoint)+'</span></div><div class="rm-cards">';
+      acts.forEach(function(a){
+        var on=!!done[a.id],open=!!ql;
+        h+='<article class="rm-card'+(on?' rm-done':'')+(open?' rm-open':'')+'" data-id="'+a.id+'"><span class="rm-num">'+(a.n<10?"0":"")+a.n+'</span>'+
+          '<label class="rm-donebox"><input type="checkbox" data-done="'+a.id+'"'+(on?' checked':'')+'><i></i>Done</label>'+
+          '<h4>'+hl(a.t,q)+'</h4><p>'+hl(a.d,q)+'</p>'+
+          '<button type="button" class="rm-more" aria-expanded="'+open+'">'+(open?'− Show less':'+ Show more')+'</button>'+
+          '<div class="rm-extra"><div><div class="rm-says"><b>Kedeisha says:</b>“'+hl(a.q,q)+'”</div>'+(a.w?'<div class="rm-wrong"><b>Wrong turn:</b> '+hl(a.w,q)+'</div>':'')+'</div></div></article>';
+      });
+      h+='</div></section>';
+    });
+    $("rm-stages").innerHTML=h;
+    $("rm-empty").classList.toggle("rm-hidden",shown>0);
+    progress();
+  }
+  function progress(){
+    var n=ALL.filter(function(a){return done[a.id];}).length;
+    $("rm-pbar").style.width=(n/ALL.length*100)+"%";
+    $("rm-ptext").textContent=n+" of "+ALL.length+" done";
+  }
+  function go(id){var el=$("rm-"+id);if(!el){$("rm-q").value="";render("");el=$("rm-"+id);}if(el)el.scrollIntoView({behavior:"smooth",block:"start"});}
+
+  ROOT.addEventListener("click",function(e){
+    var g=e.target.closest("[data-go]");if(g){go(g.getAttribute("data-go"));return;}
+    var m=e.target.closest(".rm-more");if(m){var c=m.closest(".rm-card"),o=!c.classList.contains("rm-open");c.classList.toggle("rm-open",o);m.textContent=o?"− Show less":"+ Show more";m.setAttribute("aria-expanded",o);return;}
+  });
+  ROOT.addEventListener("change",function(e){
+    var t=e.target;if(!t.hasAttribute||!t.hasAttribute("data-done"))return;
+    var id=t.getAttribute("data-done");if(t.checked)done[id]=true;else delete done[id];
+    t.closest(".rm-card").classList.toggle("rm-done",t.checked);save();progress();
+  });
+  var allOpen=false;
+  $("rm-expand").addEventListener("click",function(){
+    allOpen=!allOpen;ROOT.querySelectorAll(".rm-card").forEach(function(c){c.classList.toggle("rm-open",allOpen);var b=c.querySelector(".rm-more");b.textContent=allOpen?"− Show less":"+ Show more";b.setAttribute("aria-expanded",allOpen);});
+    this.textContent=allOpen?"Collapse all":"Expand all";
+  });
+  var qt;$("rm-q").addEventListener("input",function(){var v=this.value;clearTimeout(qt);qt=setTimeout(function(){render(v);},120);});
+  $("rm-reset").addEventListener("click",function(){done={};save();render($("rm-q").value);});
+
+  /* highlight the chip for the stage in view */
+  if("IntersectionObserver" in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){var id=en.target.id.replace("rm-","");ROOT.querySelectorAll(".rm-chip").forEach(function(c){c.classList.toggle("rm-on",c.getAttribute("data-go")===id);});}});},{rootMargin:"-40% 0px -55% 0px"});
+    var obs=function(){ROOT.querySelectorAll(".rm-stage").forEach(function(s){io.observe(s);});};
+    var _r=render;render=function(q){_r(q);io.disconnect();obs();};
+  }
+  render("");
+  try{document.documentElement.style.scrollBehavior="smooth";}catch(e){}
+})();
+</script>
+</div>

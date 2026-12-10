@@ -46,6 +46,9 @@
 #dimrm .rm-intro+.rm-intro{margin-top:14px}
 #dimrm .rm-intro b{color:var(--brand-text);font-weight:600}
 #dimrm .rm-sign{margin-top:18px;font-weight:500;color:var(--brand-text);font-size:15px}
+#dimrm .rm-hook{margin-top:30px;font-size:20px;font-weight:600;letter-spacing:-.025em;line-height:1.3;color:var(--brand-text)}
+#dimrm .rm-hook span{color:var(--brand-accent)}
+#dimrm .rm-hook+.rm-pill{margin-top:14px}
 #dimrm .rm-pill{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--brand-accent);color:#fff;font-weight:600;font-size:16px;letter-spacing:-.005em;text-decoration:none;border-radius:999px;padding:14px 26px;min-height:50px;margin-top:30px;transition:background .15s,transform .1s;text-align:center}
 #dimrm .rm-pill:hover{background:var(--brand-accent-deep)}
 #dimrm .rm-pill:active{transform:scale(.98)}
@@ -178,6 +181,7 @@
       <p class="rm-intro">Everyone online is telling you something different. Learn Python first. Get a master's. Just get the certificate. When I first started, I spent months focusing on all the wrong things. <b>This is the path I'd follow if I had to start over</b>, the same framework I used to go from delivering pizzas to data analytics.</p>
       <p class="rm-intro">It's a map, not the whole course. It shows you the stops and where you are right now. On a call, we turn it into a plan built for your situation.</p>
       <p class="rm-sign">Kedeisha Bryan, Data In Motion</p>
+      <p class="rm-hook">Want a <span>FASTER</span> path to a $100k Data Analyst role?</p>
       <a class="rm-pill" href="https://datacareerblueprint.com/?utm_source=hyros&amp;utm_medium=el&amp;utm_campaign=webinar_bonus" target="_top">Book Your Roadmap Call</a>
     </div>
     <div class="rm-stats" aria-label="The roadmap at a glance">

@@ -166,23 +166,30 @@
   #dimrm .rm-close h2{font-size:42px;line-height:1.1}
   #dimrm .rm-close-card{padding:64px 48px}
 }
+#dimrm .rm-logo,#dimrm .rm-toplink{white-space:nowrap}
+@media (max-width:480px){
+  #dimrm .rm-top{gap:12px}
+  #dimrm .rm-logo{font-size:16px}
+  #dimrm .rm-toplink{font-size:14px}
+  #dimrm .rm-pill{font-size:15px;padding:14px 20px}
+}
 @media (prefers-reduced-motion:reduce){#dimrm *{transition:none!important;scroll-behavior:auto!important}}
 </style>
 
 <div class="rm-wrap">
   <header class="rm-top">
     <div class="rm-logo" aria-label="Data in Motion">Data <span>in</span> Motion</div>
-    <a class="rm-toplink" href="https://datacareerblueprint.com/?utm_source=hyros&amp;utm_medium=el&amp;utm_campaign=webinar_bonus" target="_top">Book a call →</a>
+    <a class="rm-toplink" href="https://datacareerblueprint.com/?utm_source=hyros&amp;utm_medium=el&amp;utm_campaign=webinar_bonus" target="_top">Book your personalized call →</a>
   </header>
 
   <section class="rm-hero">
     <div>
       <h1 class="rm-h1">The <em>2027</em> Data Analyst Roadmap</h1>
       <p class="rm-intro">Everyone online is telling you something different. Learn Python first. Get a master's. Just get the certificate. When I first started, I spent months focusing on all the wrong things. <b>This is the path I'd follow if I had to start over</b>, the same framework I used to go from delivering pizzas to data analytics.</p>
-      <p class="rm-intro">It's a map, not the whole course. It shows you the stops and where you are right now. On a call, we turn it into a plan built for your situation.</p>
+      <p class="rm-intro">It's a map, not the whole course. It shows you the stops and where you are right now. On a personalized call, we turn it into a plan built for your situation.</p>
       <p class="rm-sign">Kedeisha Bryan, Data In Motion</p>
       <p class="rm-hook">Want a <span>FASTER</span> path to a $100k Data Analyst role?</p>
-      <a class="rm-pill" href="https://datacareerblueprint.com/?utm_source=hyros&amp;utm_medium=el&amp;utm_campaign=webinar_bonus" target="_top">Book Your Roadmap Call</a>
+      <a class="rm-pill" href="https://datacareerblueprint.com/?utm_source=hyros&amp;utm_medium=el&amp;utm_campaign=webinar_bonus" target="_top">Book Your Personalized Roadmap Call</a>
     </div>
     <div class="rm-stats" aria-label="The roadmap at a glance">
       <div class="rm-stat"><b>6</b><span>Months, one stage each</span></div>
@@ -218,8 +225,8 @@
   <section class="rm-close">
     <div class="rm-close-card">
       <h2>Want a <span style="color:#67e8f9">FASTER</span> path to a $100k Data Analyst role?</h2>
-      <p>Stop spending months, even years, studying stuff you don't need. On a free Data Career Strategy Call, we look at where you are on this map and build a plan around only what YOU need next.</p>
-      <a class="rm-pill" href="https://datacareerblueprint.com/?utm_source=hyros&amp;utm_medium=el&amp;utm_campaign=webinar_bonus" target="_top">Want help building YOUR roadmap? Book your free Data Career Strategy Call</a>
+      <p>Stop spending months, even years, studying stuff you don't need. On a free, personalized Data Career Strategy Call, we look at where you are on this map and build a plan around only what YOU need next.</p>
+      <a class="rm-pill" href="https://datacareerblueprint.com/?utm_source=hyros&amp;utm_medium=el&amp;utm_campaign=webinar_bonus" target="_top">Want help building YOUR roadmap? Book your free, personalized Data Career Strategy Call</a>
       <p class="rm-fine">This roadmap shows the path. It's not a job, salary or timeline guarantee.</p>
     </div>
   </section>

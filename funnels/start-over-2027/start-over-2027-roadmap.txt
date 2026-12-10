@@ -207,8 +207,8 @@
 
   <section class="rm-close">
     <div class="rm-close-card">
-      <h2>This is the map. On your call, we build <span style="color:#67e8f9">YOUR</span> plan.</h2>
-      <p>Everyone starts from a different stop. Your background, your time and what you already know change the order and the pace. On a free Data Career Strategy Call, we look at where you are on this map and what to focus on first.</p>
+      <h2>Want a <span style="color:#67e8f9">FASTER</span> path to a $100k Data Analyst role?</h2>
+      <p>Stop spending months, even years, studying stuff you don't need. On a free Data Career Strategy Call, we look at where you are on this map and build a plan around only what YOU need next.</p>
       <a class="rm-pill" href="https://datacareerblueprint.com/?utm_source=hyros&amp;utm_medium=el&amp;utm_campaign=webinar_bonus" target="_top">Want help building YOUR roadmap? Book your free Data Career Strategy Call</a>
       <p class="rm-fine">This roadmap shows the path. It's not a job, salary or timeline guarantee.</p>
     </div>
